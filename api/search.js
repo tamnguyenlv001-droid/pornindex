@@ -2,7 +2,7 @@
 // The browser calls /api/search on our own domain; we call Eporner's
 // free API server-side. This keeps search working even when a visitor's
 // adblocker or DNS blocks eporner.com directly. Nothing is hosted here.
-const ALLOWED = ['query', 'per_page', 'page', 'thumbsize', 'order', 'gay', 'lq'];
+const ALLOWED = ['query', 'per_page', 'page', 'thumbsize', 'order', 'gay', 'lq', 'fields'];
 
 export default async function handler(req, res) {
   const params = new URLSearchParams({ format: 'json' });

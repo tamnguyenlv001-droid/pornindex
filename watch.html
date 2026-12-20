@@ -30,6 +30,7 @@ h1{font-size:24px;margin:16px 0 8px}
     <a href="index.html#videos" style="color:#fff;text-decoration:none;font-weight:700">Videos ▾</a>
     <a href="categories.html" style="color:#fff;text-decoration:none;font-weight:700">Categories ▾</a>
     <a href="models.html" style="color:#fff;text-decoration:none;font-weight:700">Pornstars ▾</a>
+    <a href="pics.html" style="color:#fff;text-decoration:none;font-weight:700">Pics &amp; GIFs ▾</a>
     <a href="blog.html" style="color:#fff;text-decoration:none;font-weight:700">Blog</a>
     <a href="sources.html" style="color:#fff;text-decoration:none;font-weight:700">More ▾</a>
   </nav>
@@ -91,7 +92,7 @@ if(id)$('#frame').src='https://www.eporner.com/embed/'+id+'/';
       h+='<a class="tag star" href="models/'+slug(s.name)+'.html">♀ '+esc(s.name)+'</a>';
     });
     (v.categories||[]).filter(c=>!bad.test(c.name)).forEach(c=>{
-      h+='<a class="tag cat" href="categories/'+slug(c.name)+'.html">'+esc(c.name)+'</a>';
+      h+='<a class="tag cat" href="index.html?q='+encodeURIComponent(c.name)+'">'+esc(c.name)+'</a>';
     });
     (v.keywords||'').split(',').map(k=>k.trim()).filter(k=>k&&!bad.test(k)).slice(0,18).forEach(k=>{
       h+='<a class="tag" href="index.html?q='+encodeURIComponent(k)+'">'+esc(k)+'</a>';
@@ -100,7 +101,7 @@ if(id)$('#frame').src='https://www.eporner.com/embed/'+id+'/';
     const cats=(v.categories||[]).filter(c=>!bad.test(c.name));
     if(cats.length){
       $('#playlists').style.display='';
-      $('#playlist-tags').innerHTML=cats.map(c=>'<a class="tag" href="categories/'+slug(c.name)+'.html">▤ '+esc(c.name)+'</a>').join('');
+      $('#playlist-tags').innerHTML=cats.map(c=>'<a class="tag" href="index.html?q='+encodeURIComponent(c.name)+'">▤ '+esc(c.name)+'</a>').join('');
     }
     if(v.keywords)q=v.keywords.split(',').slice(0,3).join(' ');
     loadRelated(1);
