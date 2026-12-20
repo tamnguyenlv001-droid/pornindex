@@ -43,7 +43,7 @@
 <h1>Teresa Orlowski Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#300</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>73</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Teresa Orlowski Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Teresa Orlowski";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Teresa Orlowski Movie &amp; Video Index</h2><p>20 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=3Bye8e4vG0f&t=beverly%20hills%20insatiables%20usa%201983%20lois%20ayres%20teresa%20orlowski">Beverly Hills Insatiables (USA 1983, Lois Ayres, Teresa Orlowski)</a> <span style="color:#9a9aa8">(83:43 min)</span></li><li><a href="../watch.html?v=WZLo80ysgzC&t=double%20penetration%20party%20usa%201988%20sheri%20st%20clair%20teresa%20orlowski">Double Penetration Party (USA 1988, Sheri St Clair, Teresa Orlowski)</a> <span style="color:#9a9aa8">(81:18 min)</span></li><li><a href="../watch.html?v=QPAWHnyRGqc&t=foxy%20lady%2010%20teresa%20orlowski">Foxy Lady 10 Teresa Orlowski</a> <span style="color:#9a9aa8">(108:29 min)</span></li><li><a href="../watch.html?v=hqNMVFzupaV&t=foxy%20lady%2011%20hd%20teresa%20orlowski%20megan%20leigh%20keisha">Foxy Lady 11 HD  (Teresa Orlowski, Megan Leigh, Keisha)</a> <span style="color:#9a9aa8">(107:52 min)</span></li><li><a href="../watch.html?v=rCs59o7JKm8&t=foxy%20lady%202%20hd%20teresa%20orlowski%20beate%20friedman">Foxy Lady 2 HD (Teresa Orlowski, Beate Friedman)</a> <span style="color:#9a9aa8">(104:12 min)</span></li><li><a href="../watch.html?v=YOJTRGBTixG&t=foxy%20lady%203%20hd%20teresa%20orlowski">Foxy Lady 3 HD (Teresa Orlowski)</a> <span style="color:#9a9aa8">(88:07 min)</span></li><li><a href="../watch.html?v=1pQWN2nuw88&t=foxy%20lady%203%20hd%20teresa%20orlowski%20diane%20suresne">Foxy Lady 3 HD (Teresa Orlowski, Diane Suresne)</a> <span style="color:#9a9aa8">(87:12 min)</span></li><li><a href="../watch.html?v=JJR27Vz7KHu&t=foxy%20lady%204%20hd%20teresa%20orlowski%20michelle%20davy">Foxy Lady 4  HD (Teresa Orlowski, Michelle Davy)</a> <span style="color:#9a9aa8">(119:04 min)</span></li><li><a href="../watch.html?v=5ETymZi7gof&t=foxy%20lady%205%20teresa%20orlowski">Foxy Lady 5 - Teresa Orlowski</a> <span style="color:#9a9aa8">(115:12 min)</span></li><li><a href="../watch.html?v=NO6uPMKKbPx&t=foxy%20lady%205%20hd%20teresa%20orlowski%20melissa%20bonsardo">Foxy Lady 5 HD (Teresa Orlowski, Melissa Bonsardo)</a> <span style="color:#9a9aa8">(115:14 min)</span></li><li><a href="../watch.html?v=hjVgVqZVjbX&t=foxy%20lady%207%20teresa%20orlowski">Foxy Lady 7 Teresa Orlowski</a> <span style="color:#9a9aa8">(111:14 min)</span></li><li><a href="../watch.html?v=hR9k7hLmEgD&t=foxy%20lady%20teresa%20orlowski%20vibrator%20in%20her%20blue%20corset">FOXY LADY TERESA ORLOWSKI VIBRATOR IN HER BLUE CORSET</a> <span style="color:#9a9aa8">(9:52 min)</span></li><li><a href="../watch.html?v=NhuMARJezLa&t=lust%20and%20desire%20usa%201987%20laurel%20caynon%20teresa%20orlowski">Lust And Desire (USA 1987, Laurel Caynon, Teresa Orlowski)</a> <span style="color:#9a9aa8">(82:41 min)</span></li><li><a href="../watch.html?v=8S9ds0V2R9r&t=teresa%20orlowski">Teresa Orlowski</a> <span style="color:#9a9aa8">(19:59 min)</span></li><li><a href="../watch.html?v=u9QsUSEz33J&t=teresa%20orlowski%20compilation%201">Teresa Orlowski (compilation 1)</a> <span style="color:#9a9aa8">(247:14 min)</span></li><li><a href="../watch.html?v=kKIDYsxbgj1&t=teresa%20orlowski%20compilation%202">Teresa Orlowski (compilation 2)</a> <span style="color:#9a9aa8">(216:24 min)</span></li><li><a href="../watch.html?v=2t6D0HbW7hs&t=teresa%20orlowski%20laurie%20davies%20big%20cock%20squirt%20anal%20cream%20fetish%20german%20quim">Teresa Orlowski Laurie Davies Big Cock Squirt Anal Cream Fetish German Quim</a> <span style="color:#9a9aa8">(4:54 min)</span></li><li><a href="../watch.html?v=DR919uMCkhv&t=teresa%20orlowski%20the%20woman%20who%20loves%20men">Teresa Orlowski The Woman Who Loves Men</a> <span style="color:#9a9aa8">(12:15 min)</span></li><li><a href="../watch.html?v=un8u1LBYZhg&t=teresa%20s%20passions%20germany%201996%20teresa%20orlowski">Teresa&#x27;s Passions (Germany 1996, Teresa Orlowski)</a> <span style="color:#9a9aa8">(88:10 min)</span></li><li><a href="../watch.html?v=sh0bNZXZV4z&t=to%20foxy%20lady%201%20sc%206">TO- FOXY LADY 1 SC 6</a> <span style="color:#9a9aa8">(17:02 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="teagan-presley.html">Teagan Presley</a></li><li><a href="teanna-kai.html">Teanna Kai</a></li><li><a href="teanna-trump.html">Teanna Trump</a></li><li><a href="tera-patrick.html">Tera Patrick</a></li><li><a href="teri-weigel.html">Teri Weigel</a></li><li><a href="terri-summers.html">Terri Summers</a></li><li><a href="tia-cyrus.html">Tia Cyrus</a></li><li><a href="tia-tanaka.html">Tia Tanaka</a></li></ul>
