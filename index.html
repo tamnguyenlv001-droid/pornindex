@@ -202,6 +202,7 @@ function azGroups(items,query){
   return Object.keys(groups).sort().map(k=>`<h3 class="letter">${k}</h3><div class="chips letter-group">`+groups[k].map(it=>sourceChip(it,query)).join('')+'</div>').join('');
 }
 function qlabel(v){var q=v&&v.quality&&v.quality.max;if(!q)return 'HD';return q==='2160p'?'4K':q}
+function qbadge(v){var q=v&&v.quality&&v.quality.max;if(q==='2160p')return '<span class="dur" style="top:8px;bottom:auto;background:#c00;color:#fff;font-weight:800">4K</span>';if(q==='1080p')return '<span class="dur" style="top:8px;bottom:auto;background:#c00;color:#fff;font-weight:800">HD</span>';return ''}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function renderPager(){
@@ -224,7 +225,7 @@ async function loadRow(id,order){
   const vids=(d.videos||[]).filter(v=>!banned.test((v.title||'')+' '+(v.keywords||'')));
   document.getElementById(id).innerHTML=vids.map(v=>
    '<a class="card" href="watch.html?v='+encodeURIComponent(v.id)+'&t='+encodeURIComponent(v.title||'')+'">'
-   +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt=""><span class="dur">HD '+esc(v.length_min||'')+'</span></div>'
+   +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="">'+qbadge(v)+'<span class="dur">'+qlabel(v)+' '+esc(v.length_min||'')+'</span></div>'
    +'<div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">'+Number(v.views||0).toLocaleString()+' views · ★ '+esc(v.rate||'')+'</div></div></a>').join('');
  }catch(e){}
 }
@@ -293,7 +294,7 @@ async function run(query,p,reset){
     $('#grid').innerHTML=videos.map(v=>{
       const thumb=(v.default_thumb&&v.default_thumb.src)||'';
       return `<a class="card" href="watch.html?v=${encodeURIComponent(v.id)}&t=${encodeURIComponent(v.title||'')}&q=${encodeURIComponent(query)}">
-        <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt=""><span class="dur">${qlabel(v)} ${esc(v.length_min||'')}</span><span class="dur" style="left:8px;right:auto;color:#7CFC00">👍 ${esc(v.rate||'')}%</span></div>
+        <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt="">${qbadge(v)}<span class="dur">${qlabel(v)} ${esc(v.length_min||'')}</span><span class="dur" style="left:8px;right:auto;color:#7CFC00">👍 ${esc(v.rate||'')}%</span></div>
         <div class="meta"><div class="title">${esc(v.title)}</div><div class="sub">${Number(v.views||0).toLocaleString()} views · ★ ${esc(v.rate||'')}</div></div>
       </a>`}).join('');
     if(REDTUBE_PROXY&&srcFilter!=='Eporner'&&$('#orient').value==='straight'){try{
