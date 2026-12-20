@@ -18,6 +18,11 @@ a{color:#ff7ab0}
 .pic .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs button{background:#262633;color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700;cursor:pointer}
 .tabs button.on{background:#fff;color:#000}
+header{position:sticky;top:0;background:rgba(11,11,16,.95);padding:10px 14px;border-bottom:1px solid #262633;z-index:50;margin:0 -14px}
+.logo{font-size:26px;font-weight:900}.logo a{color:#fff;text-decoration:none}.logo span{color:#ff7a00}
+header input,header select{background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:10px 12px;font-size:15px}
+header button{background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#fff;font-weight:800;padding:10px 16px;border-radius:10px;cursor:pointer}
+.rg{break-inside:avoid;margin:0 0 10px}.rg iframe{width:100%;border:0;display:block;background:#000}
 </style>
 </head><body>
 <header>
@@ -118,6 +123,24 @@ function setMode(gif){
   },450);}
 }
 document.getElementById('mode-pics').onclick=()=>setMode(false);
-document.getElementById('mode-gifs').onclick=()=>setMode(true);
+document.getElementById('mode-gifs').onclick=async()=>{
+  document.getElementById('mode-pics').classList.remove('on');
+  document.getElementById('mode-gifs').classList.add('on');
+  clearInterval(gifTimer);
+  const wall=document.getElementById('pics');wall.innerHTML='Loading GIFs…';
+  try{
+    const tok=(await (await fetch('https://api.redgifs.com/v2/auth/temporary')).json()).token;
+    const q=query&&query!=='all'?query:'';
+    const url=q?'https://api.redgifs.com/v2/gifs/search?search_text='+encodeURIComponent(q)+'&count=40&order=trending'
+               :'https://api.redgifs.com/v2/gifs/trending?count=40';
+    const d=await (await fetch(url,{headers:{Authorization:'Bearer '+tok}})).json();
+    const gifs=(d.gifs||[]).filter(g=>!/teen|underage|schoolgirl/i.test((g.id||'')+' '+((g.tags||[]).join(' '))));
+    wall.innerHTML=gifs.map(g=>{
+      const h=g.width&&g.height?Math.round(300*g.height/g.width):300;
+      return '<div class="rg"><iframe loading="lazy" scrolling="no" allowfullscreen src="https://www.redgifs.com/ifr/'+g.id+'" style="height:'+Math.min(h,520)+'px"></iframe></div>';
+    }).join('')||'No GIFs found. Try another search.';
+  }catch(e){wall.innerHTML='GIFs could not load. Try again.';}
+};
+document.getElementById('mode-pics').onclick=()=>{setMode(false);load(true);};
 </script>
 </body></html>
