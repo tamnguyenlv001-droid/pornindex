@@ -43,7 +43,7 @@
 <h1>Angelica Sinn Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#805</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>52</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Angelica Sinn Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Angelica Sinn";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Angelica Sinn Movie &amp; Video Index</h2><p>18 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=nxijU1JZhHN&t=american%20anal%20association%20full%20movie%20angelica%20sin%20gina%20ryder%20dee%20baker%20randee%20lee%20chandler%201998">American Anal Association (Full Movie. Angelica Sin, Gina Ryder, Dee Baker, Randee Lee, Chandler) 1998</a> <span style="color:#9a9aa8">(105:49 min)</span></li><li><a href="../watch.html?v=wkrEweo6qhi&t=anal%20sins%20full%20movie%20rebecca%20wild%20angelica%20sin%20sana%20fey%20gina%20ryder%201998">Anal Sins (Full Movie. Rebecca Wild, Angelica Sin, Sana Fey, Gina Ryder) 1998</a> <span style="color:#9a9aa8">(85:36 min)</span></li><li><a href="../watch.html?v=gwhy7CCxBey&t=angelica%20sin%20gina%20ryder%20ffm%20threesome">Angelica Sin &amp; Gina Ryder FFM Threesome</a> <span style="color:#9a9aa8">(14:16 min)</span></li><li><a href="../watch.html?v=TyFh13pOCvp&t=angelica%20sin%20holly%20body%20ffm%20threesome">Angelica Sin &amp; Holly Body FFM Threesome</a> <span style="color:#9a9aa8">(13:22 min)</span></li><li><a href="../watch.html?v=6GYrsPtrcX8&t=angelica%20sin%20janine%20ffm%20threesome">Angelica Sin &amp; Janine FFM Threesome</a> <span style="color:#9a9aa8">(20:53 min)</span></li><li><a href="../watch.html?v=CyA3ijLYGFH&t=angelica%20sin%20timber%20ffm%20threesome">Angelica Sin &amp; Timber FFM Threesome</a> <span style="color:#9a9aa8">(15:27 min)</span></li><li><a href="../watch.html?v=kTgfl9bkqJd&t=angelica%20sin%20ffm%20threesome">Angelica Sin FFM Threesome</a> <span style="color:#9a9aa8">(20:40 min)</span></li><li><a href="../watch.html?v=0AgrVHM3PYf&t=angelica%20sinn%20big%20tit%20brotha%20lovers">Angelica Sinn Big Tit Brotha Lovers</a> <span style="color:#9a9aa8">(25:29 min)</span></li><li><a href="../watch.html?v=OpGnrkhcZ9r&t=angelica%20sinn%20big%20tit%20brotha%20lovers%20pussy%20rubbing">Angelica Sinn Big Tit Brotha Lovers pussy-rubbing</a> <span style="color:#9a9aa8">(26:21 min)</span></li><li><a href="../watch.html?v=ElB1HSDhUeu&t=angelica%20sinn%20big%20tit%20brotha%20lovers%20sensual">Angelica Sinn Big Tit Brotha Lovers sensual</a> <span style="color:#9a9aa8">(26:21 min)</span></li><li><a href="../watch.html?v=kn869YsEY2U&t=angelica%20sinn%20big%20tit%20brotha%20lovers%20slut">Angelica Sinn Big Tit Brotha Lovers slut</a> <span style="color:#9a9aa8">(25:58 min)</span></li><li><a href="../watch.html?v=eaPwApXUBVL&t=eros%20instinct%20full%20movie%20shanna%20mc%20cullough%20asia%20carrera%20tina%20tyler%20angelica%20sin%20tye%201998">Eros Instinct (Full Movie. Shanna Mc Cullough, Asia Carrera, Tina Tyler, Angelica Sin, Tye) 1998</a> <span style="color:#9a9aa8">(103:11 min)</span></li><li><a href="../watch.html?v=SpIiCNvNbNd&t=hrz%20naked%20scandal%20vol1%2003%201%20alex%20sanders%20bobby%20vitale%20christi%20lake%20kathy%20willets%20lovette%20nikki%20sinn%20warren%20scott">HRZ Naked Scandal Vol1 03 1 Alex Sanders, Bobby Vitale, Christi Lake, Kathy Willets, Lovette, Nikki Sinn, Warren Scott</a> <span style="color:#9a9aa8">(6:29 min)</span></li><li><a href="../watch.html?v=17V5C9jajOc&t=in%20the%20navy%20full%20movie%202000">In The Navy (Full Movie) 2000</a> <span style="color:#9a9aa8">(87:05 min)</span></li><li><a href="../watch.html?v=DSCBefCuhzi&t=palace%20of%20sin%20full%20movie%20angelica%20sin%20shanna%20mc%20cullough%20timber%201999">Palace Of Sin (Full Movie. Angelica Sin, Shanna Mc Cullough, Timber) 1999</a> <span style="color:#9a9aa8">(86:53 min)</span></li><li><a href="../watch.html?v=M0Sx4m6iQBU&t=porn%20casting%20usa%201996%20kumisha%20amado%20alexandra%20silk">Porn Casting (USA 1996, Kumisha Amado, Alexandra Silk)</a> <span style="color:#9a9aa8">(80:36 min)</span></li><li><a href="../watch.html?v=AJGMfSVbAYK&t=rx%20for%20sex%202%20full%20movie%20julie%20rage%20allysin%20chaynes%20angelica%20sin%20teri%20starr%201998">RX For Sex 2 (Full Movie. Julie Rage, Allysin Chaynes, Angelica Sin, Teri Starr) 1998</a> <span style="color:#9a9aa8">(79:06 min)</span></li><li><a href="../watch.html?v=zCDbSGrZK2J&t=throbbin%20hood%20dull%20movie%20anna%20malle%20angelica%20sin%20teri%20starr%20alyssa%20allure%20nakita%20nash%201998">Throbbin Hood (Dull Movie. Anna Malle, Angelica Sin, Teri Starr, Alyssa Allure, Nakita Nash) 1998</a> <span style="color:#9a9aa8">(89:14 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="angel-wicky.html">Angel Wicky</a></li><li><a href="angela-summers.html">Angela Summers</a></li><li><a href="angela-white.html">Angela White</a></li><li><a href="angelica-bella.html">Angelica Bella</a></li><li><a href="angelina-castro.html">Angelina Castro</a></li><li><a href="angelina-valentine.html">Angelina Valentine</a></li><li><a href="angell-summers.html">Angell Summers</a></li><li><a href="anikka-albrite.html">Anikka Albrite</a></li></ul>
