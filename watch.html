@@ -13,7 +13,8 @@ h1{font-size:24px;margin:16px 0 8px}
 .tag{background:#333344;color:#fff;border-radius:4px;padding:3px 10px;font-size:13px;text-decoration:none}
 .tag.star{background:#555;color:#fff;font-weight:700}
 .tag.cat{background:#8a0000;color:#fff;font-weight:700}
-.player{aspect-ratio:16/9;background:#000;max-width:1250px}
+.player{aspect-ratio:16/9;background:#000;max-width:1250px;overflow:hidden}
+.player.rt iframe{height:calc(100% + 90px);margin-top:-45px}
 .player iframe{width:100%;height:100%;border:0}
 .box{border:1px solid #262633;padding:14px;margin-top:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -42,7 +43,7 @@ h1{font-size:24px;margin:16px 0 8px}
 
 <h1 id="t">Loading… <span id="tmeta" style="font-size:14px;color:#9a9aa8;font-weight:400"></span></h1>
 <div class="tags" id="tags"></div>
-<div class="player"><iframe id="frame" allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking"></iframe></div>
+<div class="player"><iframe id="frame" scrolling="no" allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking"></iframe></div>
 <p style="color:#9a9aa8;font-size:14px" id="vmeta">Streaming via the source site's official embed. Adults only (18+).</p>
 <div class="box">
 <p style="margin:0 0 12px">Videos related to <b id="rel-title"></b></p>
@@ -75,7 +76,7 @@ $('#rel-title').textContent=title;
 const rt=(params.get('rt')||'').replace(/[^0-9]/g,'');
 const xv=(params.get('xv')||'').replace(/[^0-9]/g,'');
 if(id)$('#frame').src='https://www.eporner.com/embed/'+id+'/';
-else if(rt)$('#frame').src='https://embed.redtube.com/?id='+rt;
+else if(rt){document.querySelector('.player').classList.add('rt');$('#frame').src='https://embed.redtube.com/?id='+rt;}
 else if(xv)$('#frame').src='https://www.xvideos.com/embedframe/'+xv;
 // real tags + pornstar names from the API
 (async()=>{
