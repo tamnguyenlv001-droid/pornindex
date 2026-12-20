@@ -43,7 +43,7 @@
 <h1>Seymore Butts Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#477</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>62</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>185 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Seymore Butts Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Seymore Butts";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Seymore Butts Movie &amp; Video Index</h2><p>12 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=SHpvAdC3WyD&t=alana%20evans%20haley%20paige%20herschel%20savage%20seymore%20butts%20performing%20ass">Alana Evans, Haley Paige, Herschel Savage - Seymore Butts&#x27; Performing Ass</a> <span style="color:#9a9aa8">(24:03 min)</span></li><li><a href="../watch.html?v=9G1uLrmVroZ&t=alisha%20klass%20halli%20aston%20samantha%20stylle%20wendi%20knight%20sean%20michaels%20seymore%20butts%20tushy%20heaven%20scene%205">Alisha Klass, Halli Aston, Samantha Stylle, Wendi Knight, Sean Michaels - Seymore Butts Tushy Heaven Scene 5</a> <span style="color:#9a9aa8">(27:49 min)</span></li><li><a href="../watch.html?v=IiFPYbGJZz4&t=alisha%20klass%20halli%20aston%20tom%20byron%20seymore%20butts%20tushy%20heaven%20scene%204">Alisha Klass, Halli Aston, Tom Byron - Seymore Butts Tushy Heaven Scene 4</a> <span style="color:#9a9aa8">(41:21 min)</span></li><li><a href="../watch.html?v=nyocmD39YoJ&t=ava%20vincent%20jessica%20darlin%20seymore%20butts%20tongue%20in%20cheeks">Ava Vincent, Jessica Darlin - Seymore Butts&#x27; Tongue In Cheeks</a> <span style="color:#9a9aa8">(34:32 min)</span></li><li><a href="../watch.html?v=A2NJ5JwzWSP&t=danyel%20cheeks%20seymore%20butts%20is%20blown%20away">Danyel Cheeks&amp;Seymore Butts Is Blown Away</a> <span style="color:#9a9aa8">(40:49 min)</span></li><li><a href="../watch.html?v=9RRbU7hEpzP&t=honey%20de%20jour%20seymore%20butts">Honey De Jour - Seymore Butts</a> <span style="color:#9a9aa8">(7:00 min)</span></li><li><a href="../watch.html?v=VUHgRkRSeVi&t=jr%20carrington%20seymore%20butts%20a%20pool%20party%20at%20seymore%20s%202">JR Carrington - Seymore Butts&#x27; A Pool Party At Seymore&#x27;s 2</a> <span style="color:#9a9aa8">(12:36 min)</span></li><li><a href="../watch.html?v=OzMrJingubf&t=Seymore%20Butts%20Best%20Butt%20In%20The%20West">Seymore Butts - Best Butt In The West</a> <span style="color:#9a9aa8">(15:12 min)</span></li><li><a href="../watch.html?v=NUR2cliubDs&t=seymore%20butts%20anal%20threesome%20upscale">Seymore Butts Anal Threesome (Upscale)</a> <span style="color:#9a9aa8">(27:06 min)</span></li><li><a href="../watch.html?v=3ix6DZQh9lG&t=seymore%20butts%20and%20the%20honeymooners%201992%20scene%201%20jazzmine">Seymore Butts And The Honeymooners (1992)   Scene 1   Jazzmine</a> <span style="color:#9a9aa8">(40:32 min)</span></li><li><a href="../watch.html?v=40kw660Vf2v&t=seymore%20butts%20and%20the%20honeymooners%201992%20scene%202%20alex%20jordan">Seymore Butts And The Honeymooners (1992)   Scene 2   Alex Jordan</a> <span style="color:#9a9aa8">(49:39 min)</span></li><li><a href="../watch.html?v=lRPGUaiSlZq&t=shanna%20mc%20cullough%20seymore%20butts%20meets%20the%20tushy%20girls%201997">Shanna Mc Cullough&amp;Seymore Butts Meets The Tushy Girls (1997)</a> <span style="color:#9a9aa8">(29:27 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="serena.html">Serena</a></li><li><a href="serenity.html">Serenity</a></li><li><a href="serenity-cox.html">Serenity Cox</a></li><li><a href="seth-gamble.html">Seth Gamble</a></li><li><a href="shane.html">Shane</a></li><li><a href="shanna-mccullough.html">Shanna McCullough</a></li><li><a href="sharka-blue.html">Sharka Blue</a></li><li><a href="sharon-kane.html">Sharon Kane</a></li></ul>
