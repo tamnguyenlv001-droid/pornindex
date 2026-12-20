@@ -16,7 +16,7 @@ a{color:#ff7ab0}
 #filters h3{color:#ffb300;font-size:14px;letter-spacing:1px;margin:16px 0 6px}
 #filters select,#filters input{width:100%;background:#15151f;color:#fff;border:1px solid #333344;border-radius:6px;padding:8px;margin:4px 0}
 #filters button{border:0;border-radius:6px;padding:10px 18px;font-weight:800;cursor:pointer}
-.mcard{display:inline-block;background:#15151f;border:1px solid #262633;border-radius:999px;padding:6px 14px;margin:3px;color:#fff;text-decoration:none;font-size:14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.mcard{display:block;background:#15151f;border:1px solid #262633;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;font-size:14px}.mcard img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#262633}.mcard .mn{display:block;font-weight:700;padding:8px 10px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcard .mv{display:block;color:#9a9aa8;font-size:12px;padding:0 10px 8px}
 .mcard:hover{border-color:#ffb300}
 .az button{background:#262633;color:#fff;border:0;border-radius:6px;padding:8px 0;width:38px;margin:2px;cursor:pointer;font-weight:700}
 .az button.on{background:#ffb300;color:#000}
@@ -102,5 +102,14 @@ document.getElementById('clear').onclick=()=>{letter='';
 const gp=new URLSearchParams(location.search).get('gender');
 if(gp)document.getElementById('f-gender').value=gp;
 apply();
+</script>
+<script>
+(function(){var cards=document.querySelectorAll('.mcard');
+cards.forEach(function(c){var n=c.textContent.trim();c.innerHTML='<img loading="lazy" alt="'+n+'"><span class="mn">'+n+'</span><span class="mv">'+(+c.dataset.videos||0).toLocaleString()+' videos</span>';});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var c=e.target;if(c.dataset.done)return;c.dataset.done=1;
+var n=c.querySelector('.mn').textContent;var p=new URLSearchParams({query:n,per_page:1,page:1,thumbsize:'big',order:'top-rated',gay:1,lq:0,fields:'pornstars',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){var v=(d.videos||[])[0];if(v&&v.default_thumb)c.querySelector('img').src=v.default_thumb.src;}).catch(function(){});})},{rootMargin:'600px'});
+cards.forEach(function(c){io.observe(c)});})();
 </script>
 </body></html>
