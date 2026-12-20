@@ -10,6 +10,21 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Keni Styles Videos \u2014 Pornindex","url":"https://pornindex.org/models/keni-styles.html","mainEntity":{"@type":"Person","name":"Keni Styles"}}</script>
 <style>body{font-family:system-ui,sans-serif;background:#0b0b10;color:#f5f5f7;max-width:1100px;margin:0 auto;padding:20px;line-height:1.6}a{color:#ff7ab0}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pornindex", "item": "https://pornindex.org/"}, {"@type": "ListItem", "position": 2, "name": "Models", "item": "https://pornindex.org/#models"}, {"@type": "ListItem", "position": 3, "name": "Keni Styles", "item": "https://pornindex.org/models/keni-styles.html"}]}</script></head><body>
+<header class="topbar" style="position:sticky;top:0;z-index:30;background:#0b0b10;padding:10px 0;border-bottom:1px solid #262633">
+  <nav style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <div style="font-size:28px;font-weight:900;letter-spacing:-.5px"><a href="../index.html" title="Pornindex home" style="color:inherit;text-decoration:none">Porn<span style="background:linear-gradient(90deg,#ff2e88,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent">index</span></a></div>
+    <a href="../index.html#videos" style="color:#fff;text-decoration:none;font-weight:700">Videos ▾</a>
+    <a href="../categories.html" style="color:#fff;text-decoration:none;font-weight:700">Categories ▾</a>
+    <a href="../models.html" style="color:#fff;text-decoration:none;font-weight:700">Pornstars ▾</a>
+    <a href="../blog.html" style="color:#fff;text-decoration:none;font-weight:700">Blog</a>
+    <a href="../sources.html" style="color:#fff;text-decoration:none;font-weight:700">More ▾</a>
+  </nav>
+  <form action="../index.html" method="get" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+    <input name="q" placeholder="Search a model or keyword…" autocomplete="off" style="flex:1;min-width:200px;background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:12px 14px;font-size:16px">
+    <button type="submit" style="background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#fff;font-weight:800;cursor:pointer;padding:12px 18px;border-radius:10px">Search</button>
+  </form>
+</header>
+
 <nav><a href="../index.html">Pornindex</a> &rsaquo; Models &rsaquo; Keni Styles</nav>
 <h1>Keni Styles Videos</h1>
 <p>Keni Styles (born 27 May 1981) is a British-French-Thai former pornographic actor. Keni Styles ranks #746 in the Pornindex Top 1,000, with about 155 videos indexed. <span style="color:#9a9aa8;font-size:13px">(Description: <a href="https://en.wikipedia.org/wiki/Keni_Styles" target="_blank" rel="nofollow noopener">Wikipedia</a>, CC BY-SA)</span></p>
@@ -39,36 +54,21 @@ document.getElementById('more').onclick=load;load();
 <h2>More models</h2><ul><li><a href="kelly-trump.html">Kelly Trump</a></li><li><a href="kendall-karson.html">Kendall Karson</a></li><li><a href="kendra-lust.html">Kendra Lust</a></li><li><a href="kendra-sunderland.html">Kendra Sunderland</a></li><li><a href="kenna-james.html">Kenna James</a></li><li><a href="kennedy-leigh.html">Kennedy Leigh</a></li><li><a href="kenzie-anne.html">Kenzie Anne</a></li><li><a href="kenzie-reeves.html">Kenzie Reeves</a></li></ul>
 <footer><p>Adults only (18+). Pornindex is an index and search site; all videos belong to their source sites.</p></footer>
 
-<div id="player" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;align-items:center;justify-content:center;padding:16px">
- <div style="width:min(960px,100%)">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
-   <div id="player-title" style="font-weight:700;font-size:15px"></div>
-   <button id="player-close" type="button" style="background:#ff2e88;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">Close ✕</button>
-  </div>
-  <div style="aspect-ratio:16/9;background:#000"><iframe id="player-frame" style="width:100%;height:100%;border:0" allowfullscreen allow="autoplay; fullscreen"></iframe></div>
- </div>
-</div>
 <script>
-(function(){
- var box=document.getElementById('player'),frame=document.getElementById('player-frame'),ttl=document.getElementById('player-title');
- function close(){box.style.display='none';frame.src='';}
- document.getElementById('player-close').onclick=close;
- box.addEventListener('click',function(e){if(e.target===box)close();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
- document.addEventListener('click',function(e){
-  var a=e.target.closest('a'); if(!a)return;
-  var embed=a.getAttribute('data-embed');
-  if(!embed){
-   var m=(a.getAttribute('href')||'').match(/out\.html\?l=([^&]+)/);
-   if(m){try{var u=decodeURIComponent(m[1]);
-     var id=u.match(/eporner\.com\/(?:hd-porn|video[^/]*)\/([A-Za-z0-9]+)\//);
-     if(id)embed='https://www.eporner.com/embed/'+id[1]+'/';}catch(err){}}
-  }
-  if(!embed)return;
-  e.preventDefault();
-  ttl.textContent=(a.querySelector('.title')||a).textContent.trim().slice(0,120);
-  frame.src=embed; box.style.display='flex';
- });
-})();
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a'); if(!a)return;
+ var embed=a.getAttribute('data-embed'),id=null;
+ if(embed){var m=embed.match(/embed\/([A-Za-z0-9]+)\//); if(m)id=m[1];}
+ if(!id){var m2=(a.getAttribute('href')||'').match(/out\.html\?l=([^&]+)/);
+  if(m2){try{var u=decodeURIComponent(m2[1]);
+   var m3=u.match(/eporner\.com\/(?:hd-porn|video[^/]*)\/([A-Za-z0-9]+)\//);
+   if(m3)id=m3[1];}catch(err){}}}
+ if(!id)return;
+ e.preventDefault();
+ var title=((a.querySelector('.title')||a).textContent||'').trim().slice(0,140);
+ var q=(document.getElementById('q')||{}).value||title;
+ var prefix=/\/(models|categories)\//.test(location.pathname)?'../':'';
+ location.href=prefix+'watch.html?v='+encodeURIComponent(id)+'&t='+encodeURIComponent(title)+'&q='+encodeURIComponent(q);
+});
 </script>
 </body></html>
