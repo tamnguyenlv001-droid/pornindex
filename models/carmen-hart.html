@@ -43,7 +43,7 @@
 <h1>Carmen Hart Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#256</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>42</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Carmen Hart Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Carmen Hart";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Carmen Hart Movie &amp; Video Index</h2><p>10 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=0LyNHq1ifoP&t=carmen%20hart%20randy%20spears%20girl%20in%206c">Carmen Hart &amp; Randy Spears - Girl In 6C</a> <span style="color:#9a9aa8">(17:15 min)</span></li><li><a href="../watch.html?v=iVTt8jGWNVk&t=carmen%20hart%20ryder%20skye%20carmen%20goes%20south">Carmen Hart &amp; Ryder Skye - Carmen Goes South</a> <span style="color:#9a9aa8">(10:14 min)</span></li><li><a href="../watch.html?v=diKrB1xIeKA&t=carmen%20hart%20fucks%20in%20the%20bathroom">Carmen Hart fucks in the bathroom</a> <span style="color:#9a9aa8">(6:40 min)</span></li><li><a href="../watch.html?v=6HtnohaEKpB&t=carmen%20hart%20sucks%20cowboy%20cock">Carmen Hart sucks cowboy cock</a> <span style="color:#9a9aa8">(5:47 min)</span></li><li><a href="../watch.html?v=gylkkxlTyOg&t=carmen%20hart%20x%20ryder%20skye">Carmen Hart X Ryder Skye</a> <span style="color:#9a9aa8">(10:14 min)</span></li><li><a href="../watch.html?v=ejhKyPgLxHy&t=carmen%20hart%20daisy%20marie%20lindsey%20meadows%20hollie%20stevens%20mckenzee%20miles%20randy%20spears%20pleasure%20principle">Carmen Hart, Daisy Marie, Lindsey Meadows, Hollie Stevens, McKenzee Miles &amp; Randy Spears - Pleasure Principle</a> <span style="color:#9a9aa8">(9:22 min)</span></li><li><a href="../watch.html?v=YfQWQNvKGW8&t=dark%20haired%20beauty%20gets%20nailed%20by%20a%20hung%20stud">Dark haired beauty gets nailed by a hung stud</a> <span style="color:#9a9aa8">(16:30 min)</span></li><li><a href="../watch.html?v=DQgvAFjdfbo&t=jessica%20drake%20fucks%20in%206c">Jessica Drake Fucks In 6c</a> <span style="color:#9a9aa8">(16:41 min)</span></li><li><a href="../watch.html?v=ysc9TUBRpeL&t=Juicy%20Pussy%20Under%20Pink%20Leggings">Juicy Pussy Under Pink Leggings</a> <span style="color:#9a9aa8">(4:49 min)</span></li><li><a href="../watch.html?v=ol028w6rRrC&t=threesome%20FFM">threesome FFM</a> <span style="color:#9a9aa8">(6:24 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="carla-cox.html">Carla Cox</a></li><li><a href="carmel-moore.html">Carmel Moore</a></li><li><a href="carmella-bing.html">Carmella Bing</a></li><li><a href="carmen-caliente.html">Carmen Caliente</a></li><li><a href="carmen-luvana.html">Carmen Luvana</a></li><li><a href="carol-connors.html">Carol Connors</a></li><li><a href="caroline-pierce.html">Caroline Pierce</a></li><li><a href="carter-cruise.html">Carter Cruise</a></li></ul>

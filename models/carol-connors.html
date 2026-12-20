@@ -43,7 +43,7 @@
 <h1>Carol Connors Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>2</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>3</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#485</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>2</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>3</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>74</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Carol Connors Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Carol Connors";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Carol Connors Movie &amp; Video Index</h2><p>15 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=zyATD8Jh4Xm&t=1978%20erotic%20adventures%20of%20candy">1978 - Erotic Adventures Of Candy</a> <span style="color:#9a9aa8">(85:52 min)</span></li><li><a href="../watch.html?v=Jg9p7WiTHWe&t=1978%20erotic%20adventures%20of%20candy">1978 Erotic Adventures Of Candy</a> <span style="color:#9a9aa8">(85:52 min)</span></li><li><a href="../watch.html?v=onN4qX9qKD8&t=brew">Brew</a> <span style="color:#9a9aa8">(66:38 min)</span></li><li><a href="../watch.html?v=OE9D2V7YZ2O&t=candy%20hollywood%20hd%20carol%20conners%20wendy%20williams%20desiraee%20cousteau">Candy  Hollywood HD (Carol Conners, Wendy Williams, Desiraee Cousteau)</a> <span style="color:#9a9aa8">(77:03 min)</span></li><li><a href="../watch.html?v=wEE0hoMdDpT&t=carol%20connors">carol connors</a> <span style="color:#9a9aa8">(1:21 min)</span></li><li><a href="../watch.html?v=3eQhzN2SEnJ&t=chicago%20get%20together%20usa%201973%20carol%20connors">Chicago Get-Together (USA 1973, Carol Connors)</a> <span style="color:#9a9aa8">(58:56 min)</span></li><li><a href="../watch.html?v=0cTMq72MbYF&t=classic%20bj%20scene">Classic BJ Scene</a> <span style="color:#9a9aa8">(12:54 min)</span></li><li><a href="../watch.html?v=tHla3F2Kitx&t=classic%20hairy%20pussies">Classic Hairy Pussies</a> <span style="color:#9a9aa8">(79:06 min)</span></li><li><a href="../watch.html?v=apfJlR9l7SK&t=erotic%20adventures%20of%20carol%20connors%2060fps">Erotic Adventures Of  Carol Connors 60FPS</a> <span style="color:#9a9aa8">(85:39 min)</span></li><li><a href="../watch.html?v=OJ6jMbYjVSg&t=erotic%20adventures%20of%20candy%201978%20uhd%20remastered">Erotic Adventures Of Candy (1978) UHD Remastered</a> <span style="color:#9a9aa8">(85:52 min)</span></li><li><a href="../watch.html?v=wOQqwgkYdG3&t=in%20and%20out%20of%20wedlock%20usa%201972%20carol%20connors%20susan%20finnigan">In And Out Of Wedlock (USA 1972, Carol Connors, Susan Finnigan)</a> <span style="color:#9a9aa8">(70:20 min)</span></li><li><a href="../watch.html?v=ladsBA04V2X&t=las%20aventuras%20eroticas%20de%20candy%201978">Las Aventuras Eroticas De Candy (1978)</a> <span style="color:#9a9aa8">(85:52 min)</span></li><li><a href="../watch.html?v=Mg8SKJZPDP1&t=makeshift%20brothel%20usa%201973%20mary%20flemming%20carol%20connors">Makeshift Brothel (USA 1973,, Mary Flemming, Carol Connors)</a> <span style="color:#9a9aa8">(56:16 min)</span></li><li><a href="../watch.html?v=qf9q24N5Pbr&t=my%20sweet%20cousin%20usa%201972%20carol%20connors">My Sweet Cousin (USA 1972, Carol Connors)</a> <span style="color:#9a9aa8">(54:57 min)</span></li><li><a href="../watch.html?v=mFHEgY6TGMd&t=sweet%20savage%201978">Sweet Savage (1978)</a> <span style="color:#9a9aa8">(76:44 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="carmella-bing.html">Carmella Bing</a></li><li><a href="carmen-caliente.html">Carmen Caliente</a></li><li><a href="carmen-hart.html">Carmen Hart</a></li><li><a href="carmen-luvana.html">Carmen Luvana</a></li><li><a href="caroline-pierce.html">Caroline Pierce</a></li><li><a href="carter-cruise.html">Carter Cruise</a></li><li><a href="casey-calvert.html">Casey Calvert</a></li><li><a href="cassidey.html">Cassidey</a></li></ul>
