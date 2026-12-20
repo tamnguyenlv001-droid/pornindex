@@ -43,7 +43,7 @@
 <h1>Chloe Jones Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>5</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>21</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#301</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>5</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>21</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>51</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>165 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Chloe Jones Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Chloe Jones";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Chloe Jones Movie &amp; Video Index</h2><p>21 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=MURPjviDLgV&t=airtight%20gang%20bang%20chloe%20amour%20rob%20piper%20alex%20jones%20hollywood%20cash">Airtight Gang Bang Chloe Amour, Rob Piper, Alex Jones, Hollywood Cash</a> <span style="color:#9a9aa8">(6:16 min)</span></li><li><a href="../watch.html?v=NyhQRBPrvb7&t=blonde%20fuck%20pov%2018%2006%2015h">Blonde Fuck Pov 18 06 15H</a> <span style="color:#9a9aa8">(34:09 min)</span></li><li><a href="../watch.html?v=09JI6q5OHLr&t=blonde%20hottie%20in%20a%20skirt">Blonde Hottie In A Skirt</a> <span style="color:#9a9aa8">(35:46 min)</span></li><li><a href="../watch.html?v=HbNk85SSiph&t=chloe%20amour%20s%20ultimate%20threesome%20adventure%20with%20rob%20piper%20alex%20jones%20and%20hollywood%20cash%20double%20penetration%20and%20cum%20facials%20galore">Chloe Amour&#x27;s Ultimate Threesome Adventure With Rob Piper, Alex Jones, And Hollywood Cash: Double Penetration And Cum Facials Galore!</a> <span style="color:#9a9aa8">(6:08 min)</span></li><li><a href="../watch.html?v=d4kdiJAdBRP&t=Chloe%20Jones%20doing%20nice%20blowjob">Chloe Jones doing nice blowjob</a> <span style="color:#9a9aa8">(3:04 min)</span></li><li><a href="../watch.html?v=g3vFw4CpoCg&t=coming%20from%20behind%202004">Coming From Behind 2004</a> <span style="color:#9a9aa8">(89:25 min)</span></li><li><a href="../watch.html?v=yr5JURBj0CM&t=dream%20girls%20fantasy">Dream Girls Fantasy</a> <span style="color:#9a9aa8">(30:59 min)</span></li><li><a href="../watch.html?v=HH8WS5NZQNr&t=dykes%20organize%20threesome%20full%20of%20licking%20and%20sucking%20pussy">Dykes organize threesome full of licking and sucking pussy</a> <span style="color:#9a9aa8">(6:14 min)</span></li><li><a href="../watch.html?v=SqW9Gu8jchr&t=dykes%20threesome%20pussy%20licking%20and%20sucking%20adventure">Dykes&#x27; threesome pussy licking and sucking adventure</a> <span style="color:#9a9aa8">(6:15 min)</span></li><li><a href="../watch.html?v=FuG2yo1PyxR&t=en%20normandie%20avec%20julie%202018%20french%20xxx">En Normandie Avec Julie(2018).FRENCH.XXX</a> <span style="color:#9a9aa8">(115:42 min)</span></li><li><a href="../watch.html?v=VTKaHsePmdT&t=hollywood%20cash%20alex%20jones%20and%20chloe%20surreal%20take%20control%20in%20an%20unforgettable%20encounter">Hollywood Cash, Alex Jones, And Chloe Surreal Take Control In An Unforgettable Encounter</a> <span style="color:#9a9aa8">(8:00 min)</span></li><li><a href="../watch.html?v=OmsbC2uL9Zq&t=horny%20jenna%20sativa%20rips%20petite%20chloe%20cherry%20s%20top%20off%20they%20scissor%20hard%20with%20no%20one%20hear">Horny Jenna Sativa Rips Petite Chloe Cherry&#x27;s Top Off &amp; They Scissor Hard With No One  Hear</a> <span style="color:#9a9aa8">(16:11 min)</span></li><li><a href="../watch.html?v=Y53xbOV7LZ9&t=hqcollect%202508">Hqcollect 2508</a> <span style="color:#9a9aa8">(41:19 min)</span></li><li><a href="../watch.html?v=zQBdNUiroTI&t=lady%20in%20pink%20blows%20my%20cock%20and%20enjoys%20the%20arousement">Lady In Pink Blows My Cock And Enjoys The Arousement</a> <span style="color:#9a9aa8">(6:59 min)</span></li><li><a href="../watch.html?v=bLt2wpmFIlI&t=lesbian%20threesome%20in%20the%20cockpit">Lesbian Threesome In The Cockpit</a> <span style="color:#9a9aa8">(14:50 min)</span></li><li><a href="../watch.html?v=NhHOEo208c6&t=love%20machine">Love Machine</a> <span style="color:#9a9aa8">(82:54 min)</span></li><li><a href="../watch.html?v=kJR5cT1VtUX&t=pay%20full%20movie%20stephanie%20swift%20shayla%20la%20veaux%20johnni%20black%20chloe%20nicole%20jennifer%20avalon%20deva%20station%20alexandra%20silk%201997">Pay (Full Movie. Stephanie Swift, Shayla La Veaux, Johnni Black, Chloe Nicole, Jennifer Avalon, Deva Station, Alexandra Silk) 1997</a> <span style="color:#9a9aa8">(87:54 min)</span></li><li><a href="../watch.html?v=4ljY46fALWD&t=showcases%20chloe%20cherry%202%20scenes%20in%201">Showcases: Chloe Cherry - 2 Scenes In 1</a> <span style="color:#9a9aa8">(6:06 min)</span></li><li><a href="../watch.html?v=bLloPBcNOCZ&t=t%20j%20hart%20inside%20the%20mind%20of%20chloe%20jones">T.J. Hart&amp;Inside The Mind Of Chloe Jones</a> <span style="color:#9a9aa8">(16:38 min)</span></li><li><a href="../watch.html?v=RAH22JIhaQ9&t=vintage%20babe%20has%20her%20pussy%20destroyed%20after%20throat%20fucking">Vintage babe has her pussy destroyed after throat fucking</a> <span style="color:#9a9aa8">(5:59 min)</span></li><li><a href="../watch.html?v=a4nNH5ttcsp&t=virtual%20sex%20with%20chloe%20jones%202001%20hd%20upscale">Virtual Sex With Chloe Jones (2001) - HD Upscale</a> <span style="color:#9a9aa8">(77:50 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="cherry-kiss.html">Cherry Kiss</a></li><li><a href="chloe.html">Chloe</a></li><li><a href="chloe-amour.html">Chloe Amour</a></li><li><a href="chloe-cherry.html">Chloe Cherry</a></li><li><a href="chloe-vevrier.html">Chloe Vevrier</a></li><li><a href="chloe-des-lysses.html">Chloë des Lysses</a></li><li><a href="choky-ice.html">Choky Ice</a></li><li><a href="christi-lake.html">Christi Lake</a></li></ul>
