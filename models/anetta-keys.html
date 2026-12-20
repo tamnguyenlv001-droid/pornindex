@@ -43,7 +43,7 @@
 <h1>Anetta Keys Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>1,348</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#702</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>1,348</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>43</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>165 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Anetta Keys Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Anetta Keys";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Anetta Keys Movie &amp; Video Index</h2><p>21 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=xJTUyeadVPY&t=67699%20dvx%20total%20babe%20vol1%206%20adriana%20ashley%20long%20cheyne%20collins%20avy%20scott%20jazz%20joe%20monti%20judy%20star%20kathy%20anderson%20kelly%20nella%20peter%20rain%20slimshady">67699 DVX TOTAL BABE VOL1 6 Adriana, Ashley Long, Cheyne Collins, Avy Scott, Jazz, Joe Monti, Judy Star, Kathy Anderson, Kelly, Nella, Peter Rain, Slimshady</a> <span style="color:#9a9aa8">(14:39 min)</span></li><li><a href="../watch.html?v=J0S6Vf0eByX&t=anetta%20keys%20locker%20room%20lovers%202%20sc%201">Anetta Keys&amp;locker Room Lovers 2 Sc.1</a> <span style="color:#9a9aa8">(28:23 min)</span></li><li><a href="../watch.html?v=357TKiLoP1M&t=anetta%20keys%20pussy%20eaters%20bonus%20sc%208">Anetta Keys&amp;pussy Eaters Bonus Sc.8</a> <span style="color:#9a9aa8">(2:03 min)</span></li><li><a href="../watch.html?v=axcjSGHbz8y&t=anetta%20keys%20pussy%20eaters%20sc%203">Anetta Keys&amp;pussy Eaters Sc.3</a> <span style="color:#9a9aa8">(23:33 min)</span></li><li><a href="../watch.html?v=7UQoWspmBst&t=anetta%20keys%20relazioni%20intime%20sc%202">Anetta Keys&amp;relazioni Intime Sc.2</a> <span style="color:#9a9aa8">(20:16 min)</span></li><li><a href="../watch.html?v=IsgRc0jY9pR&t=anetta%20keys%20self%20service%20sc%209">Anetta Keys&amp;self Service Sc.9</a> <span style="color:#9a9aa8">(22:19 min)</span></li><li><a href="../watch.html?v=b1gXEHV8Zm4&t=anetta%20keys%20total%20babe%20sc%203">Anetta Keys&amp;total Babe Sc.3</a> <span style="color:#9a9aa8">(14:40 min)</span></li><li><a href="../watch.html?v=uXYMsqHHMQx&t=beautiful%20lesbians%20having%20hardcore%20strap%20on%20sex%20in%20pool">Beautiful Lesbians Having Hardcore Strap-on Sex In Pool</a> <span style="color:#9a9aa8">(15:49 min)</span></li><li><a href="../watch.html?v=v0Rqfs95mj5&t=best%20lesbian%20kiss%20sex%20and%20ryan%20strapon%20girlcompeers%20can%20t%20get%20enough">Best lesbian kiss sex and ryan strapon Girlcompeers can&#x27;t get enough</a> <span style="color:#9a9aa8">(5:55 min)</span></li><li><a href="../watch.html?v=aXmhNBXo8w9&t=cindy%20k%20ksenia%20darlene%20anna%20margaux%20tatiana%20oral%20trio%20a%20k%20a%20literary%20threesome%202004">Cindy K (Ksenia)★Darlene (Anna)★Margaux (Tatiana) – Oral Trio A.k.a. Literary Threesome (2004)</a> <span style="color:#9a9aa8">(19:00 min)</span></li><li><a href="../watch.html?v=EHwbAaPazaD&t=hot%20sex%20after%20playing%20in%20the%20kitchen">Hot sex after playing in the kitchen</a> <span style="color:#9a9aa8">(27:42 min)</span></li><li><a href="../watch.html?v=wRv9jxjiOb3&t=lesbian%20outdoor%20masturbation%20with%20a%20banana">Lesbian outdoor masturbation with a banana</a> <span style="color:#9a9aa8">(9:28 min)</span></li><li><a href="../watch.html?v=CjtjFoNALPQ&t=lick%20divinity%20love%20licking%20main%20anetta%20keys">LICK - Divinity Love Licking Main Anetta Keys</a> <span style="color:#9a9aa8">(8:00 min)</span></li><li><a href="../watch.html?v=rvCCayZGusw&t=linda%20is%20self%20love%20slut">Linda is Self-Love Slut</a> <span style="color:#9a9aa8">(10:24 min)</span></li><li><a href="../watch.html?v=qeEdHJqYiAN&t=one%20touch%20and%20the%20world%20fell%20away">One Touch and the World Fell Away</a> <span style="color:#9a9aa8">(6:59 min)</span></li><li><a href="../watch.html?v=DCwDVziwGao&t=sexy%20all%20natural%20babe%20anetta%20keys%20showing%20of%20stunning%20natural%20naked%20body">Sexy all natural babe Anetta Keys showing of stunning natural naked body</a> <span style="color:#9a9aa8">(6:00 min)</span></li><li><a href="../watch.html?v=EJBpCzlDn0f&t=skinny%20girl%20solo%20in%20front%20of%20mirror">Skinny Girl Solo In Front Of Mirror</a> <span style="color:#9a9aa8">(8:17 min)</span></li><li><a href="../watch.html?v=JAzrtYIznwZ&t=SOLOGIRLSMANIA%20beautiful%20Anita%20Keys%20big%20dildo%20in%20tiny%20pussy">SOLOGIRLSMANIA beautiful Anita Keys big dildo in tiny pussy</a> <span style="color:#9a9aa8">(10:01 min)</span></li><li><a href="../watch.html?v=Zk9iN2ECPMF&t=sweet%20ladies%20solo">Sweet Ladies Solo</a> <span style="color:#9a9aa8">(5:20 min)</span></li><li><a href="../watch.html?v=rRFfEn3uDDQ&t=two%20beautiful%20lesbian%20girl%20and%20hot%20masturbation">Two beautiful lesbian girl and hot masturbation</a> <span style="color:#9a9aa8">(19:52 min)</span></li><li><a href="../watch.html?v=h9MUD4x1pRX&t=two%20lesbian%20girl%20and%20outdoor%20masturbation">Two lesbian girl and outdoor masturbation</a> <span style="color:#9a9aa8">(9:44 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="ana-nova.html">Ana Nova</a></li><li><a href="andie-valentino.html">Andie Valentino</a></li><li><a href="andressa-urach.html">Andressa Urach</a></li><li><a href="andy-san-dimas.html">Andy San Dimas</a></li><li><a href="anette-dawn.html">Anette Dawn</a></li><li><a href="angel.html">Angel</a></li><li><a href="angel-dark.html">Angel Dark</a></li><li><a href="angel-kelly.html">Angel Kelly</a></li></ul>
