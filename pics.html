@@ -69,7 +69,7 @@ header button{background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#
   </header>
 <nav><a href="index.html">Pornindex</a> &rsaquo; Pics &amp; GIFs</nav>
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-<h1 style="margin:10px 0">Porn Pics &amp; GIFs</h1><div class="tabs"><button type="button" id="mode-pics" class="on">Photos</button> <button type="button" id="mode-gifs">GIFs (animated)</button></div>
+<h1 style="margin:10px 0">Porn Pics &amp; GIFs</h1><div class="tabs"><button type="button" id="mode-pics">Photos</button> <button type="button" id="mode-gifs" class="on">GIFs (animated)</button></div>
 <div class="tabs">
 <button type="button" data-order="latest" class="on">Most recent</button>
 <button type="button" data-order="most-popular">Most viewed</button>
@@ -112,7 +112,6 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   b.classList.add('on');order=b.dataset.order;load(true);});
 $('#pform').onsubmit=e=>{e.preventDefault();query=$('#pq').value.trim()||'all';load(true);};
 $('#more').onclick=()=>{page++;load(false);};
-load(true);
 let gifTimer=null;
 function setMode(gif){
   document.getElementById('mode-pics').classList.toggle('on',!gif);
@@ -141,6 +140,8 @@ document.getElementById('mode-gifs').onclick=async()=>{
     }).join('')||'No GIFs found. Try another search.';
   }catch(e){wall.innerHTML='GIFs could not load. Try again.';}
 };
-document.getElementById('mode-pics').onclick=()=>{setMode(false);load(true);};
+document.getElementById('mode-pics').onclick=()=>{setMode(false);document.getElementById('more').style.display='';load(true);};
+document.getElementById('more').style.display='none';
+document.getElementById('mode-gifs').click();
 </script>
 </body></html>
