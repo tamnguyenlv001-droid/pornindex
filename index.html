@@ -73,11 +73,11 @@
     <input id="q" placeholder="Search a model or keyword…" autocomplete="off">
     <select id="orient" title="Orientation">
       <option value="straight" selected>✓ Straight</option>
-      <option value="gay">Gay Men Men</option>
+      <option value="gay">Gay Men</option>
       <option value="trans">Trans</option>
       <option value="straight-gay">Straight &amp; Gay Men</option>
       <option value="straight-trans">Straight &amp; Trans</option>
-      <option value="gay-trans">Gay Men Men &amp; Trans</option>
+      <option value="gay-trans">Gay Men &amp; Trans</option>
       <option value="all">All</option>
     </select>
     <select id="order">
@@ -179,7 +179,7 @@ const MODELS=["Aaliyah Love", "Abbey Brooks", "Abella Anderson", "Abella Danger"
 const slugify=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 $('#enter').onclick=()=>{localStorage.setItem('pi18','1');$('#gate').style.display='none';run('Angela White',1,true)};if(localStorage.getItem('pi18')==='1'){$('#gate').style.display='none';run('Angela White',1,true)}
 document.querySelectorAll('#sidebar .opt').forEach(b=>b.onclick=()=>{const k=b.dataset.prod!==undefined?'prod':b.dataset.qual!==undefined?'qual':'dur';document.querySelectorAll('#sidebar .opt[data-'+k+']').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(k==='prod')prodFilter=b.dataset.prod;else if(k==='qual')qualFilter=b.dataset.qual;else $('#f-dur').value=b.dataset.dur;if(currentQuery)run(currentQuery,1,true)});
-const _q=new URLSearchParams(location.search).get('q');if(_q){$('#q').value=_q;if(localStorage.getItem('pi18')==='1')run(_q,1,true);else $('#enter').addEventListener('click',()=>run(_q,1,true))}
+const _sp=new URLSearchParams(location.search);if(_sp.get('orient'))$('#orient').value=_sp.get('orient');if(_sp.get('sort'))$('#f-sort').value=_sp.get('sort');const _q=_sp.get('q');if(_q){$('#q').value=_q;if(localStorage.getItem('pi18')==='1')run(_q,1,true);else $('#enter').addEventListener('click',()=>run(_q,1,true))}
 const _dmn=$('#dur-min'),_dmx=$('#dur-max');const _dl=()=>{$('#dur-min-label').textContent=_dmn.value+' min';$('#dur-max-label').textContent=+_dmx.value>=60?'1h+':_dmx.value+' min'};_dmn.oninput=_dl;_dmx.oninput=_dl;$('#dur-apply').onclick=()=>{$('#f-dur').value=_dmn.value;durMax=+_dmx.value>=60?0:+_dmx.value;if(currentQuery)run(currentQuery,1,true)};$('#dur-clear').onclick=()=>{_dmn.value=0;_dmx.value=60;_dl();$('#f-dur').value='0';durMax=0;prodFilter='';qualFilter='';document.querySelectorAll('#sidebar .opt').forEach(x=>x.classList.toggle('on',x.dataset.prod===''||x.dataset.qual===''));if(currentQuery)run(currentQuery,1,true)};document.querySelectorAll('#sidebar .menu a[data-order]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#order').value=a.dataset.order;$('#f-sort').value=a.dataset.order==='top-weekly'?'top-rated':a.dataset.order;run(currentQuery||'all',1,true)});$('#m-history').onclick=e=>{e.preventDefault();$('#status').textContent=watched.size?('History: '+watched.size+' videos watched on this device. Use Hide watched to filter them out.'):'No watch history on this device yet.'};
 $('#form').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)run(q,1,true)};
 

@@ -51,11 +51,11 @@ header button{background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#
     <input id="q" placeholder="Search a model or keyword…" autocomplete="off">
     <select id="orient" title="Orientation">
       <option value="straight" selected>✓ Straight</option>
-      <option value="gay">Gay Men Men</option>
+      <option value="gay">Gay Men</option>
       <option value="trans">Trans</option>
       <option value="straight-gay">Straight &amp; Gay Men</option>
       <option value="straight-trans">Straight &amp; Trans</option>
-      <option value="gay-trans">Gay Men Men &amp; Trans</option>
+      <option value="gay-trans">Gay Men &amp; Trans</option>
       <option value="all">All</option>
     </select>
     <select id="order">
@@ -78,7 +78,7 @@ header button{background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#
 </div>
 <form id="pform" style="display:flex;gap:8px;margin:10px 0">
 <input id="pq" placeholder="Search pics…" style="flex:1;background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:12px 14px;font-size:16px">
-<button type="submit" style="background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;cursor:pointer">Search</button>
+<select name="orient" style="background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:12px 14px;font-size:16px"><option value="straight" selected>✓ Straight</option><option value="gay">Gay Men</option><option value="trans">Trans</option><option value="straight-gay">Straight &amp; Gay Men</option><option value="straight-trans">Straight &amp; Trans</option><option value="gay-trans">Gay Men &amp; Trans</option><option value="all">All</option></select><select name="sort" style="background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:12px 14px;font-size:16px"><option value="top-rated" selected>Top rated</option><option value="most-popular">Popularity</option><option value="latest">Latest</option><option value="longest">Longest</option></select><button type="submit" style="background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;cursor:pointer">Search</button>
 </form>
 <p style="color:#9a9aa8">Photo galleries from indexed videos — click a pic to watch. Adults only (18+).</p>
 <div class="masonry" id="pics"></div>
