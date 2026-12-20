@@ -949,5 +949,5 @@ document.getElementById('filter')?.addEventListener('input',e=>{
   document.querySelectorAll('.letter-group').forEach(g=>{const any=[...g.children].some(c=>c.style.display!=='none');g.style.display=any?'':'none';const h=g.previousElementSibling;if(h&&h.classList.contains('letter'))h.style.display=any?'':'none';});
 });
 </script>
-</body>
+<script>document.querySelectorAll(".dude-rest").forEach(function(r){var f=r.previousElementSibling;while(r.firstChild)f.appendChild(r.firstChild);r.remove();});</script></body>
 </html>
