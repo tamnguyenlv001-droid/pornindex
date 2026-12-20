@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Liz Vicious Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Liz Vicious";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Liz Vicious Movie &amp; Video Index</h2><p>13 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=bL9xRroWobb&t=80010%20chick%20flick%2004%202%20honey%20jodie%20moore%20cameron%20cain%20karen%20bless%20lisa%20marie%20lola%20lane%20mya%20mason%20naudia%20nyce%20nautica%20shayla%20sky%20taylor%20velvet%20rose">80010 Chick Flick 04 2 Honey, Jodie Moore, Cameron Cain, Karen Bless, Lisa Marie, Lola Lane, Mya Mason, Naudia Nyce, Nautica, Shayla, Sky Taylor, Velvet Rose</a> <span style="color:#9a9aa8">(22:51 min)</span></li><li><a href="../watch.html?v=4BpgqojwAht&t=Cute%20Melissa%20Is%20Playful%20Babe">Cute Melissa Is Playful Babe</a> <span style="color:#9a9aa8">(15:14 min)</span></li><li><a href="../watch.html?v=5oBw6bixWbG&t=fuck%20and%20suck%20liz%20vicious">Fuck And Suck Liz Vicious</a> <span style="color:#9a9aa8">(20:35 min)</span></li><li><a href="../watch.html?v=0ZOP0wESnqo&t=liz%20vicious">Liz Vicious</a> <span style="color:#9a9aa8">(8:00 min)</span></li><li><a href="../watch.html?v=8sVgCU8LbtJ&t=liz%20vicious%20playing%20in%20the%20park%20ai%20enhanced%20upscaled">Liz Vicious - Playing in the Park - AI Enhanced Upscaled</a> <span style="color:#9a9aa8">(4:45 min)</span></li><li><a href="../watch.html?v=XPQJOgkjm8J&t=liz%20vicious%20compilation">LIZ VICIOUS COMPILATION</a> <span style="color:#9a9aa8">(288:29 min)</span></li><li><a href="../watch.html?v=a8tv7PGcGWQ&t=liz%20vicious%20compilation%20strip%20sex">Liz Vicious Compilation Strip Sex</a> <span style="color:#9a9aa8">(7:36 min)</span></li><li><a href="../watch.html?v=CbM3tP2QqsC&t=liz%20vicious%20cumpilation">LIZ VICIOUS Cumpilation</a> <span style="color:#9a9aa8">(11:12 min)</span></li><li><a href="../watch.html?v=LO8ziMyxSwP&t=liz%20vicious%20hotel%20traveling">liz vicious hotel traveling</a> <span style="color:#9a9aa8">(16:17 min)</span></li><li><a href="../watch.html?v=TxAk9pRX8EB&t=liz%20vicious%20presents%20misspoon69">Liz Vicious Presents Misspoon69</a> <span style="color:#9a9aa8">(22:47 min)</span></li><li><a href="../watch.html?v=0ptvY4Jsy68&t=liz%20vicious%20pussy%20play%20close%20up">Liz Vicious Pussy Play Close Up</a> <span style="color:#9a9aa8">(5:32 min)</span></li><li><a href="../watch.html?v=DuDPgQBhecI&t=liz%20vicious%20smoking%20and%20teasing%20on%20cam">Liz Vicious Smoking and Teasing on cam</a> <span style="color:#9a9aa8">(8:41 min)</span></li><li><a href="../watch.html?v=MCXgEX5Kt1o&t=liz%20vicious%20victorian%20fantasy">Liz Vicious Victorian_Fantasy___</a> <span style="color:#9a9aa8">(11:58 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="lisa-sparxxx.html">Lisa Sparxxx</a></li><li><a href="little-caprice.html">Little Caprice</a></li><li><a href="liya-silver.html">Liya Silver</a></li><li><a href="liz-jordan.html">Liz Jordan</a></li><li><a href="liza-del-sierra.html">Liza del Sierra</a></li><li><a href="lizz-tayler.html">Lizz Tayler</a></li><li><a href="lola-foxx.html">Lola Foxx</a></li><li><a href="lola-myluv.html">Lola Myluv</a></li></ul>
