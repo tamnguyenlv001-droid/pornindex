@@ -966,5 +966,5 @@ document.getElementById('filter')?.addEventListener('input',e=>{
   document.querySelectorAll('.letter-group').forEach(g=>{const any=[...g.children].some(c=>c.style.display!=='none');g.style.display=any?'':'none';const h=g.previousElementSibling;if(h&&h.classList.contains('letter'))h.style.display=any?'':'none';});
 });
 </script>
-<script>document.querySelectorAll(".dude-rest").forEach(function(r){var f=r.previousElementSibling;while(r.firstChild)f.appendChild(r.firstChild);r.remove();});</script><script>document.querySelectorAll(".dude-btn").forEach(function(b){b.addEventListener("click",function(e){var ol=b.closest(".dude-card").querySelector("ol");if(!ol.classList.contains("open")){e.preventDefault();ol.classList.add("open");ol.style.maxHeight="none";ol.style.overflow="visible";b.textContent=b.textContent.replace("→","⌄");}});});</script></body>
+<script>document.querySelectorAll(".dude-rest").forEach(function(r){var f=r.previousElementSibling;while(r.firstChild)f.appendChild(r.firstChild);r.remove();});</script></body>
 </html>
