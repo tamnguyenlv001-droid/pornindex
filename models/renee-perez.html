@@ -43,7 +43,7 @@
 <h1>Renee Perez Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>65</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#647</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>65</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>42</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>165 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Renee Perez Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Renee Perez";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Renee Perez Movie &amp; Video Index</h2><p>17 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=RoLlmRBpaQO&t=anal%20instinct%202%20scene%204%202005%20renee%20pornero">ANAL INSTINCT 2 Scene 4 (2005) - Renee Pornero</a> <span style="color:#9a9aa8">(21:16 min)</span></li><li><a href="../watch.html?v=mtwStZ7JeAJ&t=atk%20girlfriends%20summer%20renee%20norcal%201%204k">ATK Girlfriends - Summer Renee [ Norcal 1 ] 4K</a> <span style="color:#9a9aa8">(24:36 min)</span></li><li><a href="../watch.html?v=y3zVLxGIgRn&t=atk%20girlfriends%20summer%20renee%20norcal%202%204k">ATK Girlfriends - Summer Renee [ Norcal 2 ] 4K</a> <span style="color:#9a9aa8">(91:26 min)</span></li><li><a href="../watch.html?v=PtkgPiE4EdT&t=atk%20girlfriends%20summer%20renee%20norcal%203%204k">ATK Girlfriends - Summer Renee [ Norcal 3 ] 4K</a> <span style="color:#9a9aa8">(36:20 min)</span></li><li><a href="../watch.html?v=8eseuMuE0BD&t=atk%20girlfriends%20summer%20renee%20norcal%204%204k">ATK Girlfriends - Summer Renee [ Norcal 4 ] 4K</a> <span style="color:#9a9aa8">(46:44 min)</span></li><li><a href="../watch.html?v=fvq6jLWDlhP&t=atk%20girlfriends%20summer%20renee%20norcal%206%204k">ATK Girlfriends - Summer Renee [ Norcal 6 ] 4K</a> <span style="color:#9a9aa8">(39:34 min)</span></li><li><a href="../watch.html?v=BbNeZL6DSAP&t=atk%20girlfriends%20summer%20renee%20norcal%206%204k%20oil">ATK Girlfriends - Summer Renee [ Norcal 6 ] 4K Oil</a> <span style="color:#9a9aa8">(40:29 min)</span></li><li><a href="../watch.html?v=qVjJCDQ7aRS&t=Dreams%20Renee%20Perez%20Jana%20Foxy%20HD">Dreams Renee Perez &amp; Jana Foxy HD</a> <span style="color:#9a9aa8">(14:49 min)</span></li><li><a href="../watch.html?v=hOzr8o3G2Af&t=intimate">INTIMATE</a> <span style="color:#9a9aa8">(12:53 min)</span></li><li><a href="../watch.html?v=wU1tbnfwTbD&t=Lesbian%20HD">Lesbian HD</a> <span style="color:#9a9aa8">(14:48 min)</span></li><li><a href="../watch.html?v=lAWJ1GKpYYl&t=pussy%20and%20juice%2015%204k">Pussy And Juice #15 [4K]</a> <span style="color:#9a9aa8">(13:41 min)</span></li><li><a href="../watch.html?v=rnJzCEKNNrh&t=renee%20gets%20nailed%20well%20hot%20dads%20friend">Renee  Gets nailed Well Hot Dads Friend</a> <span style="color:#9a9aa8">(38:33 min)</span></li><li><a href="../watch.html?v=7yac0LKVBmq&t=renee%20gives%20handjob%20hard%20touching%20dads%20friend">Renee Gives Handjob Hard Touching Dads Friend</a> <span style="color:#9a9aa8">(30:47 min)</span></li><li><a href="../watch.html?v=R1SiSddCOnQ&t=renee%20gives%20handjob%20well%20young%20step%20son">Renee Gives Handjob Well Young Step son</a> <span style="color:#9a9aa8">(36:49 min)</span></li><li><a href="../watch.html?v=J7CGOKxzJEO&t=renee%20perez%20fucks%20a%20huge%20dildo">Renee Perez fucks a huge dildo</a> <span style="color:#9a9aa8">(11:29 min)</span></li><li><a href="../watch.html?v=kuefuS4mGOQ&t=renee%20perez%20gets%20wet%20and%20wild%20steamy%20rainy%20day%20masturbation">Renee Perez Gets Wet And Wild: Steamy Rainy Day Masturbation</a> <span style="color:#9a9aa8">(3:00 min)</span></li><li><a href="../watch.html?v=zbLN1UojfGv&t=renee%20suck%20good%20hot%20stepson">Renee Suck Good Hot Stepson</a> <span style="color:#9a9aa8">(30:35 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="reina-leone.html">Reina Leone</a></li><li><a href="remy-lacroix.html">Remy LaCroix</a></li><li><a href="renae-cruz.html">Renae Cruz</a></li><li><a href="rene-bond.html">Rene Bond</a></li><li><a href="renee-pornero.html">Renee Pornero</a></li><li><a href="rhonda-jo-petty.html">Rhonda Jo Petty</a></li><li><a href="richelle-ryan.html">Richelle Ryan</a></li><li><a href="rika-hoshimi.html">Rika Hoshimi</a></li></ul>
