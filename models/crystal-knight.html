@@ -43,7 +43,7 @@
 <h1>Crystal Knight Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#840</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>53</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Crystal Knight Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Crystal Knight";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Crystal Knight Movie &amp; Video Index</h2><p>9 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=txCz6batLqN&t=in%20the%20muf%20crystal%20knight%20venus">,,In The Muf&quot;:  Crystal Knight, Venus</a> <span style="color:#9a9aa8">(17:34 min)</span></li><li><a href="../watch.html?v=24F3XiFWTY3&t=fun%20with%20muff">Fun With Muff</a> <span style="color:#9a9aa8">(18:09 min)</span></li><li><a href="../watch.html?v=A33MsdGlzCq&t=last%20week%20on%20mylf%2005%2020%202024%2005%2026%202024%20trailer%20compilation">Last Week On MYLF: 05/20/2024 - 05/26/2024 Trailer Compilation</a> <span style="color:#9a9aa8">(16:58 min)</span></li><li><a href="../watch.html?v=Spzpbr6ulVG&t=lesbian%20fucking%20on%20sunbed">Lesbian Fucking On Sunbed</a> <span style="color:#9a9aa8">(17:31 min)</span></li><li><a href="../watch.html?v=AuRZHapgFCC&t=lesbian%20game%20during%20sunbathing">Lesbian Game During Sunbathing</a> <span style="color:#9a9aa8">(23:03 min)</span></li><li><a href="../watch.html?v=yCKX0neBYVX&t=lusty%20lesbians%20usa%201995%20lesbian%20kylie%20ireland%20rachel%20love">Lusty Lesbians (USA 1995, Lesbian, Kylie Ireland, Rachel Love)</a> <span style="color:#9a9aa8">(75:03 min)</span></li><li><a href="../watch.html?v=3Qj4YsUpVCu&t=perverts%202%20alyssa%20allure%20alyssa%20love%20missy%20leanna%20heart%20jennifer%20avalon%201997">Perverts 2 (Alyssa Allure, Alyssa Love, Missy, Leanna Heart, Jennifer Avalon) 1997</a> <span style="color:#9a9aa8">(117:44 min)</span></li><li><a href="../watch.html?v=8uTvEtWH9vS&t=stripper%20nurses%20full%20movie%20alexis%20devell%20sahara%20sands%20tammi%20ann%20tiffany%20mynx%20kaylan%20nicole%20nina%20hartley%20crystal%20wilder%20shayla%20la%20veaux%20debi%20diamond%20summer%20knight%201994">Stripper Nurses (Full Movie. Alexis DeVell, Sahara Sands, Tammi Ann, Tiffany Mynx, Kaylan Nicole, Nina Hartley, Crystal Wilder, Shayla La Veaux, Debi Diamond, Summer Knight) 1994</a> <span style="color:#9a9aa8">(114:48 min)</span></li><li><a href="../watch.html?v=0GOnuWRToY2&t=yaa30%20crystal%20ray%20shayna%20knight%20aie">YAA30 - Crystal Ray, Shayna Knight [AIE]</a> <span style="color:#9a9aa8">(23:10 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="courtney-cummz.html">Courtney Cummz</a></li><li><a href="courtney-simpson.html">Courtney Simpson</a></li><li><a href="cristina-bella.html">Cristina Bella</a></li><li><a href="crystal-klein.html">Crystal Klein</a></li><li><a href="crystal-rush.html">Crystal Rush</a></li><li><a href="cytherea.html">Cytherea</a></li><li><a href="dahlia-sky.html">Dahlia Sky</a></li><li><a href="daisy-ducati.html">Daisy Ducati</a></li></ul>

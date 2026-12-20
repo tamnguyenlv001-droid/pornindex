@@ -43,7 +43,7 @@
 <h1>Coco Brown Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#501</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>48</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Coco Brown Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Coco Brown";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Coco Brown Movie &amp; Video Index</h2><p>14 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=UCkNB5AvVrV&t=84718%20clip%201%201%20aaliyah%20brown%20adicktion%20carmen%20hayes%20dena%20caly%20destiny%20dicks%20kurt%20lockwood%20lil%20baby%20mahlia%20monedivine%20raven%20sky%20summer%20day%20stacey%20cash%20talon">84718 Clip 1 1 Aaliyah Brown, Adicktion, Carmen Hayes, Dena Caly, Destiny Dicks, Kurt Lockwood, Lil Baby, Mahlia, Monedivine, Raven Sky, Summer Day, Stacey Cash, Talon</a> <span style="color:#9a9aa8">(6:45 min)</span></li><li><a href="../watch.html?v=CNwztdmx48D&t=84719%20clip%201%202%20aaliyah%20brown%20adicktion%20carmen%20hayes%20dena%20caly%20destiny%20dicks%20kurt%20lockwood%20lil%20baby%20mahlia%20monedivine%20raven%20sky%20stacey%20cash%20summer%20day%20talon">84719 Clip 1 2 Aaliyah Brown, Adicktion, Carmen Hayes, Dena Caly, Destiny Dicks, Kurt Lockwood, Lil Baby, Mahlia, Monedivine, Raven Sky, Stacey Cash, Summer Day, Talon</a> <span style="color:#9a9aa8">(6:45 min)</span></li><li><a href="../watch.html?v=Dhg1TZMYX8r&t=84720%20clip%202%20aaliyah%20brown%20adicktion%20carmen%20hayes%20dena%20caly%20destiny%20dicks%20kurt%20lockwood%20lil%20baby%20mahlia%20monedivine%20raven%20sky%20stacey%20cash%20summer%20day%20talon">84720 Clip 2 Aaliyah Brown, Adicktion, Carmen Hayes, Dena Caly, Destiny Dicks, Kurt Lockwood, Lil Baby, Mahlia, Monedivine, Raven Sky, Stacey Cash, Summer Day, Talon</a> <span style="color:#9a9aa8">(60:21 min)</span></li><li><a href="../watch.html?v=RCFrD7LMWVC&t=84721%20clip%203%20aaliyah%20brown%20adicktion%20carmen%20hayes%20dena%20caly%20destiny%20dicks%20kurt%20lockwood%20lil%20baby%20mahlia%20monedivine%20raven%20sky%20stacey%20cash%20summer%20day%20talon">84721 Clip 3 Aaliyah Brown, Adicktion, Carmen Hayes, Dena Caly, Destiny Dicks, Kurt Lockwood, Lil Baby, Mahlia, Monedivine, Raven Sky, Stacey Cash, Summer Day, Talon</a> <span style="color:#9a9aa8">(14:48 min)</span></li><li><a href="../watch.html?v=FCgCNykogyz&t=coco%20bae%20delivers%20an%20unforgettable%20steamy%20massage%20to%20freddy%20gong%20and%20mad%20bundy">Coco Bae Delivers An Unforgettable Steamy Massage To Freddy Gong And Mad Bundy</a> <span style="color:#9a9aa8">(4:48 min)</span></li><li><a href="../watch.html?v=Xo2dy56JtzQ&t=coco%20brown%20im%20sex%20shop">Coco Brown im Sex Shop</a> <span style="color:#9a9aa8">(60:35 min)</span></li><li><a href="../watch.html?v=HpyyVFn9UF9&t=coco%20scene%201%20clip">Coco Scene 1 Clip</a> <span style="color:#9a9aa8">(4:31 min)</span></li><li><a href="../watch.html?v=TousCaG6xdb&t=coco%20scene%202%20clip">Coco Scene 2 Clip</a> <span style="color:#9a9aa8">(4:37 min)</span></li><li><a href="../watch.html?v=KzSXJf9npkk&t=coco%20visits%20germany%20coco%20brown%20benita%20milano">Coco Visits (Germany, Coco Brown, Benita Milano)</a> <span style="color:#9a9aa8">(86:13 min)</span></li><li><a href="../watch.html?v=KMT2SxumZgI&t=dive%20into%20coco%20bae%20s%20ultimate%20triple%20penetration%20fantasy%20with%20jordi%20sam%20bourne%20and%20johnny%20bravo">Dive Into Coco Bae&#x27;s Ultimate Triple Penetration Fantasy With Jordi, Sam Bourne, And Johnny Bravo</a> <span style="color:#9a9aa8">(8:00 min)</span></li><li><a href="../watch.html?v=b1F1cCD4VlY&t=ebony%20sluts%20share%20cocks">Ebony Sluts Share Cocks</a> <span style="color:#9a9aa8">(34:37 min)</span></li><li><a href="../watch.html?v=9Jrj7FiVSqB&t=interracial%20threesome%20sex%20with%20ebony%20girls">Interracial threesome sex with ebony girls</a> <span style="color:#9a9aa8">(7:26 min)</span></li><li><a href="../watch.html?v=aVC3QLYKMi2&t=ryan%20keely%20gets%20busted%20coco%20returns">Ryan Keely Gets Busted: Coco Returns</a> <span style="color:#9a9aa8">(16:37 min)</span></li><li><a href="../watch.html?v=9a2h1rT5ody&t=sperm%20hospital%20germany%20coco%20brown%20fredericke%20stanza%20dvd">Sperm Hospital (Germany, Coco Brown, Fredericke Stanza, DVD)</a> <span style="color:#9a9aa8">(88:56 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="claire-dames.html">Claire Dames</a></li><li><a href="clara-g.html">Clara G</a></li><li><a href="clara-morgane.html">Clara Morgane</a></li><li><a href="claudia-rossi.html">Claudia Rossi</a></li><li><a href="colleen-brennan.html">Colleen Brennan</a></li><li><a href="cory-chase.html">Cory Chase</a></li><li><a href="courtney-cummz.html">Courtney Cummz</a></li><li><a href="courtney-simpson.html">Courtney Simpson</a></li></ul>
