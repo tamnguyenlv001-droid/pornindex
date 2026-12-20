@@ -43,7 +43,7 @@
 <h1>Lilli Carati Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>0</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>14</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#243</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>0</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>14</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>70</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>170 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Lilli Carati Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Lilli Carati";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Lilli Carati Movie &amp; Video Index</h2><p>11 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=aodsZRc5Q3U&t=alcove">Alcove</a> <span style="color:#9a9aa8">(93:42 min)</span></li><li><a href="../watch.html?v=4NzpYKQmJZ2&t=italian%20erotic%207705824">italian erotic 7705824</a> <span style="color:#9a9aa8">(78:39 min)</span></li><li><a href="../watch.html?v=VYO0DevskzS&t=on%20my%20lips%201988">On My Lips (1988)</a> <span style="color:#9a9aa8">(78:25 min)</span></li><li><a href="../watch.html?v=aW9976TgUZR&t=on%20my%20lips%20italy%201988">On My Lips (Italy 1988)</a> <span style="color:#9a9aa8">(75:02 min)</span></li><li><a href="../watch.html?v=NYNXanzv8IE&t=rocco%20e%20il%20vizio%20preferito%20di%20mia%20moglie%20lynn%20armitage%20lilli%20carati">Rocco E Il Vizio Preferito Di Mia Moglie Lynn Armitage, Lilli Carati</a> <span style="color:#9a9aa8">(76:46 min)</span></li><li><a href="../watch.html?v=xskGvNq5ZhE&t=skin%20on%20skin%20italy%201991%20moana%20pozzi%20lilli%20carati">Skin On Skin (Italy 1991, Moana Pozzi, Lilli Carati)</a> <span style="color:#9a9aa8">(55:13 min)</span></li><li><a href="../watch.html?v=SrdKGDCWoPg&t=the%20nymphomaniac%20italy%201988%20lilli%20carati%20shanna%20evans">The Nymphomaniac (Italy 1988, Lilli Carati, Shanna Evans)</a> <span style="color:#9a9aa8">(82:57 min)</span></li><li><a href="../watch.html?v=MzdThQP9Mpk&t=una%20moglie%20molto%20infedele%20lynn%20armitage%20lilli%20carati">Una Moglie Molto Infedele Lynn Armitage, Lilli Carati</a> <span style="color:#9a9aa8">(82:56 min)</span></li><li><a href="../watch.html?v=xcqEW7uF8xo&t=una%20ragazza%20molto%20viziosa%20very%20debauched%20girl">Una Ragazza Molto Viziosa Very Debauched Girl</a> <span style="color:#9a9aa8">(82:57 min)</span></li><li><a href="../watch.html?v=BRHTJVAqls9&t=vintage%203825">vintage 3825 +</a> <span style="color:#9a9aa8">(90:22 min)</span></li><li><a href="../watch.html?v=aX3pBL7T2k3&t=whore%20italy%201989">Whore (Italy 1989)</a> <span style="color:#9a9aa8">(81:11 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="leya-falcon.html">Leya Falcon</a></li><li><a href="lezley-zen.html">Lezley Zen</a></li><li><a href="lia-lor.html">Lia Lor</a></li><li><a href="liliane-tiger.html">Liliane Tiger</a></li><li><a href="lily-adams.html">Lily Adams</a></li><li><a href="lily-cade.html">Lily Cade</a></li><li><a href="lily-carter.html">Lily Carter</a></li><li><a href="lily-labeau.html">Lily LaBeau</a></li></ul>
