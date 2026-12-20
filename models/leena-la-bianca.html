@@ -43,7 +43,7 @@
 <h1>Leena La Bianca Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#659</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>57</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>165 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Leena La Bianca Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Leena La Bianca";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Leena La Bianca Movie &amp; Video Index</h2><p>11 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=IRn0ewB0wMJ&t=bianca%20kitty%20yung%20joey%20silvera%20rocco%20siffredi%20booty%20ho%204k%20ai%20upscaled%20leena%20labianca%20edging">Bianca Kitty Yung, Joey Silvera, Rocco Siffredi   Booty Ho (4K AI UPSCALED)   Leena Labianca Edging</a> <span style="color:#9a9aa8">(22:40 min)</span></li><li><a href="../watch.html?v=CGjIEz9aWQe&t=leena%20la%20bianca%20sean%20michaels%20attack%20of%20the%2050%20hooker%20ai%20upscaled%204k">Leena La Bianca &amp; Sean Michaels Attack Of The 50&#x27; Hooker (AI UPSCALED 4k)</a> <span style="color:#9a9aa8">(13:52 min)</span></li><li><a href="../watch.html?v=higzyCIL30n&t=leena%20la%20bianca%20and%20chaz%20vincent%20buzzz%204k%20ai%20upscaled">Leena La Bianca And Chaz Vincent - Buzzz (4k AI UPSCALED)</a> <span style="color:#9a9aa8">(13:58 min)</span></li><li><a href="../watch.html?v=kBdcOhefqIh&t=leena%20la%20bianca%20and%20joey%20silvera%20carlita%20s%20back%20way%204k%20ai%20upscaled">Leena La Bianca And Joey Silvera - Carlita&#x27;s Back Way (4k AI UPSCALED)</a> <span style="color:#9a9aa8">(9:22 min)</span></li><li><a href="../watch.html?v=ztKd5xEaV1H&t=leena%20la%20bianca%20and%20jonathan%20morgan%20bedazzled%204k%20ai%20upscaled">Leena La Bianca And Jonathan Morgan - Bedazzled (4k AI UPSCALED)</a> <span style="color:#9a9aa8">(13:01 min)</span></li><li><a href="../watch.html?v=bGknvqZ9ulV&t=leena%20la%20bianca%20and%20mike%20horner%20blinded%20by%20love%204k%20ai%20upscaled">Leena La Bianca And Mike Horner -  Blinded By Love (4k AI UPSCALED)</a> <span style="color:#9a9aa8">(14:35 min)</span></li><li><a href="../watch.html?v=RuhcOPkJrQU&t=leena%20la%20bianca%20and%20mike%20horner%20buzzz%204k%20ai%20upscale">Leena La Bianca And Mike Horner - Buzzz  (4K AI UPSCALE)</a> <span style="color:#9a9aa8">(14:14 min)</span></li><li><a href="../watch.html?v=Fx9OhMI8Yf8&t=leena%20la%20bianca%20and%20steve%20drake%204k%20ai%20upscaled">Leena La Bianca And Steve Drake (4K AI UPSCALED)</a> <span style="color:#9a9aa8">(24:02 min)</span></li><li><a href="../watch.html?v=w4IcWtN02et&t=leena%20la%20bianca%20and%20tony%20tedeschi%20bedazzled%204k%20ai%20upscaled">Leena La Bianca And Tony Tedeschi Bedazzled (4k AI UPSCALED)</a> <span style="color:#9a9aa8">(15:01 min)</span></li><li><a href="../watch.html?v=mK2S36gjH6Y&t=leena%20la%20bianca%20kitty%20yung%20joey%20silvera%20rocco%20siffredi%20booty%20ho%204k%20ai%20upscaled">Leena La Bianca Kitty Yung, Joey Silvera, Rocco Siffredi - Booty Ho (4K AI UPSCALED)</a> <span style="color:#9a9aa8">(22:05 min)</span></li><li><a href="../watch.html?v=QiQ1Kl6SuuB&t=leena%20la%20bianca%20marc%20wallice%20tom%20byron%20blondage%204k%20ai%20upscaled">Leena La Bianca Marc Wallice, Tom Byron - Blondage (4k AI UPSCALED</a> <span style="color:#9a9aa8">(11:43 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="layla-sin.html">Layla Sin</a></li><li><a href="lea-lexis.html">Lea Lexis</a></li><li><a href="leah-gotti.html">Leah Gotti</a></li><li><a href="leah-luv.html">Leah Luv</a></li><li><a href="leilani-leeane.html">Leilani Leeane</a></li><li><a href="lela-star.html">Lela Star</a></li><li><a href="lena-nitro.html">Lena Nitro</a></li><li><a href="lena-paul.html">Lena Paul</a></li></ul>
