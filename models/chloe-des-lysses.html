@@ -56,12 +56,12 @@
 <script>
 const MODEL="Chlo\u00eb des Lysses";let page=1;const bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
 async function load(){
- const u='https://www.eporner.com/api/v2/video/search/?query='+encodeURIComponent(MODEL)+'&per_page=24&page='+page+'&thumbsize=big&order=top-rated&gay=0&lq=1&format=json';
+ const u='https://www.eporner.com/api/v2/video/search/?query='+encodeURIComponent(MODEL)+'&per_page=24&page='+page+'&thumbsize=big&order=top-rated&gay=0&lq=1&fields=pornstars&format=json';
  try{const d=await (await fetch(u)).json();
-  const vids=(d.videos||[]).filter(v=>!bad.test(v.title+' '+v.keywords));
+  const vids=(d.videos||[]).filter(v=>!bad.test(v.title+' '+v.keywords)&&((v.title+' '+v.keywords).toLowerCase().includes(MODEL.toLowerCase())||(v.pornstars||[]).some(x=>(x.name||'').toLowerCase()===MODEL.toLowerCase())));
   const box=document.getElementById('filmography'); if(page===1)box.innerHTML='';
   if(!vids.length&&page===1)box.textContent='No videos found.';
-  vids.forEach(v=>{const c=document.createElement('a');c.href='../out.html?l='+encodeURIComponent(v.url);c.target='_blank';c.rel='nofollow noopener';c.style.cssText='color:inherit;text-decoration:none;display:block';
+  vids.forEach(v=>{const c=document.createElement('a');c.href='../watch.html?v='+encodeURIComponent(v.id)+'&t='+encodeURIComponent(v.title||'');c.style.cssText='color:inherit;text-decoration:none;display:block';
    c.innerHTML='<img src="'+v.default_thumb.src+'" alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px"><div style="font-size:14px;margin-top:6px"></div><div style="color:#9a9aa8;font-size:12px">'+v.length_min+' min · '+Number(v.views).toLocaleString()+' views · Eporner</div>';
    c.children[1].textContent=v.title;
    box.appendChild(c);});
@@ -135,7 +135,7 @@ var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:
 fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
 .then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))&&(((v.title||'')+' '+(v.keywords||'')).toLowerCase().includes(name.toLowerCase())||(v.pornstars||[]).some(function(x){return (x.name||'').toLowerCase()===name.toLowerCase()}))});
  var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
  var head=document.getElementById('profile-head');
  if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}

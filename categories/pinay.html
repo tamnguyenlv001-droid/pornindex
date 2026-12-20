@@ -110,14 +110,14 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
   const vids=(d.videos||[]).filter(v=>!bad.test((v.title||'')+' '+(v.keywords||'')));
   document.getElementById('status').textContent=vids.length?('Page '+page+' · click a tile to watch here'):'No videos on this page.';
   document.getElementById('grid').innerHTML=vids.map(v=>
-   '<a class="card" href="../out.html?l='+encodeURIComponent(v.url)+'" target="_blank" rel="nofollow noopener">'
+   '<a class="card" href="../watch.html?v='+encodeURIComponent(v.id)+'&t='+encodeURIComponent(v.title||'')+'">'
    +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt=""><span class="dur">'+esc(v.length_min||'')+'</span></div>'
    +'<div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">'+Number(v.views||0).toLocaleString()+' views · ★ '+esc(v.rate||'')+'</div></div></a>').join('');
   if(REDTUBE_PROXY){try{
    const rd=await (await fetch(REDTUBE_PROXY+'?search='+encodeURIComponent(QUERY)+'&page='+page)).json();
    const rv=(rd.videos||[]).map(x=>x.video).filter(v=>v&&!bad.test(v.title||''));
    document.getElementById('grid').insertAdjacentHTML('beforeend',rv.map(v=>
-    '<a class="card" href="../out.html?l='+encodeURIComponent(v.url)+'" target="_blank" rel="nofollow noopener">'
+    '<a class="card" href="../watch.html?v='+encodeURIComponent(v.id)+'&t='+encodeURIComponent(v.title||'')+'">'
     +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb)+'" alt=""><span class="src" style="background:#e50914">RedTube</span><span class="dur">'+esc(v.duration||'')+'</span></div>'
     +'<div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">'+Number(v.views||0).toLocaleString()+' views · ★ '+esc(v.rating||'')+'</div></div></a>').join(''));
   }catch(e){}}
