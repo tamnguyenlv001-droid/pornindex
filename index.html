@@ -201,6 +201,7 @@ function azGroups(items,query){
   const groups={};items.forEach(it=>{const c=it.name[0].toUpperCase();const k=/[A-Z]/.test(c)?c:'#';(groups[k]=groups[k]||[]).push(it)});
   return Object.keys(groups).sort().map(k=>`<h3 class="letter">${k}</h3><div class="chips letter-group">`+groups[k].map(it=>sourceChip(it,query)).join('')+'</div>').join('');
 }
+function qlabel(v){var q=v&&v.quality&&v.quality.max;if(!q)return 'HD';return q==='2160p'?'4K':q}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function renderPager(){
@@ -218,7 +219,7 @@ function renderPager(){
 
 async function loadRow(id,order){
  try{
-  const p=new URLSearchParams({query:'all',per_page:14,page:1,thumbsize:'big',order:order,gay:0,lq:0,format:'json'});
+  const p=new URLSearchParams({query:'all',per_page:14,page:1,thumbsize:'big',order:order,gay:0,lq:0,fields:'quality',format:'json'});
   let d; try{d=await (await fetch('/api/search?'+p)).json()}catch(e){d=await (await fetch('https://www.eporner.com/api/v2/video/search/?'+p)).json()}
   const vids=(d.videos||[]).filter(v=>!banned.test((v.title||'')+' '+(v.keywords||'')));
   document.getElementById(id).innerHTML=vids.map(v=>
@@ -248,7 +249,7 @@ async function run(query,p,reset){
     const srcFilter=$('#f-source').value;
     const per=Math.ceil(60/plans.length);
     const lists=srcFilter==='RedTube'?[[]]:await Promise.all(plans.map(async plan=>{
-      const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'big',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:1,fields:'categories,pornstars',format:'json'});
+      const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'big',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:1,fields:'categories,pornstars,quality',format:'json'});
       let data;
       try{
         const r=await fetch('/api/search?'+params);
@@ -280,7 +281,7 @@ async function run(query,p,reset){
     $('#grid').innerHTML=videos.map(v=>{
       const thumb=(v.default_thumb&&v.default_thumb.src)||'';
       return `<a class="card" data-embed="${esc(v.embed||'')}" href="out.html?l=${encodeURIComponent(v.url)}" target="_blank" rel="nofollow noopener">
-        <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt=""><span class="dur">HD ${esc(v.length_min||'')}</span><span class="dur" style="left:8px;right:auto;color:#7CFC00">👍 ${esc(v.rate||'')}%</span></div>
+        <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt=""><span class="dur">${qlabel(v)} ${esc(v.length_min||'')}</span><span class="dur" style="left:8px;right:auto;color:#7CFC00">👍 ${esc(v.rate||'')}%</span></div>
         <div class="meta"><div class="title">${esc(v.title)}</div><div class="sub">${Number(v.views||0).toLocaleString()} views · ★ ${esc(v.rate||'')}</div></div>
       </a>`}).join('');
     if(REDTUBE_PROXY&&srcFilter!=='Eporner'&&$('#orient').value==='straight'){try{

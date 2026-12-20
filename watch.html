@@ -51,8 +51,8 @@ h1{font-size:24px;margin:16px 0 8px}
 <button id="more-related" type="button">Show more related videos</button>
 </div>
 <div class="box" id="playlists" style="display:none">
-<p style="margin:0 0 12px">This video appears in the following categories</p>
-<div class="tags" id="playlist-tags"></div>
+<p style="margin:0 0 12px">This video appears in the following playlists</p>
+<div id="playlist-tags" style="display:flex;gap:14px;flex-wrap:wrap"></div>
 </div>
 <div class="box">
 <h2 style="margin-top:0">Comments</h2>
@@ -76,12 +76,40 @@ $('#t').firstChild.textContent=title+' ';
 $('#rel-title').textContent=title;
 const rt=(params.get('rt')||'').replace(/[^0-9]/g,'');
 const xv=(params.get('xv')||'').replace(/[^0-9]/g,'');
+const pt=(params.get('pt')||'').replace(/[^0-9]/g,'');
+const xh=(params.get('xh')||'').replace(/[^0-9]/g,'');
 if(id)$('#frame').src='https://www.eporner.com/embed/'+id+'/';
 else if(rt){document.querySelector('.player').classList.add('rt');$('#frame').src='https://embed.redtube.com/?id='+rt;}
 else if(xv)$('#frame').src='https://www.xvideos.com/embedframe/'+xv;
+else if(pt)$('#frame').src='https://www.porntrex.com/embed/'+pt;
+else if(xh)$('#frame').src='https://xhamster.com/xembed.php?video='+xh;
+
+async function renderPlaylists(names){
+  $('#playlists').style.display='';
+  const cards=await Promise.all(names.map(async name=>{
+    try{
+      const p=new URLSearchParams({query:name==='Top rated'?'all':name,per_page:4,page:1,thumbsize:'big',order:'top-rated',gay:1,lq:1,format:'json'});
+      let d;try{d=await (await fetch('/api/search?'+p)).json()}catch(e){d=await (await fetch('https://www.eporner.com/api/v2/video/search/?'+p)).json()}
+      const vs=(d.videos||[]).filter(v=>!/\b(teen|underage|schoolgirl|leaked)\b/i.test((v.title||'')+' '+(v.keywords||'')));
+      if(!vs.length)return '';
+      const th=vs.map(v=>v.default_thumb&&v.default_thumb.src).filter(Boolean);
+      const total=Number(d.total_count||vs.length);
+      return '<a href="index.html?q='+encodeURIComponent(name==='Top rated'?'all':name)+'" style="text-decoration:none;color:#fff;width:300px;max-width:100%">'
+       +'<div style="display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;height:170px;position:relative;border-radius:8px;overflow:hidden">'
+       +'<img src="'+esc(th[0])+'" alt="" style="grid-row:1/3;width:100%;height:100%;object-fit:cover">'
+       +(th[1]?'<img src="'+esc(th[1])+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<span></span>')
+       +(th[2]?'<img src="'+esc(th[2])+'" alt="" style="width:100%;height:100%;object-fit:cover">':'<span></span>')
+       +'<span style="position:absolute;top:6px;left:6px;background:rgba(0,0,0,.75);padding:2px 8px;border-radius:4px;font-size:13px">▤ '+total.toLocaleString()+'</span>'
+       +'<span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.75);padding:2px 8px;border-radius:4px;font-size:13px">+'+Math.max(0,total-4).toLocaleString()+'</span></div>'
+       +'<div style="font-weight:700;margin-top:6px">'+esc(name)+'</div></a>';
+    }catch(e){return ''}
+  }));
+  $('#playlist-tags').innerHTML=cards.join('')||'';
+  if(!cards.join(''))$('#playlists').style.display='none';
+}
 // real tags + pornstar names from the API
 (async()=>{
-  if(!id){loadRelated(1);return;}
+  if(!id){renderPlaylists([q.split(/\s+/).slice(0,2).join(' '),'Top rated']);loadRelated(1);return;}
   try{
     const d=await (await fetch('https://www.eporner.com/api/v2/video/id/?id='+id+'&fields=categories,pornstars,quality&format=json')).json();
     const v=Array.isArray(d)?d[0]:d;
@@ -105,10 +133,8 @@ else if(xv)$('#frame').src='https://www.xvideos.com/embedframe/'+xv;
     });
     $('#tags').innerHTML=h;
     const cats=(v.categories||[]).filter(c=>!bad.test(c.name));
-    if(cats.length){
-      $('#playlists').style.display='';
-      $('#playlist-tags').innerHTML=cats.map(c=>'<a class="tag" href="index.html?q='+encodeURIComponent(c.name)+'">▤ '+esc(c.name)+'</a>').join('');
-    }
+    const pls=[...(v.pornstars||[]).map(s=>s.name),...cats.map(c=>c.name)].slice(0,4);
+    if(pls.length)renderPlaylists(pls);
     if(v.keywords)q=v.keywords.split(',').slice(0,3).join(' ');
     loadRelated(1);
   }catch(e){loadRelated(1)}
