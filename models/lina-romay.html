@@ -43,7 +43,7 @@
 <h1>Lina Romay Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>4</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>16</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#111</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>4</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>16</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>72</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Lina Romay Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Lina Romay";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Lina Romay Movie &amp; Video Index</h2><p>23 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=9chBJaEQBqm&t=apocalipsis%20sexua%20pelicula%20completa%20en%20castellano">Apocalipsis Sexua - Pelicula Completa En Castellano</a> <span style="color:#9a9aa8">(92:03 min)</span></li><li><a href="../watch.html?v=1OTDcBD9PWo&t=celestine">Celestine</a> <span style="color:#9a9aa8">(98:21 min)</span></li><li><a href="../watch.html?v=OlECN7oiGdN&t=Doriana%20Grey">Doriana Grey</a> <span style="color:#9a9aa8">(78:36 min)</span></li><li><a href="../watch.html?v=ZLSrdgr1kjm&t=entre%20pitos%20anda%20el%20juego%201986%20napisy%20pl%20z%20translatora">Entre Pitos Anda El Juego (1986) (Napisy PL Z Translatora)</a> <span style="color:#9a9aa8">(65:38 min)</span></li><li><a href="../watch.html?v=fTFcVxsO3qt&t=female%20vampire%201973%20aka%20the%20bare%20breasted%20countess">Female Vampire (1973) AKA The Bare Breasted Countess</a> <span style="color:#9a9aa8">(100:43 min)</span></li><li><a href="../watch.html?v=t841Pk2vnW6&t=font">Font</a> <span style="color:#9a9aa8">(73:46 min)</span></li><li><a href="../watch.html?v=guK8C0Au5q8&t=la%20casa%20de%20las%20mujeres%20perdidas%201982%20napisy%20pl%20z%20translatora">La Casa De Las Mujeres Perdidas (1982) (Napisy PL Z Translatora)</a> <span style="color:#9a9aa8">(92:42 min)</span></li><li><a href="../watch.html?v=2ZIBGG5Tv3f&t=lina%20romay%20spanish%20actress%20and%20cult%20movie%20star%20playing%20with%20shaved%20celeb%20pussy">Lina Romay - Spanish Actress And Cult Movie Star Playing With Shaved Celeb Pussy</a> <span style="color:#9a9aa8">(5:53 min)</span></li><li><a href="../watch.html?v=6f3aReq6ULO&t=lina%20romay%20and%20andrea%20rigano">Lina Romay and Andrea Rigano</a> <span style="color:#9a9aa8">(5:47 min)</span></li><li><a href="../watch.html?v=WkBPt6SuJu0&t=lorna">Lorna</a> <span style="color:#9a9aa8">(97:42 min)</span></li><li><a href="../watch.html?v=p8oAzFAwg6S&t=lulu%20s%20sexual%20liberation%20spain%201986%20lina%20romay">Lulu S Sexual Liberation (Spain 1986, Lina Romay)</a> <span style="color:#9a9aa8">(69:39 min)</span></li><li><a href="../watch.html?v=rNW55TWhxad&t=luxury%20seduction%20germany%201975%20lina%20romay%20ursula%20schaefer">Luxury Seduction (Germany 1975, Lina Romay, Ursula Schaefer)</a> <span style="color:#9a9aa8">(87:38 min)</span></li><li><a href="../watch.html?v=yQCXDIy7nAP&t=marital%20crimes%20spain%201986%20lina%20romay%20concha%20montes">Marital Crimes (Spain 1986, Lina Romay, Concha Montes)</a> <span style="color:#9a9aa8">(65:38 min)</span></li><li><a href="../watch.html?v=i3A36mhBWQ4&t=party">Party</a> <span style="color:#9a9aa8">(90:05 min)</span></li><li><a href="../watch.html?v=4ECWsEtFRZc&t=retro%20vintage%20662">retro vintage 662</a> <span style="color:#9a9aa8">(94:18 min)</span></li><li><a href="../watch.html?v=cBhL2wRbUDj&t=sklavinnen">Sklavinnen</a> <span style="color:#9a9aa8">(76:07 min)</span></li><li><a href="../watch.html?v=7iGOTfbNvz4&t=the%20filthy%20rich%20spain%201987%20french%20version%20lina%20romay%20elisa%20mateo">The Filthy Rich (Spain 1987, French Version, Lina Romay, Elisa Mateo)</a> <span style="color:#9a9aa8">(83:35 min)</span></li><li><a href="../watch.html?v=USHWsGLF77G&t=the%20sexy%20wine%20empire%20spain%201987%20lina%20romay%20carmen%20carrion">The Sexy Wine Empire (Spain 1987, Lina Romay, Carmen Carrion)</a> <span style="color:#9a9aa8">(82:28 min)</span></li><li><a href="../watch.html?v=2GI79UJ09c3&t=the%20voyeur%20and%20the%20exhbitionist%20spain%201986%20lina%20romay%20mari%20carmen%20g%20alonso">The Voyeur And The Exhbitionist (Spain 1986, Lina Romay, Mari Carmen G. Alonso)</a> <span style="color:#9a9aa8">(54:31 min)</span></li><li><a href="../watch.html?v=uljbcbqr3po&t=they%20were%20rolls%20royce%20babies">They Were Rolls Royce Babies</a> <span style="color:#9a9aa8">(87:38 min)</span></li><li><a href="../watch.html?v=sUnVxfP23H4&t=twisted%20tale%20spain%201976%20german%20dub%20lina%20romay%20martine%20stedil">Twisted Tale (Spain 1976, German Dub, Lina Romay, Martine Stedil)</a> <span style="color:#9a9aa8">(79:03 min)</span></li><li><a href="../watch.html?v=hCcMW7O96Bs&t=vintage%2019612">Vintage 19612</a> <span style="color:#9a9aa8">(76:07 min)</span></li><li><a href="../watch.html?v=LxK0J10fuPd&t=Vintage%20Lesbians">Vintage Lesbians</a> <span style="color:#9a9aa8">(16:35 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="lily-lane.html">Lily Lane</a></li><li><a href="lily-larimar.html">Lily Larimar</a></li><li><a href="lily-phillips.html">Lily Phillips</a></li><li><a href="lily-rader.html">Lily Rader</a></li><li><a href="linda-friday.html">Linda Friday</a></li><li><a href="linda-lovelace.html">Linda Lovelace</a></li><li><a href="linda-wong.html">Linda Wong</a></li><li><a href="lindsey-meadows.html">Lindsey Meadows</a></li></ul>
