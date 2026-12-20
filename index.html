@@ -138,7 +138,7 @@
     <select id="f-dur"><option value="0">Duration</option><option value="10">10+ minutes</option><option value="20">20+ minutes</option><option value="30">30+ minutes</option></select>
     <select id="f-quality"><option value="">Quality</option><option value="hd">HD</option></select>
     <select id="f-vr"><option value="">VR</option><option value="vr">VR only</option><option value="novr">No VR</option></select>
-    <select id="f-source"><option value="">Source</option><option>Eporner</option><option>RedTube</option><option>PornTrex</option><option>TNAFlix</option><option>XVideos</option><option>xHamster</option><option>Pornhub</option></select>
+    <select id="f-source"><option value="">Source</option><option>Eporner</option><option>RedTube</option><option>PornTrex</option><option>TNAFlix</option><option>XVideos</option><option>xHamster</option><option>Pornhub</option><option>SpankBang</option><option>TXXX</option><option>Nuvid</option><option>DrTuber</option><option>PornDig</option></select>
     <label style="font-size:13px;color:#a7a7b3"><input type="checkbox" id="hide-watched" style="flex:none"> Hide watched</label>
     <span style="margin-left:auto;font-size:13px;color:#a7a7b3">Sort by:
       <select id="f-sort"><option value="top-rated" selected>Top rated</option><option value="most-popular">Popularity</option><option value="latest">Latest</option><option value="longest">Longest</option></select>
@@ -183,7 +183,7 @@ const _dmn=$('#dur-min'),_dmx=$('#dur-max');const _dl=()=>{if(+_dmn.value>+_dmx.
 $('#form').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)run(q,1,true)};
 
 $('#orient').onchange=()=>{if(currentQuery)run(currentQuery,1,true)};
-['f-date','f-dur','f-quality','f-vr','f-source','f-sort'].forEach(id=>{$('#'+id).onchange=()=>{if(currentQuery||['PornTrex','TNAFlix','XVideos','xHamster','Pornhub'].includes($('#f-source').value))run(currentQuery||'all',1,true)}});
+['f-date','f-dur','f-quality','f-vr','f-source','f-sort'].forEach(id=>{$('#'+id).onchange=()=>{if(currentQuery||['PornTrex','TNAFlix','XVideos','xHamster','Pornhub','SpankBang','TXXX','Nuvid','DrTuber','PornDig'].includes($('#f-source').value))run(currentQuery||'all',1,true)}});
 const watched=new Set(JSON.parse(localStorage.getItem('pi-watched')||'[]'));
 document.addEventListener('click',e=>{const a=e.target.closest('a.card');if(a){watched.add(a.href);localStorage.setItem('pi-watched',JSON.stringify([...watched].slice(-2000)));if($('#hide-watched').checked)a.style.display='none'}});
 $('#hide-watched').onchange=e=>{document.querySelectorAll('a.card').forEach(a=>{a.style.display=(e.target.checked&&watched.has(a.href))?'none':''})};
@@ -235,7 +235,7 @@ async function run(query,p,reset){
   if(reset){$('#grid').innerHTML=''}
   $('#status').textContent='Searching “'+query+'”…';
   const _src=$('#f-source').value;
-  if(['TNAFlix','XVideos','xHamster','Pornhub'].includes(_src)){
+  if(['TNAFlix','XVideos','xHamster','Pornhub','SpankBang','TXXX','Nuvid','DrTuber','PornDig'].includes(_src)){
     $('#grid').innerHTML='';$('#pager').style.display='none';
     $('#status').textContent=_src+' — embed player only. No feed, so no tiles unless we hand-pick video IDs.';
     return;
