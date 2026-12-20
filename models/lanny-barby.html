@@ -43,7 +43,7 @@
 <h1>Lanny Barby Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#141</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>45</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>170 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Lanny Barby Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Lanny Barby";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Lanny Barby Movie &amp; Video Index</h2><p>10 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=E42aVFG97ns&t=breast%20seller%20jane%20darling%20jasmine%20tame%20jenaveve%20jolie%20lanny%20barby%20lisa%20ann%20lisa%20rose%20rita%20faltoyano%20stacy%20silver%20tory%20lane">Breast Seller - Jane Darling, Jasmine Tame, Jenaveve Jolie, Lanny Barby, Lisa Ann, Lisa Rose, Rita Faltoyano, Stacy Silver, Tory Lane</a> <span style="color:#9a9aa8">(142:32 min)</span></li><li><a href="../watch.html?v=4k5Gapnz2xg&t=breast%20seller%204%20audrey%20bitoni%20amy%20reid%20babalu%20monike%20alexis%20amore%20donna%20doll%20felony%20francesca%20felucci%20jane%20darling%20jessica%20moore%20julie%20silver%20lanny%20barby%20liliane%20tiger%20lorena%20aquino%20monica%20mattos%20nikki%20blaze%20olivia%20o%20lovely%20puma%20swede%20t">Breast Seller 4 - Audrey Bitoni, Amy Reid, Babalu Monike, Alexis Amore, Donna Doll, Felony, Francesca Felucci, Jane Darling, Jessica Moore, Julie Silver, Lanny Barby, Liliane Tiger, Lorena Aquino, Monica Mattos, Nikki Blaze, Olivia O&#x27;Lovely, Puma Swede, T</a> <span style="color:#9a9aa8">(159:34 min)</span></li><li><a href="../watch.html?v=65zvd5YuYvS&t=busty%20porn%20actresses%20wet%20and%20wild%20girl%20on%20girl%20orgy">Busty porn actresses&#x27; wet and wild girl-on-girl orgy</a> <span style="color:#9a9aa8">(6:15 min)</span></li><li><a href="../watch.html?v=odIBorjjp3J&t=Cum%20on%20Lanny%20Barby">Cum on Lanny Barby</a> <span style="color:#9a9aa8">(2:57 min)</span></li><li><a href="../watch.html?v=M8mNdoKGml1&t=Hung%20guy%20nailing%20Lanny%20Barby%20in%20the%20open">Hung guy nailing Lanny Barby in the open</a> <span style="color:#9a9aa8">(20:33 min)</span></li><li><a href="../watch.html?v=xSZEn9DnFIO&t=lanny%20barby">Lanny Barby</a> <span style="color:#9a9aa8">(24:15 min)</span></li><li><a href="../watch.html?v=mPBofUspFKk&t=lanny%20barby%20burfur%20sc1">Lanny Barby - Burfur Sc1</a> <span style="color:#9a9aa8">(20:49 min)</span></li><li><a href="../watch.html?v=NJA25Cgy7Ee&t=lanny%20barby%20big%20tit%20compilation">Lanny barby big tit compilation</a> <span style="color:#9a9aa8">(35:09 min)</span></li><li><a href="../watch.html?v=Ua9UmugDUUP&t=lanny%20barby%20triple%20teamed">lanny barby triple teamed</a> <span style="color:#9a9aa8">(24:49 min)</span></li><li><a href="../watch.html?v=0bDlxlj8pVF&t=lanny%20wants%20your%20shrimp%20in%20her%20barby">Lanny Wants Your Shrimp In Her Barby</a> <span style="color:#9a9aa8">(24:17 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="lacy-lennon.html">Lacy Lennon</a></li><li><a href="lady-fyre.html">Lady Fyre</a></li><li><a href="lana-rhoades.html">Lana Rhoades</a></li><li><a href="lana-violet.html">Lana Violet</a></li><li><a href="lara-roxx.html">Lara Roxx</a></li><li><a href="larkin-love.html">Larkin Love</a></li><li><a href="lasirena69.html">LaSirena69</a></li><li><a href="laura-angel.html">Laura Angel</a></li></ul>
