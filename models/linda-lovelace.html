@@ -43,7 +43,7 @@
 <h1>Linda Lovelace Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>14</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>14</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>77</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>173 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Linda Lovelace Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Linda Lovelace";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Linda Lovelace Movie &amp; Video Index</h2><p>9 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=gcl3Y8PvuFc&t=brunette%20ai%20inoyama%20gets%20deep%20throated%20by%20multiple%20men%20in%20a%20group%20sex%20scene">Brunette Ai Inoyama Gets Deep Throated By Multiple Men In A Group Sex Scene</a> <span style="color:#9a9aa8">(35:00 min)</span></li><li><a href="../watch.html?v=EEwAYr8Nkg3&t=bukkake%20nurumassage%20thailand%20movie%20casting%20selfie%20pamela%20jay%20asian%20couple%20wife%20full%20movie%20thea%20tolentino%20judy%20c%20horny%20chinese%20girlfriend%20fuckhard%20rent%20shunka%20ayami%20midget%20cheerleader%20linda%20lovelace">bukkake nurumassage Thailand movie casting selfie Pamela jay Asian couple Wife full movie Thea tolentino Judy c Horny chinese girlfriend fuckhard Rent Shunka ayami Midget Cheerleader Linda lovelace</a> <span style="color:#9a9aa8">(4:59 min)</span></li><li><a href="../watch.html?v=0cTMq72MbYF&t=classic%20bj%20scene">Classic BJ Scene</a> <span style="color:#9a9aa8">(12:54 min)</span></li><li><a href="../watch.html?v=DNrLLSTmgqO&t=deep%20throat">Deep Throat</a> <span style="color:#9a9aa8">(58:21 min)</span></li><li><a href="../watch.html?v=ytPB7X4yJYf&t=gp%20dt%201972">GP (DT) - (1972)</a> <span style="color:#9a9aa8">(62:34 min)</span></li><li><a href="../watch.html?v=VaYCIDavG4j&t=linda%20lovelace%20vintage">Linda Lovelace Vintage</a> <span style="color:#9a9aa8">(7:55 min)</span></li><li><a href="../watch.html?v=cQ7pD1WiLFL&t=Linda%20Lovelace%20Vintage%20Threeway%20Fuck%20Session">Linda Lovelace Vintage Threeway Fuck Session</a> <span style="color:#9a9aa8">(7:33 min)</span></li><li><a href="../watch.html?v=zii22UrNdVT&t=pornwhores%20from%20the%20past%20linda%20lovelace">Pornwhores From The Past, Linda Lovelace</a> <span style="color:#9a9aa8">(14:09 min)</span></li><li><a href="../watch.html?v=LwkPQ39yGGy&t=show%20porno%20tinytits%20i%20m%20your%20mother%20skinny%20cocksucker%20japanese%20daughter%20nudist%20linda%20lovelace%20jenna%20j%20fox%20drunk%20sensual%20jane%20jenna%20haze%20cj%20cosplay%20teenhitchhiker">Show porno tinytits I’m your mother Skinny cocksucker Japanese daughter Nudist Linda lovelace Jenna j fox Drunk Sensual jane Jenna haze Cj Cosplay teenhitchhiker</a> <span style="color:#9a9aa8">(7:59 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="lily-phillips.html">Lily Phillips</a></li><li><a href="lily-rader.html">Lily Rader</a></li><li><a href="lina-romay.html">Lina Romay</a></li><li><a href="linda-friday.html">Linda Friday</a></li><li><a href="linda-wong.html">Linda Wong</a></li><li><a href="lindsey-meadows.html">Lindsey Meadows</a></li><li><a href="linsey-dawn-mckenzie.html">Linsey Dawn McKenzie</a></li><li><a href="lisa-ann.html">Lisa Ann</a></li></ul>
