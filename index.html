@@ -202,7 +202,7 @@ function azGroups(items,query){
   return Object.keys(groups).sort().map(k=>`<h3 class="letter">${k}</h3><div class="chips letter-group">`+groups[k].map(it=>sourceChip(it,query)).join('')+'</div>').join('');
 }
 function qlabel(v){var q=v&&v.quality&&v.quality.max;if(!q)return 'HD';return q==='2160p'?'4K':q}
-function qbadge(v){var q=v&&v.quality&&v.quality.max;if(q==='2160p')return '<span class="dur" style="top:8px;bottom:auto;background:#c00;color:#fff;font-weight:800">4K</span>';if(q==='1080p')return '<span class="dur" style="top:8px;bottom:auto;background:#c00;color:#fff;font-weight:800">HD</span>';return ''}
+function qbadge(v){return ''}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function renderPager(){
@@ -240,7 +240,7 @@ async function run(query,p,reset){
       const d=await (await fetch('/api/porntrex')).json();
       const vs=(d.videos||[]).filter(v=>!banned.test(v.title));
       $('#grid').innerHTML=vs.map(v=>`<a class="card" href="watch.html?pt=${esc(v.id)}&t=${encodeURIComponent(v.title)}&q=${encodeURIComponent((v.tags||[]).join(' '))}">
-        <div class="thumb"><img loading="lazy" src="${esc(v.thumb)}" alt=""><span class="dur" style="top:8px;bottom:auto;background:#c00;color:#fff;font-weight:800">4K</span></div>
+        <div class="thumb"><img loading="lazy" src="${esc(v.thumb)}" alt=""><span class="dur">PornTrex</span></div>
         <div class="meta"><div class="title">${esc(v.title)}</div><div class="sub">${(v.tags||[]).map(x=>'#'+esc(x)).join(' ')}</div></div></a>`).join('');
       $('#status').textContent=vs.length?('PornTrex newest — '+vs.length+' videos · click a tile to watch'):'PornTrex feed is empty right now.';
       $('#pager').style.display='none';

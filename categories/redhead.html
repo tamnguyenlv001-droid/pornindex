@@ -105,15 +105,16 @@ const QUERY='redhead';
 const page=Math.max(1,parseInt(new URLSearchParams(location.search).get('page')||'1',10)||1);
 const bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
 (function(){const el=document.getElementById('pager');let h='';const btn=(label,pg,on,dis)=>'<a href="?page='+pg+'" style="background:'+(on?'#ffb300':'#262633')+';color:'+(on?'#000':'#ffb300')+';border-radius:6px;padding:9px 14px;font-weight:800;text-decoration:none;'+(dis?'opacity:.4;pointer-events:none;':'')+'">'+label+'</a>';h+=btn('« BACK',page-1,false,page<=1);const start=Math.max(1,page-3);for(let i=start;i<start+10;i++)h+=btn(i,i,i===page,false);h+=btn('NEXT »',page+1,false,false);el.innerHTML=h;})();
+function qbadge(v){return ''}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 (async()=>{
- const u='https://www.eporner.com/api/v2/video/search/?query='+encodeURIComponent(QUERY)+'&per_page=24&page='+page+'&thumbsize=big&order=top-rated&gay=0&lq=1&format=json';
+ const u='https://www.eporner.com/api/v2/video/search/?query='+encodeURIComponent(QUERY)+'&per_page=24&page='+page+'&thumbsize=big&order=top-rated&gay=0&lq=0&fields=quality&format=json';
  try{const d=await (await fetch(u)).json();
   const vids=(d.videos||[]).filter(v=>!bad.test((v.title||'')+' '+(v.keywords||'')));
   document.getElementById('status').textContent=vids.length?('Page '+page+' · click a tile to watch here'):'No videos on this page.';
   document.getElementById('grid').innerHTML=vids.map(v=>
    '<a class="card" href="../watch.html?v='+encodeURIComponent(v.id)+'&t='+encodeURIComponent(v.title||'')+'">'
-   +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt=""><span class="dur">'+esc(v.length_min||'')+'</span></div>'
+   +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="">'+qbadge(v)+'<span class="dur">'+esc(v.length_min||'')+'</span></div>'
    +'<div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">'+Number(v.views||0).toLocaleString()+' views · ★ '+esc(v.rate||'')+'</div></div></a>').join('');
   if(REDTUBE_PROXY){try{
    const rd=await (await fetch(REDTUBE_PROXY+'?search='+encodeURIComponent(QUERY)+'&page='+page)).json();

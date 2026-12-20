@@ -121,7 +121,8 @@ async function renderPlaylists(names){
     const mins=Math.round((v.length_sec||0)/60);
     $('#tmeta').textContent='◷ '+mins+'min'+(v.quality&&v.quality.max?'  ▣ '+v.quality.max:'');
     $('#vmeta').textContent=Number(v.views||0).toLocaleString()+' views · ★ '+v.rate+' · Streaming via the source site\u2019s official embed. Adults only (18+).';
-    const bad=/\b(teen|underage|schoolgirl)\b/i;
+    function qbadge(v){return ''}
+const bad=/\b(teen|underage|schoolgirl)\b/i;
     let h='';
     (v.pornstars||[]).forEach(s=>{
       var sl=slug(s.name);h+='<a class="tag star" href="'+(MODELS.has(sl)?'models/'+sl+'.html':'index.html?q='+encodeURIComponent(s.name))+'">♀ '+esc(s.name)+'</a>';
@@ -162,7 +163,7 @@ async function loadRelated(pg){
     }catch(e){}
   }
   try{
-    const p=new URLSearchParams({query:q,per_page:18,page:pg,thumbsize:'big',order:'top-rated',gay:0,lq:1,format:'json'});
+    const p=new URLSearchParams({query:q,per_page:18,page:pg,thumbsize:'big',order:'top-rated',gay:0,lq:0,fields:'quality',format:'json'});
     let d;
     try{d=await (await fetch('/api/search?'+p)).json()}
     catch(e){d=await (await fetch('https://www.eporner.com/api/v2/video/search/?'+p)).json()}
@@ -172,7 +173,7 @@ async function loadRelated(pg){
       const words=q.replace(/[^a-zA-Z ]/g,' ').split(/\s+/).filter(w=>w.length>3);
       for(const qq of [words.slice(0,3).join(' '),words.slice(0,2).join(' '),'all']){
         if(!qq)continue;
-        const p2=new URLSearchParams({query:qq,per_page:18,page:1,thumbsize:'big',order:'top-rated',gay:0,lq:1,format:'json'});
+        const p2=new URLSearchParams({query:qq,per_page:18,page:1,thumbsize:'big',order:'top-rated',gay:0,lq:0,fields:'quality',format:'json'});
         try{const d2=await (await fetch('/api/search?'+p2)).json();
           const v2=(d2.videos||[]).filter(v=>v.id!==id&&!bad.test((v.title||'')+' '+(v.keywords||'')));
           if(v2.length>vids.length){vids=v2;q=qq;}
@@ -182,7 +183,7 @@ async function loadRelated(pg){
     }
     const html=vids.map(v=>
       '<a class="card" href="watch.html?v='+encodeURIComponent(v.id)+'&t='+encodeURIComponent(v.title||'')+'&q='+encodeURIComponent(q)+'">'
-      +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt=""><span class="dur">'+esc(v.length_min||'')+'</span></div>'
+      +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="">'+qbadge(v)+'<span class="dur">'+esc(v.length_min||'')+'</span></div>'
       +'<div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">★ '+esc(v.rate||'')+' · 👁 '+Number(v.views||0).toLocaleString()+'</div></div></a>').join('');
     if(pg===1)$('#grid').innerHTML=html;else $('#grid').insertAdjacentHTML('beforeend',html);
   }catch(e){if(pg===1)$('#grid').textContent='Related videos could not load.'}
