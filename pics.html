@@ -23,10 +23,10 @@ header{position:sticky;top:0;background:rgba(11,11,16,.95);padding:10px 14px;bor
 header input,header select{background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:10px 12px;font-size:15px}
 header button{background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#fff;font-weight:800;padding:10px 16px;border-radius:10px;cursor:pointer}
 .rg{break-inside:avoid;margin:0 0 10px}.rg iframe{width:100%;border:0;display:block;background:#000}
-.feed-tabs{display:flex;justify-content:center;gap:0;max-width:520px;margin:14px auto 0;border-bottom:1px solid #333}
+.feed-tabs{display:flex;justify-content:center;gap:0;max-width:560px;margin:14px auto 0;border-bottom:1px solid #333}
 .feed-tabs button{flex:1;background:none;border:0;color:#9a9aa8;font-size:16px;font-weight:700;padding:12px;cursor:pointer;border-bottom:2px solid transparent}
 .feed-tabs button.on{color:#fff;border-bottom-color:#fff}
-#pics.feed{columns:auto;max-width:520px;margin:0 auto;display:block}
+#pics.feed{columns:auto;max-width:560px;margin:0 auto;display:block}
 .feed-card{position:relative;margin:0 0 18px;background:#000;border-radius:6px;overflow:hidden}
 .feed-card iframe{width:100%;height:min(82vh,760px);border:0;display:block;background:#111}
 .feed-stats{position:absolute;right:10px;bottom:110px;display:flex;flex-direction:column;gap:18px;text-align:center;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px #000;pointer-events:none}
@@ -88,18 +88,18 @@ header button{background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#
 <nav><a href="index.html">Pornindex</a> &rsaquo; Pics &amp; GIFs</nav>
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <h1 style="margin:10px 0">Porn Pics &amp; GIFs</h1><div class="tabs"><button type="button" id="mode-pics">Photos</button> <button type="button" id="mode-gifs" class="on">GIFs (animated)</button></div>
-<div class="feed-tabs" id="feed-tabs"><button type="button" id="feed-foryou">For You</button><button type="button" id="feed-trending" class="on">Trending</button></div>
 <div class="tabs" id="order-tabs" style="display:none">
 <button type="button" data-order="latest" class="on">Most recent</button>
 <button type="button" data-order="most-popular">Most viewed</button>
 <button type="button" data-order="top-rated">Top rated</button>
 </div>
 </div>
+<div class="feed-tabs" id="feed-tabs"><button type="button" id="feed-foryou">For You</button><button type="button" id="feed-trending" class="on">Trending</button></div>
 <form id="pform" style="display:flex;gap:8px;margin:10px 0">
 <input id="pq" placeholder="Search pics…" style="flex:1;background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:12px 14px;font-size:16px">
 <select name="orient" style="background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:12px 14px;font-size:16px"><option value="straight" selected>✓ Straight</option><option value="gay">Gay Men</option><option value="trans">Trans</option><option value="straight-gay">Straight &amp; Gay Men</option><option value="straight-trans">Straight &amp; Trans</option><option value="gay-trans">Gay Men &amp; Trans</option><option value="all">All</option></select><select name="sort" style="background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:12px 14px;font-size:16px"><option value="top-rated" selected>Top rated</option><option value="most-popular">Popularity</option><option value="latest">Latest</option><option value="longest">Longest</option></select><button type="submit" style="background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;cursor:pointer">Search</button>
 </form>
-<p style="color:#9a9aa8">Photo galleries from indexed videos — click a pic to watch. Adults only (18+).</p>
+<p id="intro-line" style="color:#9a9aa8">Photo galleries from indexed videos — click a pic to watch. Adults only (18+).</p>
 <div class="masonry" id="pics"></div>
 <p style="text-align:center"><button id="more" type="button" style="background:#262633;color:#fff;border:0;border-radius:6px;padding:12px 30px;font-weight:800;cursor:pointer">Show more pics</button></p>
 <footer style="margin-top:30px;color:#9a9aa8;font-size:14px">Pornindex · Adults only (18+) ·
@@ -149,17 +149,8 @@ async function loadFeed(){
   document.getElementById('feed-foryou').classList.toggle('on',feedKind==='foryou'&&!feedQuery);
   document.getElementById('feed-trending').classList.toggle('on',feedKind==='trending'&&!feedQuery);
   try{
-    const tok=(await (await fetch('https://api.redgifs.com/v2/auth/temporary')).json()).token;
-    const head={headers:{Authorization:'Bearer '+tok}};
-    const urls=feedQuery
-      ?['https://api.redgifs.com/v2/gifs/search?search_text='+encodeURIComponent(feedQuery)+'&count=30&order=trending']
-      :feedKind==='foryou'
-        ?['https://api.redgifs.com/v2/feeds/for-you?count=30','https://api.redgifs.com/v2/gifs/trending?count=30&page=2']
-        :['https://api.redgifs.com/v2/gifs/trending?count=30'];
-    let gifs=[];
-    for(const u of urls){
-      try{const d=await (await fetch(u,head)).json();gifs=d.gifs||[];if(gifs.length)break;}catch(e){}
-    }
+    const api='/api/redgifs?kind='+feedKind+(feedQuery?'&q='+encodeURIComponent(feedQuery):'');
+    let gifs=((await (await fetch(api)).json()).gifs)||[];
     gifs=gifs.filter(g=>!/teen|underage|schoolgirl/i.test((g.id||'')+' '+((g.tags||[]).join(' '))));
     if(feedKind==='foryou'&&!feedQuery)gifs.sort(()=>Math.random()-.5);
     const tagCount={};
@@ -187,12 +178,12 @@ document.getElementById('mode-gifs').onclick=()=>{
   document.getElementById('mode-pics').classList.remove('on');
   document.getElementById('mode-gifs').classList.add('on');
   document.getElementById('feed-tabs').style.display='';
-  document.getElementById('order-tabs').style.display='none';
+  document.getElementById('order-tabs').style.display='none';document.getElementById('pform').style.display='none';document.getElementById('intro-line').style.display='none';
   document.getElementById('more').style.display='none';
   clearInterval(gifTimer);
   loadFeed();
 };
-document.getElementById('mode-pics').onclick=()=>{gifMode=false;setMode(false);document.getElementById('pics').className='masonry';document.getElementById('feed-tabs').style.display='none';document.getElementById('order-tabs').style.display='';document.getElementById('more').style.display='';load(true);};
+document.getElementById('mode-pics').onclick=()=>{gifMode=false;setMode(false);document.getElementById('pics').className='masonry';document.getElementById('feed-tabs').style.display='none';document.getElementById('order-tabs').style.display='';document.getElementById('pform').style.display='flex';document.getElementById('intro-line').style.display='';document.getElementById('more').style.display='';load(true);};
 document.getElementById('more').style.display='none';
 document.getElementById('mode-gifs').click();
 </script>
