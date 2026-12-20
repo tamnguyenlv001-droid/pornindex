@@ -43,7 +43,7 @@
 <h1>Maria Yumeno Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#829</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>48</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>155 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Maria Yumeno Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Maria Yumeno";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Maria Yumeno Movie &amp; Video Index</h2><p>11 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=VjbQS8yHZXU&t=forbidden%20sex%20with%20my%20wife%20s%20mother%20part%2067%20my%20mother%20in%20law%20is%20better%20than%20my%20wife%20maria%20yumeno">Forbidden Sex With My Wife&#x27;s Mother Part 67 My Mother in law Is Better Than My Wife... Maria Yumeno</a> <span style="color:#9a9aa8">(125:54 min)</span></li><li><a href="../watch.html?v=eRUaUJ7z0AO&t=huge%20tits%20yumeno%20maria%20bbc%20gangbang">Huge Tits Yumeno Maria BBC Gangbang</a> <span style="color:#9a9aa8">(120:34 min)</span></li><li><a href="../watch.html?v=sbfyobZ6KYs&t=japanese%20hugh%20tits%20vs%20bbc%20maria%20yumeno">Japanese Hugh Tits Vs BBC Maria Yumeno</a> <span style="color:#9a9aa8">(120:34 min)</span></li><li><a href="../watch.html?v=67iYcSAZR7f&t=maria%20goes%20wild%20with%20eroticism%20she%20does%20whatever%20she%20wants%20and%20the%20set%20is%20a%20complete%20mess%20yumeno%20maria">Maria Goes Wild With Eroticism! She Does Whatever She Wants And The Set Is A Complete Mess! Yumeno Maria</a> <span style="color:#9a9aa8">(140:01 min)</span></li><li><a href="../watch.html?v=6O3vkEsNKlx&t=maria%20goes%20wild%20with%20her%20erotic%20antics%20she%20does%20whatever%20she%20wants%20and%20the%20set%20is%20a%20complete%20mess%20yumeno%20maria">Maria Goes Wild With Her Erotic Antics She Does Whatever She Wants And The Set Is A Complete Mess Yumeno Maria</a> <span style="color:#9a9aa8">(140:01 min)</span></li><li><a href="../watch.html?v=BomFz09nNmO&t=maria%20yumeno%20fucking%20her%20not%20son">Maria Yumeno Fucking Her (Not) Son</a> <span style="color:#9a9aa8">(119:49 min)</span></li><li><a href="../watch.html?v=F4gDslSQQhy&t=maria%20yumeno%20fucking%20her%20employees">Maria Yumeno Fucking Her Employees</a> <span style="color:#9a9aa8">(148:07 min)</span></li><li><a href="../watch.html?v=P3uxN1cOn6Y&t=maria%20yumeno%20held%20hostage%20fucked">Maria Yumeno Held Hostage &amp; Fucked</a> <span style="color:#9a9aa8">(127:14 min)</span></li><li><a href="../watch.html?v=pySffw4bo18&t=maria%20yumeno%20rainy%20day%20sex">Maria Yumeno Rainy Day Sex</a> <span style="color:#9a9aa8">(166:56 min)</span></li><li><a href="../watch.html?v=IEQBCQyaw8k&t=maria%20yumeno%20tied%20up%20fucked">Maria Yumeno Tied Up &amp; Fucked</a> <span style="color:#9a9aa8">(143:39 min)</span></li><li><a href="../watch.html?v=DChl2yk5SPI&t=wawa%20021%20finest%20big%20tits%20creampie%20soap%20maria%20yumeno">WAWA-021 - Finest Big Tits Creampie Soap Maria Yumeno</a> <span style="color:#9a9aa8">(160:52 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="marcus-london.html">Marcus London</a></li><li><a href="mari-possa.html">Mari Possa</a></li><li><a href="maria-bellucci.html">Maria Bellucci</a></li><li><a href="maria-ozawa.html">Maria Ozawa</a></li><li><a href="marica-hase.html">Marica Hase</a></li><li><a href="marie-luv.html">Marie Luv</a></li><li><a href="marie-mccray.html">Marie McCray</a></li><li><a href="marilyn-chambers.html">Marilyn Chambers</a></li></ul>
