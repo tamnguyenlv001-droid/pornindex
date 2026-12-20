@@ -43,7 +43,7 @@
 <h1>Clara Morgane Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>20</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>14</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#50</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>20</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>14</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>45</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>166 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Clara Morgane Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Clara Morgane";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Clara Morgane Movie &amp; Video Index</h2><p>22 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=Rs8KaGVStFs&t=bon%20porno%20avec%20la%20belle%20clara%20morgane">Bon porno avec la belle Clara Morgane</a> <span style="color:#9a9aa8">(11:37 min)</span></li><li><a href="../watch.html?v=liYKEpzNOrT&t=Clara%20Morgane">Clara Morgane</a> <span style="color:#9a9aa8">(8:53 min)</span></li><li><a href="../watch.html?v=yGhfez9KlkK&t=clara%20morgane%20bath%20fuck">Clara Morgane - bath fuck</a> <span style="color:#9a9aa8">(7:33 min)</span></li><li><a href="../watch.html?v=MV8ZnJWpOMX&t=clara%20morgane%20blowjob%20and%20fuck">Clara Morgane - blowjob and fuck</a> <span style="color:#9a9aa8">(7:01 min)</span></li><li><a href="../watch.html?v=q5GHiBGsaDg&t=clara%20morgane%20red%20sofa">Clara Morgane - Red sofa</a> <span style="color:#9a9aa8">(12:00 min)</span></li><li><a href="../watch.html?v=79h43Jy7Wt4&t=clara%20morgane%20travesti%20pmv%20by%20iedit">Clara Morgane - Travesti PMV by IEDIT</a> <span style="color:#9a9aa8">(3:47 min)</span></li><li><a href="../watch.html?v=luyCr5D0Rjq&t=clara%20morgane%20white%20sofa">Clara Morgane - White sofa</a> <span style="color:#9a9aa8">(11:01 min)</span></li><li><a href="../watch.html?v=V9kTncYLvOy&t=clara%20morgane%20au%20cap%20dagde">Clara Morgane Au Cap DAgde</a> <span style="color:#9a9aa8">(27:47 min)</span></li><li><a href="../watch.html?v=Rkj03LuKWfI&t=clara%20morgane%20compil">CLARA MORGANE COMPIL</a> <span style="color:#9a9aa8">(4:34 min)</span></li><li><a href="../watch.html?v=29gGmE4ZRgl&t=clara%20morgane%20compil%20scene">CLARA MORGANE COMPIL SCENE</a> <span style="color:#9a9aa8">(4:56 min)</span></li><li><a href="../watch.html?v=4xnrZptHKqM&t=clara%20morgane%20strips%20for%20you">Clara Morgane Strips For You!</a> <span style="color:#9a9aa8">(4:04 min)</span></li><li><a href="../watch.html?v=rPPy0fkr75l&t=Clara%20te%20suce">Clara te suce</a> <span style="color:#9a9aa8">(14:43 min)</span></li><li><a href="../watch.html?v=hLu7DKds2t3&t=compil%20clara%20morgane">Compil Clara Morgane</a> <span style="color:#9a9aa8">(79:39 min)</span></li><li><a href="../watch.html?v=ADP2DiH2S46&t=encore%20clara">Encore Clara !</a> <span style="color:#9a9aa8">(3:42 min)</span></li><li><a href="../watch.html?v=MCGsNX3izq2&t=gif%20CLARA%20MORGANE%20More%20at">gif CLARA MORGANE More at</a> <span style="color:#9a9aa8">(1:22 min)</span></li><li><a href="../watch.html?v=sRuzU1pT5wt&t=Greatest%20blowjob%20ever%20by%20Clara%20Morgane">Greatest blowjob ever by Clara Morgane</a> <span style="color:#9a9aa8">(3:49 min)</span></li><li><a href="../watch.html?v=jeiWCRXLS3r&t=greg%20centauro%20baise%20avec%20clara%20morgane">Greg Centauro baise avec Clara Morgane</a> <span style="color:#9a9aa8">(9:22 min)</span></li><li><a href="../watch.html?v=iX5oUZWSJn1&t=la%20cambrioleuse%20scene%206%20adrianna%20laurenti%20barbarella%20celine%20kasia%20clara%20morgane%20delfynn%20delage%20lara%20stevens%20nomi%20tima%20edd%20exel%20greg%20centauro%20pascal%20st%20james%20richard%20langin%20sebastian%20barrio%20tony%20carrera">La Cambrioleuse - Scene 6  Adrianna Laurenti, Barbarella, Celine Kasia, Clara Morgane, Delfynn Delage, Lara Stevens, Nomi, Tima, Edd Exel, Greg Centauro, Pascal St. James, Richard Langin, Sebastian Barrio, Tony Carrera</a> <span style="color:#9a9aa8">(16:22 min)</span></li><li><a href="../watch.html?v=cFg9gPZas4S&t=new%20retro%20full%20jeblampmv">New Retro Full JeblamPMV</a> <span style="color:#9a9aa8">(69:31 min)</span></li><li><a href="../watch.html?v=kQ74cdcB2MK&t=oceane%20projet%20x%20sc%202">Oceane - Projet X (sc.2)</a> <span style="color:#9a9aa8">(25:00 min)</span></li><li><a href="../watch.html?v=QsQkkNkYk4a&t=rumika%20powers%20dessous%20de%20clara%20morgane">Rumika Powers - Dessous De Clara Morgane</a> <span style="color:#9a9aa8">(10:42 min)</span></li><li><a href="../watch.html?v=nv56iRnoKYK&t=rumika%20powers%20faites%20l%20amour%20avec%20clara%20morgane%202001%20sc%202">Rumika Powers - Faites l&#x27;Amour avec Clara Morgane (2001) сц 2</a> <span style="color:#9a9aa8">(7:09 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="cindy-starfall.html">Cindy Starfall</a></li><li><a href="claire-castel.html">Claire Castel</a></li><li><a href="claire-dames.html">Claire Dames</a></li><li><a href="clara-g.html">Clara G</a></li><li><a href="claudia-rossi.html">Claudia Rossi</a></li><li><a href="coco-brown.html">Coco Brown</a></li><li><a href="colleen-brennan.html">Colleen Brennan</a></li><li><a href="cory-chase.html">Cory Chase</a></li></ul>
