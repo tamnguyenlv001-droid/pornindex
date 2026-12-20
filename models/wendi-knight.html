@@ -43,7 +43,7 @@
 <h1>Wendi Knight Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#822</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>51</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Wendi Knight Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Wendi Knight";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Wendi Knight Movie &amp; Video Index</h2><p>25 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=FCzV151jteZ&t=51456%20acr%20white%20panty%20chronicles%202%201%20melanie%20stone%20wendi%20knight">51456 ACR White Panty Chronicles 2 1 Melanie Stone, Wendi Knight</a> <span style="color:#9a9aa8">(27:58 min)</span></li><li><a href="../watch.html?v=JGGsjZYctz4&t=64054%20young%20desires%20004">64054 Young Desires 004</a> <span style="color:#9a9aa8">(15:25 min)</span></li><li><a href="../watch.html?v=QkVmULqlGT7&t=74903%20big%20breasts%20of%20the%20west%203%20chuck%20martino%20donita%20dunes%20eric%20price%20jessica%20jewel%20lance%20romance%20mark%20cummings%20olivia%20tina%20cheri%20wendi%20knight">74903 Big Breasts Of The West 3 Chuck Martino, Donita Dunes, Eric Price, Jessica Jewel, Lance Romance, Mark Cummings, Olivia, Tina Cheri, Wendi Knight</a> <span style="color:#9a9aa8">(14:29 min)</span></li><li><a href="../watch.html?v=QmMP5mkzLDh&t=addiction">Addiction</a> <span style="color:#9a9aa8">(82:37 min)</span></li><li><a href="../watch.html?v=9G1uLrmVroZ&t=alisha%20klass%20halli%20aston%20samantha%20stylle%20wendi%20knight%20sean%20michaels%20seymore%20butts%20tushy%20heaven%20scene%205">Alisha Klass, Halli Aston, Samantha Stylle, Wendi Knight, Sean Michaels - Seymore Butts Tushy Heaven Scene 5</a> <span style="color:#9a9aa8">(27:49 min)</span></li><li><a href="../watch.html?v=IiFPYbGJZz4&t=alisha%20klass%20halli%20aston%20tom%20byron%20seymore%20butts%20tushy%20heaven%20scene%204">Alisha Klass, Halli Aston, Tom Byron - Seymore Butts Tushy Heaven Scene 4</a> <span style="color:#9a9aa8">(41:21 min)</span></li><li><a href="../watch.html?v=z29kDFEtM55&t=busty%20brunette%20plays%20with%20dildo">Busty Brunette Plays With Dildo</a> <span style="color:#9a9aa8">(18:17 min)</span></li><li><a href="../watch.html?v=hxCjegFXwtD&t=claudia%20chase%20wendi%20knight%20things%20change%203">Claudia Chase Wendi Knight - Things Change 3</a> <span style="color:#9a9aa8">(11:07 min)</span></li><li><a href="../watch.html?v=xxvcD3kQvkw&t=face%20fucked%20lady">Face Fucked Lady</a> <span style="color:#9a9aa8">(10:32 min)</span></li><li><a href="../watch.html?v=9gsbJGX7hxJ&t=fake%20treasure%20hunter%20usa%202000%20tabitha%20stevens%20kianna%20dior">Fake Treasure Hunter (USA 2000,  Tabitha Stevens, Kianna Dior)</a> <span style="color:#9a9aa8">(150:49 min)</span></li><li><a href="../watch.html?v=QLii7xXXf5a&t=hot%20gf%20sits%20on%20her%20bestie%20s%20face%20until%20she%20explodes">Hot GF Sits On Her Bestie’s Face Until She Explodes</a> <span style="color:#9a9aa8">(10:07 min)</span></li><li><a href="../watch.html?v=FLCp0o0PKWM&t=leah%20stevenson%20wendi%20knight%20seymour%20butts%20does%20europe">Leah Stevenson, Wendi Knight - Seymour Butts Does Europe</a> <span style="color:#9a9aa8">(34:21 min)</span></li><li><a href="../watch.html?v=nxwltJJNnVM&t=leanni%20lei%20wendi%20knight%20back%20seat%20driver%206">Leanni Lei Wendi Knight Back Seat Driver 6</a> <span style="color:#9a9aa8">(18:48 min)</span></li><li><a href="../watch.html?v=CeE1eL7lPgZ&t=more%20than%20a%20handful%207%20full%20movie%20brittany%20o%20neil%20sana%20fey%20ray%20veness%20wendi%20knight%201999">More Than A Handful 7 (Full Movie. Brittany O&#x27;Neil, Sana Fey, Ray Veness, Wendi Knight) 1999</a> <span style="color:#9a9aa8">(78:29 min)</span></li><li><a href="../watch.html?v=rDTaHATxY2Z&t=rayveness%20wendi%20knight%20ffm%20threesome">Rayveness &amp; Wendi Knight FFM Threesome</a> <span style="color:#9a9aa8">(11:01 min)</span></li><li><a href="../watch.html?v=76UNITMMZRL&t=skinny%20girl%20moans%20while%20pushing%20toy%20deep">Skinny Girl Moans While Pushing Toy Deep</a> <span style="color:#9a9aa8">(9:38 min)</span></li><li><a href="../watch.html?v=XPaWE1y2mEO&t=under%20dressed%20full%20movie%20katja%20kean%20claudia%20chase%20gina%20ryder%20temptress%20wendi%20knight%201999">Under Dressed (Full Movie. Katja Kean, Claudia Chase, Gina Ryder, Temptress, Wendi Knight) 1999</a> <span style="color:#9a9aa8">(100:35 min)</span></li><li><a href="../watch.html?v=GHsZ5f34kkY&t=wendi%20knight%20rayveness">Wendi Knight &amp; Rayveness</a> <span style="color:#9a9aa8">(10:44 min)</span></li><li><a href="../watch.html?v=VJigqCOKaZb&t=wendi%20knight%20underdressed">Wendi Knight - Underdressed</a> <span style="color:#9a9aa8">(11:46 min)</span></li><li><a href="../watch.html?v=Yli3qpSJsaH&t=wendi%20knight%201">Wendi Knight 1</a> <span style="color:#9a9aa8">(15:24 min)</span></li><li><a href="../watch.html?v=FgiYnknWw27&t=wendi%20knight%202">Wendi Knight 2</a> <span style="color:#9a9aa8">(12:04 min)</span></li><li><a href="../watch.html?v=MtvD4fcrbwH&t=wendi%20knight%203">Wendi Knight 3</a> <span style="color:#9a9aa8">(16:10 min)</span></li><li><a href="../watch.html?v=UkOzM92ZG6S&t=wendi%20knight%204">Wendi Knight 4</a> <span style="color:#9a9aa8">(15:22 min)</span></li><li><a href="../watch.html?v=LdiX6FI4ZZ1&t=wendi%20knight%205">Wendi Knight 5</a> <span style="color:#9a9aa8">(20:19 min)</span></li><li><a href="../watch.html?v=z4yyRwXbHVv&t=wendi%20knight%20tyce%20bune%20backseat%20driver%209">Wendi Knight, Tyce Bune - Backseat Driver 9</a> <span style="color:#9a9aa8">(18:28 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="vittoria-risi.html">Vittoria Risi</a></li><li><a href="vivian-schmitt.html">Vivian Schmitt</a></li><li><a href="voodoo.html">Voodoo</a></li><li><a href="wanda-curtis.html">Wanda Curtis</a></li><li><a href="wendy-williams.html">Wendy Williams</a></li><li><a href="whitney-stevens.html">Whitney Stevens</a></li><li><a href="whitney-wright.html">Whitney Wright</a></li><li><a href="wiska.html">Wiska</a></li></ul>

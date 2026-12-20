@@ -43,7 +43,7 @@
 <h1>Wendy Williams Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#796</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>50</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>178 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Wendy Williams Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Wendy Williams";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Wendy Williams Movie &amp; Video Index</h2><p>20 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=i3SQbpeNay2&t=awesome%20booty%20redhead%20wendy%20williams%20gets%20wild%20ass%20ride">Awesome booty redhead Wendy Williams gets wild ass ride</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=XtW9wHx4I5X&t=awesome%20redhead%20wendy%20williams%20bonked%20in%20many%20ways">Awesome redhead Wendy Williams bonked in many ways</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=vCuEzsaDTcc&t=Awesome%20Wendy%20Williams%20engulfs%20penis">Awesome Wendy Williams engulfs penis</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=OE9D2V7YZ2O&t=candy%20hollywood%20hd%20carol%20conners%20wendy%20williams%20desiraee%20cousteau">Candy  Hollywood HD (Carol Conners, Wendy Williams, Desiraee Cousteau)</a> <span style="color:#9a9aa8">(77:03 min)</span></li><li><a href="../watch.html?v=s87Vp9jAQom&t=cunning%20busty%20redhead%20ts%20wendy%20williams%20gets%20his%20butt%20banged">Cunning busty redhead ts Wendy Williams gets his butt banged</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=zRwDeSg5DJp&t=Dick%20rams%20salacious%20transexual%20Wendy%20Williams%20s%20booty%20hard">Dick rams salacious transexual Wendy Williams s booty hard</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=OoOiqd80XVj&t=Dong%20for%20a%20dirty%20trannie%20Wendy%20Williams%20s%20wet%20booty">Dong for a dirty trannie Wendy Williams s wet booty</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=0AKom3jsDRp&t=donga%20riding%20amazes%20skilled%20wendy%20williams">Donga riding amazes skilled Wendy Williams</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=1AZO1AVKzVF&t=fascinating%20booty%20transsexual%20wendy%20williams%20craves%20for%20pole">Fascinating booty transsexual Wendy Williams craves for pole</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=70hzf66B11q&t=glamour%20wendy%20williams%20gets%20a%20good%20phallus%20ride">Glamour Wendy Williams gets a good phallus ride</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=ulRVBIS1AjE&t=Great%20looking%20redhead%20Wendy%20Williams%20bends%20down%20for%20anal%20sex">Great looking redhead Wendy Williams bends down for anal sex</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=RjUcBDf7TGe&t=heavenly%20transexual%20wendy%20williams%20s%20ass%20is%20drilled%20well">Heavenly transexual Wendy Williams s ass is drilled well</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=zWr20g9Us1D&t=lovable%20redhead%20trannie%20wendy%20williams%20and%20agile%20fellow">Lovable redhead trannie Wendy Williams and agile fellow</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=77LuOqPmwNK&t=Meats%20get%20jerked%20by%20cunning%20Wendy%20Williams">Meats get jerked by cunning Wendy Williams</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=BHdSQuksGm4&t=savory%20trannie%20wendy%20williams%20enjoys%20oral%20action">Savory trannie Wendy Williams enjoys oral action</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=ZCw7egd9h3y&t=Savory%20Wendy%20Williams%20s%20bum%20gets%20fully%20satisfied">Savory Wendy Williams s bum gets fully satisfied</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=iEtwfIWLU4j&t=shameless%20trans%20wendy%20williams%20caressed%20and%20fucked">Shameless trans Wendy Williams caressed and fucked</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=ECUej3by1AY&t=tranny%20wendy%20williams%20s%20bum%20licked%20well">Tranny Wendy Williams s bum licked well</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=YxrZo0EbvX7&t=ts%20wendy%20williams%20s%20butt%20rules%20the%20world">Ts Wendy Williams&#x27;s butt rules the world</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=NB5mc5MStFj&t=wanton%20trannie%20wendy%20williams%20with%20firm%20tits%20getting%20fucked">Wanton trannie Wendy Williams with firm tits getting fucked</a> <span style="color:#9a9aa8">(5:06 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="vivian-schmitt.html">Vivian Schmitt</a></li><li><a href="voodoo.html">Voodoo</a></li><li><a href="wanda-curtis.html">Wanda Curtis</a></li><li><a href="wendi-knight.html">Wendi Knight</a></li><li><a href="whitney-stevens.html">Whitney Stevens</a></li><li><a href="whitney-wright.html">Whitney Wright</a></li><li><a href="wiska.html">Wiska</a></li><li><a href="wolf-hudson.html">Wolf Hudson</a></li></ul>
