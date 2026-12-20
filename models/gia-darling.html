@@ -43,7 +43,7 @@
 <h1>Gia Darling Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#457</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>49</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>170 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Gia Darling Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Gia Darling";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Gia Darling Movie &amp; Video Index</h2><p>12 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=zi0hW0FocAE&t=after%20college%20adventures%20ariel%20darling%20and%20gia%20di%20bella%20explore%20their%20wild%20side">After College Adventures: Ariel Darling And Gia Di Bella Explore Their Wild Side</a> <span style="color:#9a9aa8">(6:08 min)</span></li><li><a href="../watch.html?v=A7xGYUD6qqo&t=appetizing%20darling%20gia%20paige%20gets%20poon%20tang%20explored">Appetizing darling Gia Paige gets poon tang explored</a> <span style="color:#9a9aa8">(5:12 min)</span></li><li><a href="../watch.html?v=FKbNkqJi3cK&t=ariel%20darling%20and%20gia%20dibella%20have%20after%20college%20sex">Ariel Darling And Gia Dibella Have After College Sex</a> <span style="color:#9a9aa8">(6:08 min)</span></li><li><a href="../watch.html?v=gQk3bOsZ3jt&t=cheer">Cheer</a> <span style="color:#9a9aa8">(205:12 min)</span></li><li><a href="../watch.html?v=ivQhPrI2cX9&t=gia%20and%20vanna%20lesbian%20action">Gia And Vanna Lesbian Action</a> <span style="color:#9a9aa8">(17:21 min)</span></li><li><a href="../watch.html?v=FFnVUJxi5V4&t=gia%20darling%20foot%20mouth">Gia Darling Foot Mouth</a> <span style="color:#9a9aa8">(14:40 min)</span></li><li><a href="../watch.html?v=7QKru5V0jrZ&t=Gia%20Darling%20in%20Threesome">Gia Darling in Threesome</a> <span style="color:#9a9aa8">(5:01 min)</span></li><li><a href="../watch.html?v=jwFcPxnIgDs&t=gia%20darling%20kick%20ass%20seg1%20gia%20darling">Gia Darling Kick Ass Seg1 Gia Darling</a> <span style="color:#9a9aa8">(35:42 min)</span></li><li><a href="../watch.html?v=quOTl2W6iSo&t=gia%20darling%20kick%20ass%20seg4">Gia Darling Kick Ass Seg4</a> <span style="color:#9a9aa8">(23:27 min)</span></li><li><a href="../watch.html?v=UEj13UgL155&t=Meat%20member%20rams%20lusty%20darling%20Gia%20Love%20s%20beaver%20hard">Meat member rams lusty darling Gia Love s beaver hard</a> <span style="color:#9a9aa8">(5:19 min)</span></li><li><a href="../watch.html?v=rXCtVKgJkQR&t=Playful%20darling%20Gia%20Pasion%20in%20enjoyable%20sex">Playful darling Gia Pasion in enjoyable sex</a> <span style="color:#9a9aa8">(7:09 min)</span></li><li><a href="../watch.html?v=xEUAk3z6ill&t=shaft%20wants%20to%20be%20inside%20marvelous%20darling%20gia%20paige%20s%20nana">Shaft wants to be inside marvelous darling Gia Paige&#x27;s nana</a> <span style="color:#9a9aa8">(8:30 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="gemma-massey.html">Gemma Massey</a></li><li><a href="gen-padova.html">Gen Padova</a></li><li><a href="georgia-jones.html">Georgia Jones</a></li><li><a href="georgina-spelvin.html">Georgina Spelvin</a></li><li><a href="gia-derza.html">Gia Derza</a></li><li><a href="gia-paloma.html">Gia Paloma</a></li><li><a href="gianna-dior.html">Gianna Dior</a></li><li><a href="gianna-lynn.html">Gianna Lynn</a></li></ul>
