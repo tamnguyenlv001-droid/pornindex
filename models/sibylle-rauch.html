@@ -43,7 +43,7 @@
 <h1>Sibylle Rauch Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#463</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>66</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Sibylle Rauch Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Sibylle Rauch";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Sibylle Rauch Movie &amp; Video Index</h2><p>20 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=qw1dquEcUhk&t=a%20quartet%20of%20knockers%20germany%201995%20busty%20jay%20sibylle%20rauch">A Quartet Of Knockers (Germany 1995, Busty Jay, Sibylle Rauch)</a> <span style="color:#9a9aa8">(80:31 min)</span></li><li><a href="../watch.html?v=0iaJXBnH74N&t=billion%20dollar%20baby%20germany%201993%20sibylle%20rauch%20chessie%20moore">Billion Dollar Baby (Germany 1993, Sibylle Rauch, Chessie Moore)</a> <span style="color:#9a9aa8">(82:50 min)</span></li><li><a href="../watch.html?v=bhoMmVuhNTt&t=busty%20star%20slut%204%20germany%201992%20sibylle%20rauch%20natasha%20roberts">Busty Star Slut 4 (Germany 1992, Sibylle Rauch, Natasha Roberts)</a> <span style="color:#9a9aa8">(83:07 min)</span></li><li><a href="../watch.html?v=ZkI3QljmzB6&t=cat%20walk%201994%20germany%20sibylle%20rauch%20carolyn%20monroe%20dvd">Cat Walk (1994, Germany, Sibylle Rauch, Carolyn Monroe, DVD)</a> <span style="color:#9a9aa8">(80:40 min)</span></li><li><a href="../watch.html?v=b1LEILxHfAk&t=cat%20walk%20supergirls%20of%20sibylle%201994">Cat Walk / Supergirls Of Sibylle (1994)</a> <span style="color:#9a9aa8">(79:00 min)</span></li><li><a href="../watch.html?v=mLPK1IhxaGD&t=devil%20and%20angel%20germany%201996%20kelly%20trump%20sibylle%20rauch">Devil And Angel (Germany 1996, Kelly Trump, Sibylle Rauch)</a> <span style="color:#9a9aa8">(77:13 min)</span></li><li><a href="../watch.html?v=ltcmHJwLIo8&t=dirty%20sex%20life%20germany%201995%20sibylle%20rauch%20dominique%20simone">Dirty Sex Life (Germany 1995, Sibylle Rauch, Dominique Simone)</a> <span style="color:#9a9aa8">(81:59 min)</span></li><li><a href="../watch.html?v=uDAPfgZ7fnN&t=exciting%20life">Exciting Life</a> <span style="color:#9a9aa8">(82:00 min)</span></li><li><a href="../watch.html?v=Bno5JF967aH&t=fairy%20tail%20twins%202%20germany%20sibylle%20rauch%20sandra%20nova">Fairy Tail Twins 2 (Germany, Sibylle Rauch, Sandra Nova)</a> <span style="color:#9a9aa8">(82:59 min)</span></li><li><a href="../watch.html?v=WqJmB4XJcOi&t=german%20sex%20bomb%201%20germany%201991%20sibylle%20rauch%20carmen%20castellano">German Sex Bomb 1 (Germany 1991, Sibylle Rauch, Carmen Castellano)</a> <span style="color:#9a9aa8">(76:02 min)</span></li><li><a href="../watch.html?v=xHXZp0TXguy&t=german%20sex%20bomb%202%20germany%201992%20sibylle%20rauch%20lara%20sanchez">German Sex Bomb 2 (Germany 1992, Sibylle Rauch, Lara Sanchez)</a> <span style="color:#9a9aa8">(80:07 min)</span></li><li><a href="../watch.html?v=GT80obP9T74&t=hansel%20and%20gretel%202%20germany%202000%20sandra%20nova%20sibylle%20rauch">Hansel And Gretel 2 (Germany 2000, Sandra NOva, Sibylle Rauch)</a> <span style="color:#9a9aa8">(82:59 min)</span></li><li><a href="../watch.html?v=az62fp27J4y&t=hobo%20in%20luck%20germany%201995%20sibylle%20rauch%20busty%20jay">Hobo In Luck (Germany 1995, Sibylle Rauch, Busty Jay)</a> <span style="color:#9a9aa8">(81:44 min)</span></li><li><a href="../watch.html?v=lphkIKtO8O4&t=reluctant%20porn%20star%20germany%201987%20sibylle%20rauch%20elle%20rio">Reluctant Porn Star (Germany 1987, Sibylle Rauch, Elle Rio)</a> <span style="color:#9a9aa8">(116:21 min)</span></li><li><a href="../watch.html?v=5em68QGpMz5&t=sex%20hunger%20germany%201992%20sibylle%20rauch%20lynn%20le%20may">Sex Hunger (Germany 1992, Sibylle Rauch, Lynn Le May)</a> <span style="color:#9a9aa8">(79:18 min)</span></li><li><a href="../watch.html?v=TdpZP3FT6Kt&t=sex%20in%20the%20city%20sibylle%20rauch%20gold%20collection">Sex In The City - Sibylle Rauch Gold Collection</a> <span style="color:#9a9aa8">(84:41 min)</span></li><li><a href="../watch.html?v=magUGNaRJbf&t=sibylle%20rauch%20vaginal%20anal%20compilation">Sibylle Rauch , Vaginal, Anal,  Compilation</a> <span style="color:#9a9aa8">(119:00 min)</span></li><li><a href="../watch.html?v=ES4zccyCBXv&t=sibylle%20rauch%20classic%20german%20sex%20bomb">Sibylle Rauch - Classic German Sex Bomb</a> <span style="color:#9a9aa8">(24:52 min)</span></li><li><a href="../watch.html?v=eYu2ynuZ9gi&t=sibylle%20rauch%20bust%20got%20orgy%20fuck%20in%20castle">Sibylle Rauch-Bust got orgy fuck in castle</a> <span style="color:#9a9aa8">(8:42 min)</span></li><li><a href="../watch.html?v=mGfjza2VZ5q&t=sibylle%20porn%20queen%20germany%201995%20sibylle%20rauch%20barbara%20doll">Sibylle, Porn Queen (Germany 1995, Sibylle Rauch, Barbara Doll)</a> <span style="color:#9a9aa8">(86:42 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="sheridan-love.html">Sheridan Love</a></li><li><a href="shy-love.html">Shy Love</a></li><li><a href="shyla-jennings.html">Shyla Jennings</a></li><li><a href="shyla-stylez.html">Shyla Stylez</a></li><li><a href="sienna-west.html">Sienna West</a></li><li><a href="silvia-saint.html">Silvia Saint</a></li><li><a href="sindee-coxx.html">Sindee Coxx</a></li><li><a href="sindee-jennings.html">Sindee Jennings</a></li></ul>
