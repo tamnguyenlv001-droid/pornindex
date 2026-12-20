@@ -43,7 +43,7 @@
 <h1>Bibian Norai Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>2</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>24</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#760</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>2</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>24</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>59</b></div></div>
 </section>
 
@@ -56,29 +56,31 @@ Norai was the artistic director of the Salon Erotico de Barcelona. Bibian Norai 
 <section id="model-videos-live"><h2>Bibian Norai Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Bibian Norai";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Bibian Norai Movie &amp; Video Index</h2><p>10 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=3eXnc1QWWmZ&t=amateur%20casting%20bibian%20norai">Amateur Casting Bibian Norai</a> <span style="color:#9a9aa8">(18:53 min)</span></li><li><a href="../watch.html?v=XZfsYlQyftc&t=bibian%20norai%20lea%20de%20mae%20malena%20conde%20michelle%20wild%20hot%20rats">Bibian Norai, Lea De Mae, Malena Conde, Michelle Wild - Hot Rats</a> <span style="color:#9a9aa8">(16:04 min)</span></li><li><a href="../watch.html?v=OUGrCBZXL63&t=big%20titty%20stepmom%20begs%20for%20cum%20in%20mouth">Big Titty Stepmom Begs For Cum In Mouth</a> <span style="color:#9a9aa8">(15:06 min)</span></li><li><a href="../watch.html?v=F35JIdnG2ga&t=busty%20milf%20bibian%20norai%20gets%20fucked%20by%20a%20big%20cock%20in%20pov">Busty MILF Bibian Norai Gets Fucked By A Big Cock In POV</a> <span style="color:#9a9aa8">(10:46 min)</span></li><li><a href="../watch.html?v=BuHOmSpLwOX&t=busty%20milf%20bibian%20norai%20gets%20pounded%20hard%20in%20doggy%20and%20blowjob">Busty MILF Bibian Norai Gets Pounded Hard In Doggy And Blowjob</a> <span style="color:#9a9aa8">(16:05 min)</span></li><li><a href="../watch.html?v=yJaIk5xIpNO&t=crazy%20bullets%202003">Crazy Bullets (2003)</a> <span style="color:#9a9aa8">(87:12 min)</span></li><li><a href="../watch.html?v=TvfaeVdqTBx&t=Hottest%20milf%20going%20gets%20fucked%20good">Hottest milf going gets fucked good</a> <span style="color:#9a9aa8">(31:25 min)</span></li><li><a href="../watch.html?v=npqqxmwSHje&t=latina%20milf%20bibian%20norai">latina milf Bibian Norai</a> <span style="color:#9a9aa8">(36:19 min)</span></li><li><a href="../watch.html?v=FUpTw0c9QaU&t=madre%20tener">Madre... Tener</a> <span style="color:#9a9aa8">(37:41 min)</span></li><li><a href="../watch.html?v=u0exxGMmK1R&t=Spanish%20MILF%20With%20Awesome%20Tits">Spanish MILF With Awesome Tits</a> <span style="color:#9a9aa8">(31:24 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="bethany-benz.html">Bethany Benz</a></li><li><a href="bettina-campbell.html">Bettina Campbell</a></li><li><a href="bianca-beauchamp.html">Bianca Beauchamp</a></li><li><a href="bibi-jones.html">Bibi Jones</a></li><li><a href="bionca.html">Bionca</a></li><li><a href="black-angelika.html">Black Angelika</a></li><li><a href="blake-blossom.html">Blake Blossom</a></li><li><a href="blake-mitchell.html">Blake Mitchell</a></li></ul>
