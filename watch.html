@@ -151,6 +151,8 @@ const bad=/\b(teen|underage|schoolgirl)\b/i;
       h+='<a class="tag" href="index.html?q='+encodeURIComponent(k)+'">'+esc(k)+'</a>';
     });
     $('#tags').innerHTML=h;
+    const star=(v.pornstars||[]).find(s=>s.gender==='female')||(v.pornstars||[])[0];
+    if(star&&star.name){window.__rgStar=star.name;if(window.__rgAutoSearch)window.__rgAutoSearch(star.name);}
     const cats=(v.categories||[]).filter(c=>!bad.test(c.name));
     const pls=[...(v.pornstars||[]).map(s=>s.name),...cats.map(c=>c.name)].slice(0,4);
     if(pls.length)renderPlaylists(pls);
@@ -240,10 +242,13 @@ showComments();
       feed.scrollTop=0;
     }catch(e){feed.innerHTML='RedGIFs could not load.';}
   }
+  let rgTouched=false;
+  document.getElementById('rg-q').addEventListener('input',()=>{rgTouched=true;});
+  window.__rgAutoSearch=name=>{if(!name||rgTouched)return;document.getElementById('rg-q').value=name;load('trending',name);};
   document.getElementById('rg-foryou').onclick=()=>load('foryou');
   document.getElementById('rg-trending').onclick=()=>{document.getElementById('rg-q').value='';load('trending');};
   document.getElementById('rg-search').onsubmit=e=>{e.preventDefault();const q=document.getElementById('rg-q').value.trim();load('trending',q);};
-  load('trending');
+  if(window.__rgStar)window.__rgAutoSearch(window.__rgStar);else load('trending');
 })();
 </script>
 </body></html>
