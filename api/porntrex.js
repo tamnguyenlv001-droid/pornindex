@@ -6,7 +6,7 @@ export default async function handler(req, res) {
       headers: { 'user-agent': 'Pornindex/1.0' },
     });
     const xml = await upstream.text();
-    const bad = /\b(teen|teeny|underage|schoolgirl|leaked)\b/i;
+    const bad = /teen|underage|schoolgirl|leaked/i;
     const videos = [];
     for (const item of xml.split('<item>').slice(1)) {
       const title = (item.match(/<title><!\[CDATA\[([\s\S]*?)\]\]>/) || [])[1]?.trim() || '';
