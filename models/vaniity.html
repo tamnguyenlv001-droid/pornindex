@@ -43,7 +43,7 @@
 <h1>Vaniity Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#365</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>53</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>178 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Vaniity Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Vaniity";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Vaniity Movie &amp; Video Index</h2><p>12 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=PEyA7gybBhe&t=captivating%20vaniity%20with%20great%20tits%20gets%20hard%20core%20treatment">Captivating Vaniity with great tits gets hard core treatment</a> <span style="color:#9a9aa8">(5:08 min)</span></li><li><a href="../watch.html?v=Gy1OXdteYGg&t=cute%20brunette%20trans%20vaniity%20with%20huge%20tits%20gets%20a%20pecker">Cute brunette trans Vaniity with huge tits gets a pecker</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=3b2Qg83rt0a&t=divine%20trans%20vaniity%20rules%20the%20world">Divine trans Vaniity rules the world</a> <span style="color:#9a9aa8">(5:06 min)</span></li><li><a href="../watch.html?v=xtTTJVOYc9s&t=engaging%20vaniity%20bonked%20to%20orgasmic%20point">Engaging Vaniity bonked to orgasmic point</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=TrzwM4G91Tp&t=filthy%20brunette%20tgirl%20vaniity%20with%20big%20ass%20gets%20drilled%20hard">Filthy brunette tgirl Vaniity with big ass gets drilled hard</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=GNwDc70PVgQ&t=Inviting%20brunette%20Vaniity%20gets%20licked%20and%20teased">Inviting brunette Vaniity gets licked and teased</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=3lknLMamSPK&t=Lusty%20transexual%20Vaniity%20with%20curvy%20tits%20enjoys%20fuck%20session">Lusty transexual Vaniity with curvy tits enjoys fuck session</a> <span style="color:#9a9aa8">(5:08 min)</span></li><li><a href="../watch.html?v=YFgi9Y3Jrq6&t=mesmerizing%20brunette%20vaniity%20gets%20his%20butt%20tamed">Mesmerizing brunette Vaniity gets his butt tamed</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=AZ090rQmwvP&t=mick%20blue%20s%20sluts%20in%20kinky%20actions%20casey%20calvert%20adriana%20chechik%20dana%20vespoli%20vaniity%20misha%20cross%20ashlyn%20molloy%20kayden%20kross%20mick%20blue">Mick Blue&#x27;s Sluts in Kinky Actions Casey Calvert, Adriana Chechik, Dana Vespoli, Vaniity, Misha Cross, Ashlyn Molloy, Kayden Kross, Mick Blue</a> <span style="color:#9a9aa8">(21:57 min)</span></li><li><a href="../watch.html?v=np73Vh7BLys&t=stupefying%20trannie%20vaniity%20fucked%20in%20butt">Stupefying trannie Vaniity fucked in butt</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=ESTC5SJxLVd&t=voluptuous%20brunette%20vaniity%20with%20firm%20tits%20fucked%20properly">Voluptuous brunette Vaniity with firm tits fucked properly</a> <span style="color:#9a9aa8">(5:07 min)</span></li><li><a href="../watch.html?v=4N2m2cw4TUU&t=wonderful%20brunette%20ts%20vaniity%20awards%20man%20with%20anal%20sex">Wonderful brunette ts Vaniity awards man with anal sex</a> <span style="color:#9a9aa8">(5:08 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="valentine-demy.html">Valentine Demy</a></li><li><a href="vanessa-blue.html">Vanessa Blue</a></li><li><a href="vanessa-del-rio.html">Vanessa del Rio</a></li><li><a href="vanessa-veracruz.html">Vanessa Veracruz</a></li><li><a href="vanna-bardot.html">Vanna Bardot</a></li><li><a href="venus-lux.html">Venus Lux</a></li><li><a href="veronica-avluv.html">Veronica Avluv</a></li><li><a href="veronica-hart.html">Veronica Hart</a></li></ul>
