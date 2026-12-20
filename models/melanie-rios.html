@@ -43,7 +43,7 @@
 <h1>Melanie Rios Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#331</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>35</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>160 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Melanie Rios Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Melanie Rios";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Melanie Rios Movie &amp; Video Index</h2><p>22 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=mNfHS2Tdz2D&t=Appealing%20Melanie%20Rios%20destroyed%20by%20monster">Appealing Melanie Rios destroyed by monster</a> <span style="color:#9a9aa8">(5:15 min)</span></li><li><a href="../watch.html?v=4dWW0Z6z1EK&t=before%20bed%20melanie%20rios%204k">Before  Bed - Melanie Rios [4K]</a> <span style="color:#9a9aa8">(11:14 min)</span></li><li><a href="../watch.html?v=Arpb7EBgrd5&t=bride%20melanie%20rios%20cheats%20with%20soldier%20before%20wedding">Bride Melanie Rios Cheats With Soldier Before Wedding</a> <span style="color:#9a9aa8">(18:12 min)</span></li><li><a href="../watch.html?v=ddHoFMV3Brg&t=cock%20crazy%20teens%20hd%20dick%20delaware%20melanie%20rios">Cock Crazy Teens HD Dick Delaware, Melanie Rios</a> <span style="color:#9a9aa8">(16:20 min)</span></li><li><a href="../watch.html?v=Tmt37WlvNFP&t=college%20aie60">College [AIE60]</a> <span style="color:#9a9aa8">(74:15 min)</span></li><li><a href="../watch.html?v=hYI7j0bGn02&t=experienced%20babe%20teaching%20melanie%20rios">Experienced Babe Teaching Melanie Rios</a> <span style="color:#9a9aa8">(6:14 min)</span></li><li><a href="../watch.html?v=F47bX5UOyNa&t=francesca%20le%20teaches%20young%20melanie%20rios%20the%20art%20of%20pleasure%20in%20a%20steamy%20encounter">Francesca Le Teaches Young Melanie Rios The Art Of Pleasure In A Steamy Encounter!</a> <span style="color:#9a9aa8">(8:16 min)</span></li><li><a href="../watch.html?v=wmWOM8WfWgo&t=hot%20lesbian%20girls">Hot lesbian girls</a> <span style="color:#9a9aa8">(33:34 min)</span></li><li><a href="../watch.html?v=Rzl7BFIPGy6&t=latina%20girl%20full%20of%20sperm">Latina Girl Full Of Sperm</a> <span style="color:#9a9aa8">(25:34 min)</span></li><li><a href="../watch.html?v=uZtpmzDlU8c&t=melanie%20rios">Melanie Rios</a> <span style="color:#9a9aa8">(24:08 min)</span></li><li><a href="../watch.html?v=7K42hCPyf2a&t=melanie%20rios%20reality%20gang%20xxx%20cumshoot">MELANIE RIOS   REALITY GANG   XXX [CUMSHOOT]</a> <span style="color:#9a9aa8">(25:58 min)</span></li><li><a href="../watch.html?v=kU84A5X3AA1&t=melanie%20rios%20prinzzess">Melanie Rios &amp; Prinzzess</a> <span style="color:#9a9aa8">(39:50 min)</span></li><li><a href="../watch.html?v=mNbg1RDnqJP&t=melanie%20rios%204%2031">Melanie Rios 4.31</a> <span style="color:#9a9aa8">(43:36 min)</span></li><li><a href="../watch.html?v=skKQMcFDkml&t=melanie%20rios%20fucking%20in%20the%20living%20room%20with%20her%20black%20hair">Melanie Rios Fucking In The Living Room With Her Black Hair</a> <span style="color:#9a9aa8">(3:26 min)</span></li><li><a href="../watch.html?v=e5xUNGWAYUS&t=melanie%20rios%20itc%20solo%2001%201080">Melanie Rios ITC Solo 01 1080</a> <span style="color:#9a9aa8">(23:01 min)</span></li><li><a href="../watch.html?v=G2ymMDWfpk3&t=melanie%20rios%20itc%20solo%2002%201080">Melanie Rios ITC Solo 02 1080</a> <span style="color:#9a9aa8">(37:12 min)</span></li><li><a href="../watch.html?v=TfGizIqakYN&t=melanie%20rios%20makes%20a%20move%20on%20dani%20daniels">Melanie Rios Makes A Move On Dani Daniels</a> <span style="color:#9a9aa8">(15:41 min)</span></li><li><a href="../watch.html?v=DUlnCIIvFFU&t=melanie%20rios%20solo">Melanie Rios Solo</a> <span style="color:#9a9aa8">(37:12 min)</span></li><li><a href="../watch.html?v=DWYmzzyTkfz&t=melanie%20rios%20s%20wild%20ride%20and%20a%20cum%20on%20her%20tits%20happy%20ending">Melanie Rios&#x27;s wild ride and a cum on her tits happy ending</a> <span style="color:#9a9aa8">(6:15 min)</span></li><li><a href="../watch.html?v=mPD3Bj8zJAF&t=mofos%20melanie%20rios%20surprises%20her%20boyfriend%20with%20sushi%20on%20her%20naked%20body%20and%20her%20legs%20spread%20open">MOFOS - Melanie Rios Surprises Her Boyfriend With Sushi On Her Naked Body And Her Legs Spread Open</a> <span style="color:#9a9aa8">(11:43 min)</span></li><li><a href="../watch.html?v=h0bf0Wq3KAT&t=morning%20dream%20s1%20e19">Morning Dream - S1:E19</a> <span style="color:#9a9aa8">(3:44 min)</span></li><li><a href="../watch.html?v=GKEN5A7R4XA&t=stunning%20brunette%20hottie%20melanie%20rios%20gets%20rough%20plowing">Stunning brunette hottie Melanie Rios gets rough plowing</a> <span style="color:#9a9aa8">(5:16 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="megan-salinas.html">Megan Salinas</a></li><li><a href="meggan-mallone.html">Meggan Mallone</a></li><li><a href="meguri.html">Meguri</a></li><li><a href="melanie-muller.html">Melanie Müller</a></li><li><a href="melina-mason.html">Melina Mason</a></li><li><a href="melissa-hill.html">Melissa Hill</a></li><li><a href="melissa-lauren.html">Melissa Lauren</a></li><li><a href="mellanie-monroe.html">Mellanie Monroe</a></li></ul>
