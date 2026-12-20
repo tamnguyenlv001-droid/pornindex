@@ -43,7 +43,7 @@
 <h1>Raven Alexis Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>1</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>355</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#255</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>1</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>355</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>39</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>160 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Raven Alexis Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Raven Alexis";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Raven Alexis Movie &amp; Video Index</h2><p>13 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=PXxsIwd2KXJ&t=44784%20lpf%20girl%20bang%20vol1%2002%201%20amythiest%20stone%20alexis%20on%20fire%20dalny%20marga%20envy%20mi%20kaylynn%20malibu%20barby%20michele%20raven">44784 LPF Girl Bang Vol1 02 1 Amythiest Stone, Alexis On Fire, Dalny Marga, Envy Mi, Kaylynn, Malibu Barby, Michele Raven</a> <span style="color:#9a9aa8">(23:45 min)</span></li><li><a href="../watch.html?v=TEAm3Dcj8a3&t=burn%20alexis%20de%20vell%20stacy%20nichols%20danielle%20rodgers%20teri%20diver%20raven%20richards%201991">Burn (Alexis De Vell, Stacy Nichols, Danielle Rodgers, Teri Diver, Raven Richards) 1991</a> <span style="color:#9a9aa8">(67:19 min)</span></li><li><a href="../watch.html?v=8h9m48LNZ4X&t=cougars%20on%20holidays">Cougars On Holidays</a> <span style="color:#9a9aa8">(30:58 min)</span></li><li><a href="../watch.html?v=vKtZhV9UcnJ&t=dirty%20moms%20share%20big%20cock">Dirty Moms Share Big Cock</a> <span style="color:#9a9aa8">(30:58 min)</span></li><li><a href="../watch.html?v=AvrIJQY56u6&t=ghostbusters%20xxx%20porn%20parody">Ghostbusters XXX - Porn Parody</a> <span style="color:#9a9aa8">(105:32 min)</span></li><li><a href="../watch.html?v=kokthG8m0Hp&t=halloween%20parody%20softcore">Halloween Parody Softcore</a> <span style="color:#9a9aa8">(58:55 min)</span></li><li><a href="../watch.html?v=y4DLivWAhsd&t=last%20week%20on%20mylf%2008%2012%202024%2008%2018%202024%20trailer%20compilation">Last Week On MYLF: 08/12/2024 - 08/18/2024 Trailer Compilation</a> <span style="color:#9a9aa8">(19:30 min)</span></li><li><a href="../watch.html?v=6HVb2NbcYed&t=pleasure%20spa%202013">Pleasure Spa (2013)</a> <span style="color:#9a9aa8">(75:21 min)</span></li><li><a href="../watch.html?v=wUfXN7cfJo0&t=raven%20alexis%20and%20rocco%20hardcore%20guilty%20pleasures">Raven Alexis And Rocco Hardcore Guilty Pleasures</a> <span style="color:#9a9aa8">(24:34 min)</span></li><li><a href="../watch.html?v=LBc8xAY72BL&t=Raven%20Alexis%20Is%20Misbehavin">Raven Alexis Is Misbehavin</a> <span style="color:#9a9aa8">(8:13 min)</span></li><li><a href="../watch.html?v=QFOzqUroI6d&t=she%20was%20unleashed">She Was Unleashed</a> <span style="color:#9a9aa8">(44:35 min)</span></li><li><a href="../watch.html?v=mI4583wsvuw&t=sports%20news%20usa%201990%20ashlyn%20gere%20debi%20diamond">Sports News (USA 1990, Ashlyn Gere, Debi Diamond)</a> <span style="color:#9a9aa8">(76:41 min)</span></li><li><a href="../watch.html?v=TAE3XriZfpw&t=stepdad%20mature%20mom%20indian%20school%20girl%20street%20raven%20sub%20japanese%20compilation%20asleep%20bj%20japanese%20creampie%20alexis%20andrews%20mikes%20apartment%20backstage%20japanese%20uncensored%20hd%20japanese%20bondage%20riley%20star">Stepdad Mature mom Indian school girl Street raven sub Japanese compilation Asleep Bj Japanese creampie Alexis andrews Mikes apartment Backstage Japanese uncensored hd Japanese bondage Riley star</a> <span style="color:#9a9aa8">(4:59 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="rae-lil-black.html">Rae Lil Black</a></li><li><a href="ramon-nomar.html">Ramon Nomar</a></li><li><a href="randy-spears.html">Randy Spears</a></li><li><a href="randy-west.html">Randy West</a></li><li><a href="raven-riley.html">Raven Riley</a></li><li><a href="raven-rockette.html">Raven Rockette</a></li><li><a href="raylene.html">Raylene</a></li><li><a href="rayveness.html">RayVeness</a></li></ul>

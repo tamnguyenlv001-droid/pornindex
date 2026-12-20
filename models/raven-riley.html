@@ -43,7 +43,7 @@
 <h1>Raven Riley Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>14</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>55</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#438</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>14</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>55</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>40</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>163 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Raven Riley Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Raven Riley";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Raven Riley Movie &amp; Video Index</h2><p>20 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=Seb85t1NwVT&t=Adult%20Movies%20Raven%20Riley%20Hardcore">Adult Movies  Raven Riley Hardcore</a> <span style="color:#9a9aa8">(12:47 min)</span></li><li><a href="../watch.html?v=BqqtESBXoFz&t=bald%20girls%20riley%20nixon%20and%20leigh%20raven%20assfucked%20by%20big%20dick">Bald Girls Riley Nixon And Leigh Raven Assfucked By Big Dick</a> <span style="color:#9a9aa8">(6:11 min)</span></li><li><a href="../watch.html?v=aObnmQqJYTi&t=beautiful%20girls%20in%20lesbian%20threesome%20action">Beautiful Girls In Lesbian Threesome Action</a> <span style="color:#9a9aa8">(30:41 min)</span></li><li><a href="../watch.html?v=YL9b2kZuO8n&t=lexi%20raven%20and%20riley">Lexi &amp; Raven And Riley</a> <span style="color:#9a9aa8">(30:12 min)</span></li><li><a href="../watch.html?v=9GndY3Biqf5&t=nalgas%2018years%20isabelle%20deltore%20anal%20porno%20riley%20reid%20speculum%20malaysia%20chinese%20pussyfucking%20bunnyjanjan%20sasha%20grey%20euro%20raquel%20asian%20datin%20raven%20heart%20maya%20cotton%20candi">nalgas 18years Isabelle deltore anal porno Riley reid speculum Malaysia chinese pussyfucking Bunnyjanjan Sasha grey euro Raquel asian Datin Raven heart Maya Cotton candi</a> <span style="color:#9a9aa8">(7:59 min)</span></li><li><a href="../watch.html?v=2t8ijbsA9Zn&t=Raven%20Riley%20Army%20dress%20fuck">Raven Riley - Army dress fuck</a> <span style="color:#9a9aa8">(12:52 min)</span></li><li><a href="../watch.html?v=zH3lQKsBPWL&t=Raven%20Riley%20Fuck%20me%20I%20am%20famous">Raven Riley - Fuck me I am famous</a> <span style="color:#9a9aa8">(9:23 min)</span></li><li><a href="../watch.html?v=8Xfbyv4HzrZ&t=Raven%20Riley%20Harley">Raven Riley - Harley</a> <span style="color:#9a9aa8">(24:35 min)</span></li><li><a href="../watch.html?v=3wKZW6edrc2&t=Raven%20Riley%20path%20fuck">Raven Riley - path fuck</a> <span style="color:#9a9aa8">(11:52 min)</span></li><li><a href="../watch.html?v=8ZGpnNmb70A&t=raven%20riley%20sporty%20bj">Raven Riley - Sporty BJ</a> <span style="color:#9a9aa8">(8:52 min)</span></li><li><a href="../watch.html?v=UQvmfWNNfF2&t=raven%20riley%20at%20the%20pool">Raven Riley at the Pool</a> <span style="color:#9a9aa8">(8:44 min)</span></li><li><a href="../watch.html?v=YSIONk3eqCc&t=Raven%20Riley%20Blows%20Some%20Guy%20Outside">Raven Riley Blows Some Guy Outside</a> <span style="color:#9a9aa8">(3:07 min)</span></li><li><a href="../watch.html?v=3DhRbZU7xF3&t=Raven%20Riley%20Compilation">Raven Riley Compilation</a> <span style="color:#9a9aa8">(4:14 min)</span></li><li><a href="../watch.html?v=pcJgrqhPBrs&t=RAVEN%20RILEY%20FUCKED%20MY%20PUSSY">RAVEN RILEY FUCKED MY PUSSY</a> <span style="color:#9a9aa8">(6:10 min)</span></li><li><a href="../watch.html?v=ZAhwvnvmOBj&t=riley%20raven%20wears%20erotic%20lingerie%20while%20fucked%20by%20nerd">Riley Raven wears erotic lingerie while fucked by nerd</a> <span style="color:#9a9aa8">(6:58 min)</span></li><li><a href="../watch.html?v=cKClLGoDwG7&t=RR%20BJ%20on%20the%20Boat">RR - BJ on the Boat</a> <span style="color:#9a9aa8">(13:45 min)</span></li><li><a href="../watch.html?v=CIirBDssKZp&t=RR%20Naughty%20Nurse">RR - Naughty Nurse</a> <span style="color:#9a9aa8">(14:56 min)</span></li><li><a href="../watch.html?v=mI4583wsvuw&t=sports%20news%20usa%201990%20ashlyn%20gere%20debi%20diamond">Sports News (USA 1990, Ashlyn Gere, Debi Diamond)</a> <span style="color:#9a9aa8">(76:41 min)</span></li><li><a href="../watch.html?v=TAE3XriZfpw&t=stepdad%20mature%20mom%20indian%20school%20girl%20street%20raven%20sub%20japanese%20compilation%20asleep%20bj%20japanese%20creampie%20alexis%20andrews%20mikes%20apartment%20backstage%20japanese%20uncensored%20hd%20japanese%20bondage%20riley%20star">Stepdad Mature mom Indian school girl Street raven sub Japanese compilation Asleep Bj Japanese creampie Alexis andrews Mikes apartment Backstage Japanese uncensored hd Japanese bondage Riley star</a> <span style="color:#9a9aa8">(4:59 min)</span></li><li><a href="../watch.html?v=lX2yBzGDwWO&t=the%20art%20of%20tribbing%202">The Art Of Tribbing 2</a> <span style="color:#9a9aa8">(107:16 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="ramon-nomar.html">Ramon Nomar</a></li><li><a href="randy-spears.html">Randy Spears</a></li><li><a href="randy-west.html">Randy West</a></li><li><a href="raven-alexis.html">Raven Alexis</a></li><li><a href="raven-rockette.html">Raven Rockette</a></li><li><a href="raylene.html">Raylene</a></li><li><a href="rayveness.html">RayVeness</a></li><li><a href="reagan-foxx.html">Reagan Foxx</a></li></ul>
