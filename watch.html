@@ -115,6 +115,25 @@ else if(xv)$('#frame').src='https://www.xvideos.com/embedframe/'+xv;
 let relPage=1;
 async function loadRelated(pg){
   relPage=pg;
+  if(rt){
+    try{
+      const words=q.replace(/[^a-zA-Z ]/g,' ').split(/\s+/).filter(w=>w.length>3);
+      let rv=[];
+      for(const qq of [words.slice(0,3).join(' '),words.slice(0,2).join(' '),words[0]||'all','all']){
+        if(!qq)continue;
+        const rd=await (await fetch('/api/redtube?search='+encodeURIComponent(qq)+'&page='+pg)).json();
+        rv=(rd.videos||[]).map(x=>x.video).filter(v=>v&&String(v.video_id)!==rt&&!/\b(teen|underage|schoolgirl|leaked)\b/i.test(v.title||''));
+        if(rv.length>=6)break;
+      }
+      if(rv.length){
+        const html=rv.map(v=>'<a class="card" href="watch.html?rt='+encodeURIComponent(v.video_id)+'&t='+encodeURIComponent(v.title||'')+'&q='+encodeURIComponent(q)+'">'
+          +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb)+'" alt=""><span class="dur">'+esc(v.duration||'')+'</span></div>'
+          +'<div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">★ '+esc(v.rating||'')+' · 👁 '+Number(v.views||0).toLocaleString()+'</div></div></a>').join('');
+        if(pg===1)$('#grid').innerHTML=html;else $('#grid').insertAdjacentHTML('beforeend',html);
+        return;
+      }
+    }catch(e){}
+  }
   try{
     const p=new URLSearchParams({query:q,per_page:18,page:pg,thumbsize:'big',order:'top-rated',gay:0,lq:1,format:'json'});
     let d;
