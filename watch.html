@@ -72,7 +72,11 @@ let q=params.get('q')||title;
 document.title=title+' — Pornindex';
 $('#t').firstChild.textContent=title+' ';
 $('#rel-title').textContent=title;
+const rt=(params.get('rt')||'').replace(/[^0-9]/g,'');
+const xv=(params.get('xv')||'').replace(/[^0-9]/g,'');
 if(id)$('#frame').src='https://www.eporner.com/embed/'+id+'/';
+else if(rt)$('#frame').src='https://embed.redtube.com/?id='+rt;
+else if(xv)$('#frame').src='https://www.xvideos.com/embedframe/'+xv;
 // real tags + pornstar names from the API
 (async()=>{
   if(!id)return;
