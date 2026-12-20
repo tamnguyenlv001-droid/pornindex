@@ -43,7 +43,7 @@
 <h1>Divinity Love Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>6</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>2</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#946</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>6</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>2</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>40</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Divinity Love Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Divinity Love";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Divinity Love Movie &amp; Video Index</h2><p>24 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=HNMeGS7edBx&t=After%20she%20got%20drenched%20Divinity%20Love%20started%20masturbating">After she got drenched Divinity Love started masturbating</a> <span style="color:#9a9aa8">(12:12 min)</span></li><li><a href="../watch.html?v=O9fksAFP0Ix&t=anal%20sex%20in%20bar%20and%20lesbian%20action">Anal Sex In Bar And Lesbian Action</a> <span style="color:#9a9aa8">(33:59 min)</span></li><li><a href="../watch.html?v=BPV20QQmnRy&t=babes%20prefer%20each%20other%20than%20brave%20knights">Babes Prefer Each Other Than Brave Knights</a> <span style="color:#9a9aa8">(15:32 min)</span></li><li><a href="../watch.html?v=fscrlDFEz7t&t=banana%20in%20cunt">Banana In Cunt</a> <span style="color:#9a9aa8">(11:45 min)</span></li><li><a href="../watch.html?v=3GvQ2AhqbMM&t=Completely%20in%20white%20Divinity%20Love%20will%20seduce%20you">Completely in white Divinity Love will seduce you</a> <span style="color:#9a9aa8">(12:04 min)</span></li><li><a href="../watch.html?v=3Cv4u0DFzh9&t=divinity%20love%20solo%20masturbation">Divinity Love Solo Masturbation</a> <span style="color:#9a9aa8">(12:59 min)</span></li><li><a href="../watch.html?v=Gg1JlGyRwUJ&t=Divinity%20Love%20Stuffs%20A%20Toy%20In%20Her%20Ass">Divinity Love Stuffs A Toy In Her Ass</a> <span style="color:#9a9aa8">(8:03 min)</span></li><li><a href="../watch.html?v=wU9BuiC7wJc&t=elegant%20babe%20in%20high%20heels%20plays%20with%20herself">Elegant Babe In High-heels Plays With Herself</a> <span style="color:#9a9aa8">(18:16 min)</span></li><li><a href="../watch.html?v=6lcxtcqhytG&t=hot%20babe%20fucks%20herself%20with%20banana">Hot Babe Fucks Herself With Banana</a> <span style="color:#9a9aa8">(11:46 min)</span></li><li><a href="../watch.html?v=Uldlt2g5HVo&t=lesbian%20fuck%20with%20big%20dildo">Lesbian fuck with big dildo</a> <span style="color:#9a9aa8">(10:27 min)</span></li><li><a href="../watch.html?v=CjtjFoNALPQ&t=lick%20divinity%20love%20licking%20main%20anetta%20keys">LICK - Divinity Love Licking Main Anetta Keys</a> <span style="color:#9a9aa8">(8:00 min)</span></li><li><a href="../watch.html?v=7IIIJ3xNuzN&t=Lusty%20Divinity%20Love%20enjoys%20playing%20with%20fruit">Lusty Divinity Love enjoys playing with fruit</a> <span style="color:#9a9aa8">(11:56 min)</span></li><li><a href="../watch.html?v=1ZROZ0hzRLJ&t=massage%20turns%20into%20hot%20sex">Massage Turns Into Hot Sex</a> <span style="color:#9a9aa8">(25:35 min)</span></li><li><a href="../watch.html?v=NHfy5RXaEXv&t=mature%20blonde%20fucked%20by%20worker">Mature Blonde Fucked By Worker</a> <span style="color:#9a9aa8">(17:46 min)</span></li><li><a href="../watch.html?v=vvSBRBWq5e5&t=my%20chair">My Chair</a> <span style="color:#9a9aa8">(17:22 min)</span></li><li><a href="../watch.html?v=pjgqm2VrlRQ&t=sexy%20girl%20uses%20dildo">Sexy Girl Uses Dildo</a> <span style="color:#9a9aa8">(19:16 min)</span></li><li><a href="../watch.html?v=L5cAcEtNCwK&t=sexy%20lady%20in%20white%20stockings">Sexy Lady In White Stockings</a> <span style="color:#9a9aa8">(17:22 min)</span></li><li><a href="../watch.html?v=POvJKfbYzjg&t=Some%20bedroom%20solo%20with%20the%20beautiful%20Divinity%20Love">Some bedroom solo with the beautiful Divinity Love</a> <span style="color:#9a9aa8">(13:10 min)</span></li><li><a href="../watch.html?v=ZfcIYDpPcUW&t=sweet%20brunette%20with%20big%20toys%20in%20her%20bath">Sweet Brunette with big toys in her bath</a> <span style="color:#9a9aa8">(21:08 min)</span></li><li><a href="../watch.html?v=oiALnkUzPgI&t=threesome%20sex%20and%20hard%20fucking%20in%20bed">threesome sex and hard fucking in bed</a> <span style="color:#9a9aa8">(28:33 min)</span></li><li><a href="../watch.html?v=rRFfEn3uDDQ&t=two%20beautiful%20lesbian%20girl%20and%20hot%20masturbation">Two beautiful lesbian girl and hot masturbation</a> <span style="color:#9a9aa8">(19:52 min)</span></li><li><a href="../watch.html?v=W3Nru9VwV85&t=two%20sexy%20girls%20having%20fun%20with%20fat%20strap%20on%20in%20tight%20ass">Two sexy girls having fun with fat strap on in tight ass</a> <span style="color:#9a9aa8">(10:22 min)</span></li><li><a href="../watch.html?v=DJIQyUBOW2U&t=vibrator%20inside%20pussy">Vibrator Inside Pussy</a> <span style="color:#9a9aa8">(12:59 min)</span></li><li><a href="../watch.html?v=dLPNkLF09Y8&t=wcx%20divinity%20love%20and%20zafira%20klass%20hard%202009%2010%2011">WCX - Divinity Love And Zafira Klass Hard (2009.10.11.)</a> <span style="color:#9a9aa8">(27:02 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="dillan-lauren.html">Dillan Lauren</a></li><li><a href="dillion-harper.html">Dillion Harper</a></li><li><a href="dillon-day.html">Dillon Day</a></li><li><a href="dina-jewel.html">Dina Jewel</a></li><li><a href="dolly-buster.html">Dolly Buster</a></li><li><a href="dolly-golden.html">Dolly Golden</a></li><li><a href="dolly-leigh.html">Dolly Leigh</a></li><li><a href="dominica-leoni.html">Dominica Leoni</a></li></ul>
