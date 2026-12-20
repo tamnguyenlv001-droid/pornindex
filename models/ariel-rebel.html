@@ -43,7 +43,7 @@
 <h1>Ariel Rebel Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>16</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>954</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#606</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>16</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>954</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>41</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>154 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Ariel Rebel Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Ariel Rebel";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Ariel Rebel Movie &amp; Video Index</h2><p>26 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=8tnby5wP3eP&t=alessandra%20jane%20et%20ariel%20rebel">Alessandra Jane Et Ariel Rebel</a> <span style="color:#9a9aa8">(20:38 min)</span></li><li><a href="../watch.html?v=rnLUaGUxBeW&t=ariel%20changing%20panties">Ariel Changing Panties</a> <span style="color:#9a9aa8">(9:01 min)</span></li><li><a href="../watch.html?v=IsAN6nrDWD5&t=ariel%20rebel">Ariel Rebel</a> <span style="color:#9a9aa8">(12:35 min)</span></li><li><a href="../watch.html?v=pt3vWF2C9Is&t=ariel%20rebel%20dirty%20blowjob">Ariel Rebel - Dirty Blowjob</a> <span style="color:#9a9aa8">(11:20 min)</span></li><li><a href="../watch.html?v=0dwo1rtZKIE&t=ariel%20rebel%20good%20vibes">Ariel Rebel - Good Vibes</a> <span style="color:#9a9aa8">(13:12 min)</span></li><li><a href="../watch.html?v=UXy6kAVevMq&t=ariel%20rebel%20pleasure">Ariel Rebel - Pleasure</a> <span style="color:#9a9aa8">(22:28 min)</span></li><li><a href="../watch.html?v=Ur3fuB9lcEk&t=ariel%20rebel%20babe">Ariel rebel babe</a> <span style="color:#9a9aa8">(5:38 min)</span></li><li><a href="../watch.html?v=q2BGaXDVsJ5&t=ariel%20rebel%20banana">Ariel rebel banana</a> <span style="color:#9a9aa8">(6:11 min)</span></li><li><a href="../watch.html?v=BUNFyELmCVd&t=ariel%20rebel%20bends%20over%20and%20touches%20herself">Ariel Rebel Bends Over And Touches Herself</a> <span style="color:#9a9aa8">(26:34 min)</span></li><li><a href="../watch.html?v=cpP6H5oizhD&t=ariel%20rebel%20fingers%20her%20pussy">Ariel Rebel Fingers Her Pussy</a> <span style="color:#9a9aa8">(17:59 min)</span></li><li><a href="../watch.html?v=spOYjntiNHK&t=ariel%20rebel%20joi">ARIEL REBEL Joi</a> <span style="color:#9a9aa8">(14:28 min)</span></li><li><a href="../watch.html?v=mOtyDVf4LCw&t=ariel%20rebel%20juice%20dildo">Ariel rebel juice dildo</a> <span style="color:#9a9aa8">(4:38 min)</span></li><li><a href="../watch.html?v=sTt35hezDEW&t=ariel%20rebel%20likes%20to%20cook%20naked%20joi">Ariel Rebel Likes To Cook Naked JOI</a> <span style="color:#9a9aa8">(49:02 min)</span></li><li><a href="../watch.html?v=klJWbqhkCe1&t=ariel%20rebel%20out%20in%20the%20woods">Ariel Rebel Out In The Woods</a> <span style="color:#9a9aa8">(8:12 min)</span></li><li><a href="../watch.html?v=V7ZkvFJE0oi&t=ariel%20rebel%20pussy%20vibrator">Ariel Rebel Pussy Vibrator</a> <span style="color:#9a9aa8">(8:42 min)</span></li><li><a href="../watch.html?v=FUrs0Rfy8ye&t=ariel%20rebel%20rainbow%20blowjob">ARIEL REBEL RAINBOW BLOWJOB</a> <span style="color:#9a9aa8">(14:53 min)</span></li><li><a href="../watch.html?v=oIx9Xu7gUQu&t=ariel%20rebel%20shows%20her%20feet">Ariel Rebel Shows Her Feet</a> <span style="color:#9a9aa8">(15:45 min)</span></li><li><a href="../watch.html?v=get5xUuml9o&t=ariel%20rebel%20sucking%20a%20dildo">Ariel Rebel Sucking A Dildo</a> <span style="color:#9a9aa8">(57:32 min)</span></li><li><a href="../watch.html?v=0FWQafrvM32&t=ariel%20rebel%20teases%20with%20dildo%20in%20naughty%20onlyfans%20video">Ariel Rebel Teases with Dildo in Naughty OnlyFans Video</a> <span style="color:#9a9aa8">(12:56 min)</span></li><li><a href="../watch.html?v=DRfTh9nZdQg&t=beautiful%20alessandra%20jane%20ariel%20rebel%20in%20a%20threesome">Beautiful Alessandra Jane &amp; Ariel Rebel In A Threesome</a> <span style="color:#9a9aa8">(8:00 min)</span></li><li><a href="../watch.html?v=OrqVho938VY&t=cayenne%20klein%20and%20ariel%20rebel">Cayenne Klein And Ariel Rebel</a> <span style="color:#9a9aa8">(10:33 min)</span></li><li><a href="../watch.html?v=fjwNX8ECmYo&t=freeuse%20barber%20shop%20with%20miss%20raquel%20skyla%20sun%20nicky%20rebel">Freeuse Barber Shop With Miss Raquel, Skyla Sun, Nicky Rebel</a> <span style="color:#9a9aa8">(7:30 min)</span></li><li><a href="../watch.html?v=qzMFCLxwjG7&t=lollypop%20ariel">Lollypop Ariel</a> <span style="color:#9a9aa8">(9:29 min)</span></li><li><a href="../watch.html?v=Gzt1Qff90Z3&t=pretty%20ariel%20rebel%20masturbating%20her%20juicy%20pussy">Pretty Ariel Rebel Masturbating Her Juicy Pussy</a> <span style="color:#9a9aa8">(39:13 min)</span></li><li><a href="../watch.html?v=rWyqdR81hgP&t=Rebel%20Stepdaughter%20Spanked%20by%20Mommy">Rebel Stepdaughter Spanked by Mommy</a> <span style="color:#9a9aa8">(6:24 min)</span></li><li><a href="../watch.html?v=hiJ8PoXRRv6&t=Sweet%20Girl%20Ariel%20Sucks%20Dick%20For%20The%20First%20Time">Sweet Girl Ariel Sucks Dick For The First Time</a> <span style="color:#9a9aa8">(12:55 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="aria-giovanni.html">Aria Giovanni</a></li><li><a href="ariana.html">Ariana</a></li><li><a href="ariana-jollee.html">Ariana Jollee</a></li><li><a href="ariana-marie.html">Ariana Marie</a></li><li><a href="ariella-ferrera.html">Ariella Ferrera</a></li><li><a href="arina-arata.html">Arina Arata</a></li><li><a href="asa-akira.html">Asa Akira</a></li><li><a href="ash-hollywood.html">Ash Hollywood</a></li></ul>
