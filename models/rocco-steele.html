@@ -43,7 +43,7 @@
 <h1>Rocco Steele Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#726</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>63</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>183 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Rocco Steele Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Rocco Steele";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Rocco Steele Movie &amp; Video Index</h2><p>14 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=rrzmVBnxINg&t=ashlyn%20colt%20steele%20and%20rocco%20fuck">ASHLYN, COLT STEELE AND ROCCO FUCK</a> <span style="color:#9a9aa8">(17:04 min)</span></li><li><a href="../watch.html?v=7cp4Kj3RIqK&t=curse%20of%20the%20catwoman%20pmv">Curse of the Catwoman PMV</a> <span style="color:#9a9aa8">(3:18 min)</span></li><li><a href="../watch.html?v=ZNrfXCB1Vty&t=curse%20of%20the%20catwoman%20trimmed%20cut%20retro%20porn">Curse Of The Catwoman Trimmed Cut Retro Porn</a> <span style="color:#9a9aa8">(44:58 min)</span></li><li><a href="../watch.html?v=K9sikrJ6EV7&t=having%20real%20sex%20is%20rocco%20steele%20and%20big%20sex%20lukas%20cipriani">having real sex is Rocco Steele and big sex Lukas Cipriani</a> <span style="color:#9a9aa8">(5:54 min)</span></li><li><a href="../watch.html?v=vMIt6eYs2mo&t=jake%20morgan%20has%20his%20hairy%20hole%20stuffed%20by%20rocco%20steele%20american">Jake Morgan Has His Hairy Hole Stuffed By Rocco Steele  American</a> <span style="color:#9a9aa8">(10:08 min)</span></li><li><a href="../watch.html?v=Wm3iRlKYfWk&t=jake%20morgan%20has%20his%20hairy%20hole%20stuffed%20by%20rocco%20steele%20israel">Jake Morgan Has His Hairy Hole Stuffed By Rocco Steele  Israel</a> <span style="color:#9a9aa8">(10:08 min)</span></li><li><a href="../watch.html?v=QTGH2u1EqYC&t=jake%20morgan%20has%20his%20hairy%20hole%20stuffed%20by%20rocco%20steele%20mexican">Jake Morgan Has His Hairy Hole Stuffed By Rocco Steele  Mexican</a> <span style="color:#9a9aa8">(10:08 min)</span></li><li><a href="../watch.html?v=ft5NL5rJi3M&t=rocco%20steele%20rico%20marlon">Rocco Steele &amp; Rico Marlon</a> <span style="color:#9a9aa8">(40:02 min)</span></li><li><a href="../watch.html?v=jV8ALBl0u37&t=rocco%20steele%20and%20big%20dick%20lukas%20cipriani%20having%20real%20sex">Rocco Steele and big dick Lukas Cipriani having real sex</a> <span style="color:#9a9aa8">(5:59 min)</span></li><li><a href="../watch.html?v=dXZ6nxJemXu&t=rocco%20steele%20creams%20cj%20s%20tight%20man%20hole%20xh%20zpuun%20egypt">Rocco Steele Creams CJ S Tight Man Hole Xh ZpuUN  Egypt</a> <span style="color:#9a9aa8">(10:46 min)</span></li><li><a href="../watch.html?v=JTCKj1bgAae&t=rocco%20steele%20creams%20cj%20s%20tight%20man%20hole%20xh%20zpuun%20romania">Rocco Steele Creams CJ S Tight Man Hole Xh ZpuUN  Romania</a> <span style="color:#9a9aa8">(10:46 min)</span></li><li><a href="../watch.html?v=nVMgvUmoyAM&t=rocco%20steele%20enjoys%20fucking%20the%20ass%20of%20armond">Rocco Steele enjoys fucking the ass of Armond</a> <span style="color:#9a9aa8">(28:42 min)</span></li><li><a href="../watch.html?v=siZJGIUUMbd&t=rocco%20steele%20loads%20up%20teddy%20torres%20hairy%20hole%20xhwnwkn%20sweden">Rocco Steele Loads Up Teddy Torres Hairy Hole XhWNWkn  Sweden</a> <span style="color:#9a9aa8">(12:13 min)</span></li><li><a href="../watch.html?v=9j58HY1w4Hy&t=tattooed%20jock%20rocco%20steele%20barebacking%20hunk%20on%20sex%20swing">Tattooed jock Rocco Steele barebacking hunk on sex swing</a> <span style="color:#9a9aa8">(7:59 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="roberta-gemma.html">Roberta Gemma</a></li><li><a href="roberto-malone.html">Roberto Malone</a></li><li><a href="rocco-reed.html">Rocco Reed</a></li><li><a href="rocco-siffredi.html">Rocco Siffredi</a></li><li><a href="rod-fontana.html">Rod Fontana</a></li><li><a href="romi-rain.html">Romi Rain</a></li><li><a href="ron-jeremy.html">Ron Jeremy</a></li><li><a href="rosa-caracciolo.html">Rosa Caracciolo</a></li></ul>
