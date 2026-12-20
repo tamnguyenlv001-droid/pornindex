@@ -43,7 +43,7 @@
 <h1>Peter North Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#71</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>69</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>183 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Peter North Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Peter North";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Peter North Movie &amp; Video Index</h2><p>20 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=l9ehIqkMMtZ&t=remastered%20paradise%20qtgmc%20ai%20cc%2060fps">[remastered] Paradise (QTGMC AI CC 60FPS)</a> <span style="color:#9a9aa8">(78:24 min)</span></li><li><a href="../watch.html?v=mzaOrn0X0nu&t=ai%20upscale%20request%20please%20please%20please">AI Upscale Request please please please</a> <span style="color:#9a9aa8">(6:30 min)</span></li><li><a href="../watch.html?v=nCxHeB5cA4z&t=alpha%20cock%20peter%20north">Alpha Cock - Peter North</a> <span style="color:#9a9aa8">(65:29 min)</span></li><li><a href="../watch.html?v=acEDoShTruW&t=amber%20lynn%20oiled%20for%20peter%20and%20tiffany%20storm">AMBER LYNN OILED FOR PETER AND TIFFANY STORM</a> <span style="color:#9a9aa8">(13:43 min)</span></li><li><a href="../watch.html?v=9gaQS6eYBFu&t=anita%20blond%20classic%20scene">Anita Blond Classic Scene</a> <span style="color:#9a9aa8">(19:36 min)</span></li><li><a href="../watch.html?v=8D1SkpUNcDS&t=Ashlyn%20Gere">Ashlyn Gere</a> <span style="color:#9a9aa8">(10:17 min)</span></li><li><a href="../watch.html?v=Dls8gsiIvLd&t=Cumshot%20eruption%20to%20that%20face">Cumshot eruption to that face</a> <span style="color:#9a9aa8">(0:29 min)</span></li><li><a href="../watch.html?v=pP57b2Iag3j&t=faces%20of%20ecstasy%201st%20peter%20north">Faces Of Ecstasy 1st -Peter North</a> <span style="color:#9a9aa8">(62:17 min)</span></li><li><a href="../watch.html?v=Dnc9NxQAYhr&t=faces%20of%20ecstasy%202st%20peter%20north">Faces Of Ecstasy 2st -Peter North</a> <span style="color:#9a9aa8">(58:05 min)</span></li><li><a href="../watch.html?v=rSYq8mZXgmw&t=faces%20of%20ecstasy%203rd%20peter%20north">Faces Of Ecstasy 3rd -Peter North</a> <span style="color:#9a9aa8">(27:04 min)</span></li><li><a href="../watch.html?v=B1mtgFAwZ7h&t=latina%20cutie%20blowbang%20and%20bukkake">Latina Cutie Blowbang And Bukkake</a> <span style="color:#9a9aa8">(8:15 min)</span></li><li><a href="../watch.html?v=D2fZ8pHVvfW&t=madison%20ivy%202012%20pov">Madison Ivy      2012   POV</a> <span style="color:#9a9aa8">(31:25 min)</span></li><li><a href="../watch.html?v=aY0HaAaAIfT&t=marilyn%20martyn%20norma%20jeane%20peter%20north%20norma%20jeane%20anal%20legend%20sc4">Marilyn Martyn, Norma Jeane, Peter North - Norma Jeane Anal Legend Sc4</a> <span style="color:#9a9aa8">(18:43 min)</span></li><li><a href="../watch.html?v=2KhEkj1fdlh&t=Nice%20Cumshot">Nice Cumshot  :-)</a> <span style="color:#9a9aa8">(0:29 min)</span></li><li><a href="../watch.html?v=t0FqOVRdegd&t=peter%20s%20eruption">Peter&#x27;s eruption</a> <span style="color:#9a9aa8">(1:58 min)</span></li><li><a href="../watch.html?v=gMTK5FCsdFD&t=sarah%20young">Sarah Young</a> <span style="color:#9a9aa8">(27:44 min)</span></li><li><a href="../watch.html?v=FGLF8PRUOBk&t=scandalously%20good%20orgy">Scandalously Good Orgy</a> <span style="color:#9a9aa8">(12:58 min)</span></li><li><a href="../watch.html?v=xhZFJT48u1K&t=sperm%20receptacles%20volume%2011%20bis">Sperm Receptacles - Volume 11 (bis)</a> <span style="color:#9a9aa8">(59:19 min)</span></li><li><a href="../watch.html?v=J7hSi1CrniT&t=tia%20tanaka%20peter%20north%20s%20pov%2016%20pov%20starlight%20upscale">Tia Tanaka - Peter North&#x27;s Pov 16 (Pov) Starlight Upscale</a> <span style="color:#9a9aa8">(16:04 min)</span></li><li><a href="../watch.html?v=MBPS0KY6SGt&t=veronica%20sage%201995%20patriot%20x%20scene%20retro">Veronica Sage 1995 Patriot X Scene Retro</a> <span style="color:#9a9aa8">(8:06 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="paulina-james.html">Paulina James</a></li><li><a href="peaches.html">Peaches</a></li><li><a href="penny-pax.html">Penny Pax</a></li><li><a href="peta-jensen.html">Peta Jensen</a></li><li><a href="phoenix-marie.html">Phoenix Marie</a></li><li><a href="piper-perri.html">Piper Perri</a></li><li><a href="poppy-morgan.html">Poppy Morgan</a></li><li><a href="porsche-lynn.html">Porsche Lynn</a></li></ul>

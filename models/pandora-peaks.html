@@ -43,7 +43,7 @@
 <h1>Pandora Peaks Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>15</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>55</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#814</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>15</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>55</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>62</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>168 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Pandora Peaks Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Pandora Peaks";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Pandora Peaks Movie &amp; Video Index</h2><p>26 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=M4fLE2fCg5q&t=katy%20ann%20covering%20pandora%20peaks">Katy Ann: Covering Pandora Peaks</a> <span style="color:#9a9aa8">(10:20 min)</span></li><li><a href="../watch.html?v=S7rtzZRYeN5&t=on%20location%20in%20palm%20springs">On Location In Palm Springs</a> <span style="color:#9a9aa8">(58:05 min)</span></li><li><a href="../watch.html?v=ZZoDLw64Itc&t=pandora%20peaks">Pandora Peaks</a> <span style="color:#9a9aa8">(20:36 min)</span></li><li><a href="../watch.html?v=ZQ0q8KanvKB&t=pandora%20peaks%203%20sunbathe">Pandora peaks 3 sunbathe</a> <span style="color:#9a9aa8">(10:20 min)</span></li><li><a href="../watch.html?v=2gZKqonxxKk&t=pandora%20peaks%20blonde%20sex">Pandora Peaks Blonde Sex</a> <span style="color:#9a9aa8">(2:08 min)</span></li><li><a href="../watch.html?v=jDrhzz1TU56&t=pandora%20peaks%20comp%201">Pandora peaks comp 1</a> <span style="color:#9a9aa8">(4:25 min)</span></li><li><a href="../watch.html?v=j7cgtF3y2td&t=pandora%20peaks%20comp%202">Pandora peaks comp 2</a> <span style="color:#9a9aa8">(12:03 min)</span></li><li><a href="../watch.html?v=F1D8wl05AhG&t=pandora%20peaks%20gets%20sexy%20before%20a%20date%20ai%20upscaled">Pandora Peaks Gets Sexy Before A Date | AI Upscaled</a> <span style="color:#9a9aa8">(33:14 min)</span></li><li><a href="../watch.html?v=WvAFafC641L&t=pandora%20peaks%20hd%20sauna%20time%20naked%20giant%20boobs%20ai%20upscaled">Pandora Peaks HD Sauna Time Naked Giant Boobs AI Upscaled</a> <span style="color:#9a9aa8">(33:04 min)</span></li><li><a href="../watch.html?v=N2LnnZoUdbf&t=pandora%20peaks%20hot%20big%20boobs%20movie%202001%20ai%20upscaled%20enhanced">Pandora Peaks Hot big Boobs Movie 2001 AI Upscaled, Enhanced</a> <span style="color:#9a9aa8">(72:15 min)</span></li><li><a href="../watch.html?v=q1N4ZElLrDE&t=pandora%20peaks%20leather%20lesbian">Pandora peaks leather lesbian</a> <span style="color:#9a9aa8">(7:56 min)</span></li><li><a href="../watch.html?v=WaQyqS0hh14&t=pandora%20peaks%20lesbian%20experiences%20world%20biggest%20breasts%20ai%20upscaled">Pandora Peaks Lesbian Experiences World Biggest Breasts AI UPSCALED</a> <span style="color:#9a9aa8">(84:18 min)</span></li><li><a href="../watch.html?v=2NUrXP3qgxT&t=pandora%20peaks%20oils%20tits">Pandora peaks oils tits</a> <span style="color:#9a9aa8">(5:12 min)</span></li><li><a href="../watch.html?v=8SecMpE5ykV&t=pandora%20peaks%20photo%20shoot">Pandora peaks photo shoot</a> <span style="color:#9a9aa8">(3:01 min)</span></li><li><a href="../watch.html?v=GX99QSfNJI8&t=pandora%20peaks%20solo">Pandora Peaks Solo</a> <span style="color:#9a9aa8">(3:31 min)</span></li><li><a href="../watch.html?v=pMrszYkVdTl&t=pandora%20peaks%20spray%20cream">Pandora peaks spray cream</a> <span style="color:#9a9aa8">(5:05 min)</span></li><li><a href="../watch.html?v=hahZTah5iSz&t=pandora%20peaks%20story%202%20compilation%20ai%20upscaled%20enhanced">Pandora Peaks Story 2 | Compilation | AI Upscaled Enhanced</a> <span style="color:#9a9aa8">(148:16 min)</span></li><li><a href="../watch.html?v=fINgFp3cfFW&t=pandora%20peaks%20strip">Pandora peaks strip</a> <span style="color:#9a9aa8">(6:38 min)</span></li><li><a href="../watch.html?v=gdlBsPZ7pJ1&t=pandora%20three%20in%20a%20bath">Pandora three in a bath</a> <span style="color:#9a9aa8">(4:17 min)</span></li><li><a href="../watch.html?v=Qv6UYxACnjt&t=pandora%20three%20sunbathe">Pandora three sunbathe</a> <span style="color:#9a9aa8">(6:55 min)</span></li><li><a href="../watch.html?v=apOiAyYViRJ&t=pp%2003">PP 03</a> <span style="color:#9a9aa8">(7:04 min)</span></li><li><a href="../watch.html?v=mxqNXKzCWN5&t=pp%2005">PP 05</a> <span style="color:#9a9aa8">(11:26 min)</span></li><li><a href="../watch.html?v=2LAQl8RVBNI&t=pp%2006">PP 06</a> <span style="color:#9a9aa8">(13:15 min)</span></li><li><a href="../watch.html?v=M1bLNaV0zuQ&t=the%20pandora%20peaks%20story%20complete%20video%20archive%20all%20vids%20in%201%20ai%20upscaled%20enhanced">The Pandora Peaks Story: Complete Video Archive | All Vids in 1 - AI UPSCALED ENHANCED</a> <span style="color:#9a9aa8">(390:34 min)</span></li><li><a href="../watch.html?v=eeb8kl5lfYg&t=twin%20peaks">Twin Peaks</a> <span style="color:#9a9aa8">(9:00 min)</span></li><li><a href="../watch.html?v=B2IasRhdof2&t=vintage%20collection%20with%20pandora%20peaks">Vintage Collection With Pandora Peaks</a> <span style="color:#9a9aa8">(84:15 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="olivia-del-rio.html">Olivia Del Rio</a></li><li><a href="olivia-o-lovely.html">Olivia O&#x27;Lovely</a></li><li><a href="olivia-saint.html">Olivia Saint</a></li><li><a href="ona-zee.html">Ona Zee</a></li><li><a href="patricia-rhomberg.html">Patricia Rhomberg</a></li><li><a href="patricia-kimberly.html">Patrícia Kimberly</a></li><li><a href="paul-thomas.html">Paul Thomas</a></li><li><a href="paulina-james.html">Paulina James</a></li></ul>
