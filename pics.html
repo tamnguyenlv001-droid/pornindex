@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porn Pics &amp; GIFs — Pornindex</title>
+<meta name="description" content="Porn pics feed on Pornindex: photo galleries from indexed videos. Click a pic to watch the video. Adults only (18+).">
+<link rel="canonical" href="https://pornindex.org/pics.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="rating" content="adult"><meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
+<meta property="og:type" content="website"><meta property="og:title" content="Porn Pics &amp; GIFs — Pornindex">
+<meta property="og:url" content="https://pornindex.org/pics.html">
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0b10;color:#f5f5f7;max-width:none;margin:0;padding:0 14px 30px;line-height:1.6}
+a{color:#ff7ab0}
+.masonry{columns:5 220px;column-gap:10px}
+.pic{break-inside:avoid;margin:0 0 10px;position:relative;display:block;text-decoration:none}
+.pic img{width:100%;display:block}
+.pic .n{position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px}
+.pic .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button{background:#262633;color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700;cursor:pointer}
+.tabs button.on{background:#fff;color:#000}
+</style>
+</head><body>
+<nav><a href="index.html">Pornindex</a> &rsaquo; Pics &amp; GIFs</nav>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<h1 style="margin:10px 0">Porn Pics</h1>
+<div class="tabs">
+<button type="button" data-order="latest" class="on">Most recent</button>
+<button type="button" data-order="most-popular">Most viewed</button>
+<button type="button" data-order="top-rated">Top rated</button>
+</div>
+</div>
+<form id="pform" style="display:flex;gap:8px;margin:10px 0">
+<input id="pq" placeholder="Search pics…" style="flex:1;background:#15151f;color:#fff;border:1px solid #333344;border-radius:10px;padding:12px 14px;font-size:16px">
+<button type="submit" style="background:linear-gradient(90deg,#ff2e88,#ff8a00);border:0;color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;cursor:pointer">Search</button>
+</form>
+<p style="color:#9a9aa8">Photo galleries from indexed videos — click a pic to watch. Adults only (18+).</p>
+<div class="masonry" id="pics"></div>
+<p style="text-align:center"><button id="more" type="button" style="background:#262633;color:#fff;border:0;border-radius:6px;padding:12px 30px;font-weight:800;cursor:pointer">Show more pics</button></p>
+<footer style="margin-top:30px;color:#9a9aa8;font-size:14px">Pornindex · Adults only (18+) ·
+<a href="categories.html">Categories</a> · <a href="models.html">Pornstars</a> · <a href="blog.html">Blog</a> · <a href="about.html">About</a> · <a href="dmca.html">DMCA / 2257</a></footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let order='latest',query='all',page=1;
+async function load(reset){
+  if(reset){page=1;$('#pics').innerHTML='Loading…'}
+  const p=new URLSearchParams({query:query,per_page:30,page:page,thumbsize:'big',thumbs:'all',order:order,gay:0,lq:0,format:'json'});
+  let d;
+  try{d=await (await fetch('/api/search?'+p)).json()}
+  catch(e){d=await (await fetch('https://www.eporner.com/api/v2/video/search/?'+p)).json()}
+  const bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
+  const vids=(d.videos||[]).filter(v=>!bad.test((v.title||'')+' '+(v.keywords||'')));
+  const html=vids.map(v=>{
+    const thumbs=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
+    const t=thumbs[Math.floor(Math.random()*thumbs.length)];
+    return '<a class="pic" href="watch.html?v='+encodeURIComponent(v.id)+'&t='+encodeURIComponent(v.title||'')+'">'
+      +'<img loading="lazy" src="'+esc(t.src)+'" alt="">'
+      +'<span class="n">▤ '+thumbs.length+'</span>'
+      +'<span class="cap">'+esc(v.title)+'</span></a>';
+  }).join('');
+  if(reset)$('#pics').innerHTML=html;else $('#pics').insertAdjacentHTML('beforeend',html);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');order=b.dataset.order;load(true);});
+$('#pform').onsubmit=e=>{e.preventDefault();query=$('#pq').value.trim()||'all';load(true);};
+$('#more').onclick=()=>{page++;load(false);};
+load(true);
+</script>
+</body></html>
