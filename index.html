@@ -239,7 +239,7 @@ async function run(query,p,reset){
       const d=await (await fetch('/api/porntrex')).json();
       const vs=(d.videos||[]).filter(v=>!banned.test(v.title));
       $('#grid').innerHTML=vs.map(v=>`<a class="card" href="watch.html?pt=${esc(v.id)}&t=${encodeURIComponent(v.title)}&q=${encodeURIComponent((v.tags||[]).join(' '))}">
-        <div class="thumb"><img loading="lazy" src="${esc(v.thumb)}" alt=""><span class="dur">PornTrex</span></div>
+        <div class="thumb"><img loading="lazy" src="${esc(v.thumb)}" alt=""><span class="dur" style="top:8px;bottom:auto;background:#c00;color:#fff;font-weight:800">4K</span></div>
         <div class="meta"><div class="title">${esc(v.title)}</div><div class="sub">${(v.tags||[]).map(x=>'#'+esc(x)).join(' ')}</div></div></a>`).join('');
       $('#status').textContent=vs.length?('PornTrex newest — '+vs.length+' videos · click a tile to watch'):'PornTrex feed is empty right now.';
       $('#pager').style.display='none';
@@ -261,7 +261,7 @@ async function run(query,p,reset){
     const srcFilter=$('#f-source').value;
     const per=(durMin||durMax||qualFilter||prodFilter)?100:Math.ceil(60/plans.length);
     const lists=srcFilter==='RedTube'?[[]]:await Promise.all(plans.map(async plan=>{
-      const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'big',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:1,fields:'categories,pornstars,quality',format:'json'});
+      const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'big',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:0,fields:'categories,pornstars,quality',format:'json'});
       let data;
       try{
         const r=await fetch('/api/search?'+params);
