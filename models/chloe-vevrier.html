@@ -43,7 +43,7 @@
 <h1>Chloe Vevrier Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>5</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>60</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#668</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>5</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>60</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>58</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>160 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Chloe Vevrier Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Chloe Vevrier";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Chloe Vevrier Movie &amp; Video Index</h2><p>17 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=XB2trFLttwC&t=a%20close%20shave%20for%20chloe%20vervier%20rocki%20roads">A Close Shave For Chloe Vervier &amp; Rocki Roads</a> <span style="color:#9a9aa8">(9:16 min)</span></li><li><a href="../watch.html?v=C9Zuz2MMFVE&t=chloe%20and%20lorna%20in%20villa%20vevrier">Chloe And Lorna In Villa Vevrier</a> <span style="color:#9a9aa8">(66:15 min)</span></li><li><a href="../watch.html?v=KM3Ds5nhaHw&t=chloe%20natural%20needs">Chloe Natural Needs</a> <span style="color:#9a9aa8">(59:49 min)</span></li><li><a href="../watch.html?v=rIjs2OrkABo&t=chloe%20v%20dark%20top">Chloe v dark top</a> <span style="color:#9a9aa8">(4:07 min)</span></li><li><a href="../watch.html?v=v3SdqUVPc5S&t=chloe%20vervrier%20sexy%20boobs">Chloe vervrier sexy boobs</a> <span style="color:#9a9aa8">(3:04 min)</span></li><li><a href="../watch.html?v=m9yrcvBO1vD&t=chloe%20vevrier%20rocki%20roads%20part%20two">Chloe Vevrier &amp; Rocki Roads, Part Two</a> <span style="color:#9a9aa8">(9:37 min)</span></li><li><a href="../watch.html?v=rpwcFCpSsac&t=chloe%20vevrier%20natural%20needs%20480p">Chloe Vevrier - Natural Needs (480p)</a> <span style="color:#9a9aa8">(30:42 min)</span></li><li><a href="../watch.html?v=TXlkcqw2E6Z&t=chloe%20vevrier%20busty%20eagerly">Chloe Vevrier Busty Eagerly</a> <span style="color:#9a9aa8">(10:36 min)</span></li><li><a href="../watch.html?v=ogruU0FftLC&t=chloe%20vevrier%20lesbian%20shower">Chloe Vevrier lesbian shower</a> <span style="color:#9a9aa8">(3:03 min)</span></li><li><a href="../watch.html?v=u2V254OVRSm&t=chloe%20vevrier%20studious%20buxomous">Chloe Vevrier Studious Buxomous</a> <span style="color:#9a9aa8">(5:03 min)</span></li><li><a href="../watch.html?v=zXpfjisPAw8&t=chloe%20vevrier%20taking%20a%20bubble%20bath">Chloe Vevrier Taking A Bubble Bath</a> <span style="color:#9a9aa8">(19:52 min)</span></li><li><a href="../watch.html?v=2vQVfYLtvZj&t=cv">cv</a> <span style="color:#9a9aa8">(3:31 min)</span></li><li><a href="../watch.html?v=1aHYBLgED5Q&t=Danielle%20Ftv">Danielle Ftv</a> <span style="color:#9a9aa8">(5:41 min)</span></li><li><a href="../watch.html?v=A3BwOFzkfGn&t=lorna%20x%20chloe%20vevrier%20bts">Lorna X Chloe Vevrier BTS</a> <span style="color:#9a9aa8">(17:41 min)</span></li><li><a href="../watch.html?v=WTJrm2qySA5&t=score%20girls%20around%20the%20world">SCORE Girls Around The World</a> <span style="color:#9a9aa8">(10:05 min)</span></li><li><a href="../watch.html?v=iwlvONGoZFa&t=score%20s%20greatest%20naturals">SCORE&#x27;s Greatest Naturals</a> <span style="color:#9a9aa8">(10:42 min)</span></li><li><a href="../watch.html?v=AQKumlQiBMM&t=the%20perfect%20pair%20danni%20ashe%20chloe%20vevrier">The Perfect Pair: Danni Ashe &amp; Chloe Vevrier</a> <span style="color:#9a9aa8">(9:26 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="chloe.html">Chloe</a></li><li><a href="chloe-amour.html">Chloe Amour</a></li><li><a href="chloe-cherry.html">Chloe Cherry</a></li><li><a href="chloe-jones.html">Chloe Jones</a></li><li><a href="chloe-des-lysses.html">Chloë des Lysses</a></li><li><a href="choky-ice.html">Choky Ice</a></li><li><a href="christi-lake.html">Christi Lake</a></li><li><a href="christian-xxx.html">Christian XXX</a></li></ul>
