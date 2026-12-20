@@ -43,7 +43,7 @@
 <h1>Alisha Klass Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>9</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#224</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>9</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>54</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>167 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Alisha Klass Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Alisha Klass";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Alisha Klass Movie &amp; Video Index</h2><p>22 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=PCFU3ShkmWL&t=lisha%20kl%20ss%20amazing%20anal">@lisha Kl@ss - Amazing Anal</a> <span style="color:#9a9aa8">(16:52 min)</span></li><li><a href="../watch.html?v=PX3LpGrzTYn&t=alisha%20and%20shanna%20backdoor%20to%20buttsville">Alisha And Shanna-Backdoor To Buttsville</a> <span style="color:#9a9aa8">(18:51 min)</span></li><li><a href="../watch.html?v=2dFYkgWXzA2&t=Alisha%20Klass%20loves%20anal%20sex">Alisha Klass loves anal sex</a> <span style="color:#9a9aa8">(5:25 min)</span></li><li><a href="../watch.html?v=MptN6ZZT0PP&t=alisha%20klass%20halli%20aston%20samantha%20stylle%20merry%20fucking%20christmas">Alisha Klass, Halli Aston, Samantha Stylle - Merry Fucking Christmas</a> <span style="color:#9a9aa8">(30:14 min)</span></li><li><a href="../watch.html?v=9G1uLrmVroZ&t=alisha%20klass%20halli%20aston%20samantha%20stylle%20wendi%20knight%20sean%20michaels%20seymore%20butts%20tushy%20heaven%20scene%205">Alisha Klass, Halli Aston, Samantha Stylle, Wendi Knight, Sean Michaels - Seymore Butts Tushy Heaven Scene 5</a> <span style="color:#9a9aa8">(27:49 min)</span></li><li><a href="../watch.html?v=IiFPYbGJZz4&t=alisha%20klass%20halli%20aston%20tom%20byron%20seymore%20butts%20tushy%20heaven%20scene%204">Alisha Klass, Halli Aston, Tom Byron - Seymore Butts Tushy Heaven Scene 4</a> <span style="color:#9a9aa8">(41:21 min)</span></li><li><a href="../watch.html?v=lsHWMDg4y0Y&t=Amateur%20girlfriends%20fucked%20in%20their%20slippery%20Asses">Amateur girlfriends fucked in their slippery Asses</a> <span style="color:#9a9aa8">(3:11 min)</span></li><li><a href="../watch.html?v=h2pnmKxjT0K&t=ass%20squirt">ass squirt</a> <span style="color:#9a9aa8">(5:25 min)</span></li><li><a href="../watch.html?v=0wjKvPjy4WE&t=blow%20me%20alisha%20klass%20samantha%20stylle%20halli%20ashton">Blow Me - Alisha Klass, Samantha Stylle, Halli Ashton</a> <span style="color:#9a9aa8">(28:41 min)</span></li><li><a href="../watch.html?v=mrIIGczPGoc&t=Bonita%20Saint%20Thighs%20Wide%20Open">Bonita Saint - Thighs Wide Open</a> <span style="color:#9a9aa8">(22:57 min)</span></li><li><a href="../watch.html?v=gVeMobrlFgi&t=busty%20babe%20gives%20him%20head">Busty Babe Gives Him Head</a> <span style="color:#9a9aa8">(27:49 min)</span></li><li><a href="../watch.html?v=XMSe9JSVDQR&t=chrissy%20moon%20pov">Chrissy Moon POV</a> <span style="color:#9a9aa8">(27:16 min)</span></li><li><a href="../watch.html?v=BpGctPY6oWa&t=homemade%20best%20anal%20ever%20alisha%20klass">Homemade Best Anal Ever - Alisha Klass</a> <span style="color:#9a9aa8">(37:15 min)</span></li><li><a href="../watch.html?v=Gr1ybaoJjSz&t=Hot%20Anal">Hot Anal</a> <span style="color:#9a9aa8">(32:33 min)</span></li><li><a href="../watch.html?v=0soTWmpemXG&t=interracial%20amateur%20threesome%20and%20anal">Interracial Amateur Threesome And Anal</a> <span style="color:#9a9aa8">(26:31 min)</span></li><li><a href="../watch.html?v=dU7QNLhJj1G&t=Lucky%20Guy%20Enjoys%20with%20Two%20Babes">Lucky Guy Enjoys with Two Babes</a> <span style="color:#9a9aa8">(8:22 min)</span></li><li><a href="../watch.html?v=bMQAW3pKWLV&t=my%20favorite%20homemade%20best%20anal%20ever">My Favorite Homemade Best Anal Ever</a> <span style="color:#9a9aa8">(37:15 min)</span></li><li><a href="../watch.html?v=yJeNvWk8Vl3&t=new%20tush%20in%20town%20s2">New Tush In Town S2</a> <span style="color:#9a9aa8">(21:05 min)</span></li><li><a href="../watch.html?v=TszD3cs7ykM&t=s3ym%20r3%20butt%20squirters%202">S3YM@R3 BUTT$ SQUIRTERS 2</a> <span style="color:#9a9aa8">(82:07 min)</span></li><li><a href="../watch.html?v=3sY8kvCD1rl&t=seymour%20anal%20lover">Seymour Anal Lover</a> <span style="color:#9a9aa8">(16:52 min)</span></li><li><a href="../watch.html?v=GRPSLlC0IQZ&t=upscaled%20brandy%20alexandre%202">Upscaled : Brandy Alexandre 2</a> <span style="color:#9a9aa8">(104:38 min)</span></li><li><a href="../watch.html?v=NbPHTw1IOaM&t=upscaled%20double%20blowjobs">Upscaled : Double Blowjobs</a> <span style="color:#9a9aa8">(82:13 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="alicia-rhodes.html">Alicia Rhodes</a></li><li><a href="alicia-rio.html">Alicia Rio</a></li><li><a href="alina-li.html">Alina Li</a></li><li><a href="alina-lopez.html">Alina Lopez</a></li><li><a href="alison-tyler.html">Alison Tyler</a></li><li><a href="allie-haze.html">Allie Haze</a></li><li><a href="allysin-chaynes.html">Allysin Chaynes</a></li><li><a href="amarna-miller.html">Amarna Miller</a></li></ul>
