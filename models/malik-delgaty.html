@@ -43,7 +43,7 @@
 <h1>Malik Delgaty Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>9</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#665</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>9</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Male</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>26</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>190 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Malik Delgaty Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Malik Delgaty";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Malik Delgaty Movie &amp; Video Index</h2><p>15 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=FT1ywdtU62k&t=a%20menage%20a%20trois%20featuring%20the%20asian%20beauty%20sakura%20alongside%20malik%20delgaty">A Ménage à trois Featuring The Asian Beauty Sakura Alongside Malik Delgaty</a> <span style="color:#9a9aa8">(27:41 min)</span></li><li><a href="../watch.html?v=gcdHlysbJqE&t=a%20three%20person%20encounter%20featuring%20the%20asian%20beauty%20sakura%20and%20malik%20delgaty">A Three-person Encounter Featuring The Asian Beauty Sakura And Malik Delgaty</a> <span style="color:#9a9aa8">(27:51 min)</span></li><li><a href="../watch.html?v=nx5vx1TF9VO&t=aleksa%20mink%20malik%20delgaty%20threesome">ALEKSA MINK MALIK DELGATY THREESOME</a> <span style="color:#9a9aa8">(19:13 min)</span></li><li><a href="../watch.html?v=iHcgcMgNqlt&t=bisexual%20couple%20boinks%20the%20pool%20boy%20malik%20delgaty%20mateo%20zagal">Bisexual Couple Boinks The Pool Boy – Malik Delgaty &amp; Mateo Zagal</a> <span style="color:#9a9aa8">(27:10 min)</span></li><li><a href="../watch.html?v=642tohD6qyC&t=bts%20aria%20banks%20x%20alfie%20cinematic%20x%20malik%20delgaty">BTS - Aria Banks X Alfie Cinematic X Malik Delgaty</a> <span style="color:#9a9aa8">(27:09 min)</span></li><li><a href="../watch.html?v=wC9Ci9Ic3Nl&t=joice%20crazy%20en%20el%20sauna%20con%20malik%20delgaty">Joice Crazy En El Sauna Con Malik Delgaty</a> <span style="color:#9a9aa8">(27:39 min)</span></li><li><a href="../watch.html?v=IVSuQ1m430w&t=joice%20crazy%20en%20el%20sauna%20con%20malik%20delgaty%20atm">Joice Crazy En El Sauna Con Malik Delgaty atm</a> <span style="color:#9a9aa8">(28:28 min)</span></li><li><a href="../watch.html?v=uUhXbVRvgiQ&t=malik%20delgaty%20documentary">Malik Delgaty Documentary</a> <span style="color:#9a9aa8">(25:38 min)</span></li><li><a href="../watch.html?v=a4uUS7Y05RJ&t=malik%20delgaty%20fucks%20brunette%20onlyfans">Malik Delgaty fucks brunette - Onlyfans</a> <span style="color:#9a9aa8">(14:15 min)</span></li><li><a href="../watch.html?v=UGwDQVSmYx2&t=malik%20delgaty%20fucks%20cute%20twink%20nick%20floyd">Malik Delgaty Fucks Cute Twink Nick Floyd</a> <span style="color:#9a9aa8">(13:14 min)</span></li><li><a href="../watch.html?v=MN7d5EQTQWQ&t=onlyfans%20malik%20delgaty%20i%20kissed%20a%20guy%20and%20i%20liked%20it">Onlyfans Malik Delgaty I Kissed A Guy And I Liked It</a> <span style="color:#9a9aa8">(3:56 min)</span></li><li><a href="../watch.html?v=Pm0WauLzcLk&t=porschi%20double%20team">Porschi Double Team</a> <span style="color:#9a9aa8">(50:48 min)</span></li><li><a href="../watch.html?v=l1cUvPe6F0t&t=porschi%20poolside%20double%20team">Porschi Poolside Double Team</a> <span style="color:#9a9aa8">(50:48 min)</span></li><li><a href="../watch.html?v=wnBLPp4Cmix&t=sakura%202%20guys">Sakura 2 guys</a> <span style="color:#9a9aa8">(27:51 min)</span></li><li><a href="../watch.html?v=T1XFVrCdGxM&t=twink%20porn">Twink Porn</a> <span style="color:#9a9aa8">(27:51 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="mae-meyers.html">Mae Meyers</a></li><li><a href="mahina-zaltana.html">Mahina Zaltana</a></li><li><a href="mai-lin.html">Mai Lin</a></li><li><a href="maitland-ward.html">Maitland Ward</a></li><li><a href="mandingo.html">Mandingo</a></li><li><a href="mandy-bright.html">Mandy Bright</a></li><li><a href="mandy-flores.html">Mandy Flores</a></li><li><a href="mandy-muse.html">Mandy Muse</a></li></ul>
