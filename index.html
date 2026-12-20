@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Pornindex — Porn Star Index &amp; Video Search</title>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>Pornindex — Porn Star Index, Video Search &amp; 761 Sources</title>
 <meta name="description" content="Pornindex is a porn star index and video search. Find models A-Z, browse categories, and click through to watch on the source site. Nothing is hosted here. Adults only.">
-<link rel="canonical" href="https://pornindex.example/">
+<link rel="canonical" href="https://pornindex.org/">
 <meta name="rating" content="adult"><meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
 <meta property="og:type" content="website"><meta property="og:title" content="Pornindex — Porn Star Index &amp; Video Search">
 <meta property="og:description" content="Find porn stars A-Z and click through to watch on the source site. Adults only.">
-<meta property="og:url" content="https://pornindex.example/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Pornindex","url":"https://pornindex.example/","potentialAction":{"@type":"SearchAction","target":"https://pornindex.example/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<meta property="og:url" content="https://pornindex.org/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Pornindex","url":"https://pornindex.org/","potentialAction":{"@type":"SearchAction","target":"https://pornindex.org/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <style>
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0b10;color:#f5f5f7}
   header{position:sticky;top:0;background:rgba(11,11,16,.92);backdrop-filter:blur(10px);padding:14px 16px;border-bottom:1px solid #262633;z-index:5}
@@ -39,7 +39,7 @@
   #videos{scroll-margin-top:190px}
   #videos select{border-radius:10px;padding:9px 12px;background:#1c1c28;font-size:14px;font-weight:600}
 </style>
-</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Pornindex?", "acceptedAnswer": {"@type": "Answer", "text": "Pornindex is a free adult index of 1,148 porn stars, 81 categories and 761 source sites. It links out to the source site to watch and hosts no videos itself."}}, {"@type": "Question", "name": "Is Pornindex free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Searching the model index, categories and sources on Pornindex is free, with no sign-up. Adults only (18+)."}}, {"@type": "Question", "name": "Does Pornindex host videos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every video tile links out to the source site where the video is hosted. Pornindex is an index and search layer only."}}]}</script></head>
 <body>
 <div id="gate"><div class="box">
   <div class="big">Porn<span style="color:#ff2e88">index</span></div>
@@ -51,8 +51,8 @@
   <nav style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
     <div class="logo"><a href="index.html" title="Pornindex home">Porn<span>index</span></a></div>
     <a href="#videos" style="color:#fff;text-decoration:none;font-weight:700">Videos ▾</a>
-    <a href="#cats" style="color:#fff;text-decoration:none;font-weight:700">Categories ▾</a>
-    <a href="#models-h" style="color:#fff;text-decoration:none;font-weight:700">Pornstars ▾</a>
+    <a href="categories.html" style="color:#fff;text-decoration:none;font-weight:700">Categories ▾</a>
+    <a href="models.html" style="color:#fff;text-decoration:none;font-weight:700">Pornstars ▾</a>
     <a href="sources.html" style="color:#fff;text-decoration:none;font-weight:700">More ▾</a>
   </nav>
   <div class="tag">Search models &amp; categories. Click a video to watch it on the source site — nothing is hosted here, no player here.</div>
@@ -75,11 +75,10 @@
     </select>
     <button type="submit">Search</button>
   </form>
-  <div class="chips" id="chips"></div>
-</header>
+  </header>
 
 <main>
-  <div id="videos" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px">
+  <section id="intro" style="max-width:1100px;margin:18px auto 0;padding:0 16px"><h1 style="font-size:22px;margin:0 0 6px">Porn Star Index &amp; Video Search</h1><p style="color:#b9b9c7;margin:0">Pornindex is a free adult index of 1,148 porn stars, 81 categories and 761 source sites. Search once and Pornindex finds matching models and videos, then links you out to watch on the source site — Pornindex hosts no videos. Adults only (18+). See our <a href="top-100.html">Top 100 porn stars</a> and <a href="about.html">how Pornindex works</a>.</p></section><div id="videos" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px">
     <select id="f-date"><option value="">Date added</option><option value="latest">Newest first</option><option value="most-popular">Most popular</option></select>
     <select id="f-dur"><option value="0">Duration</option><option value="10">10+ minutes</option><option value="20">20+ minutes</option><option value="30">30+ minutes</option></select>
     <select id="f-quality"><option value="">Quality</option><option value="hd">HD</option></select>
@@ -91,38 +90,20 @@
     </span>
   </div>
   <div id="status">Type a model name and press Search.</div>
-  <div id="sources" class="chips" style="margin-bottom:14px"></div>
-  <div id="all-sources" style="display:none;margin-bottom:18px"></div>
-  <div id="model-matches" style="margin-bottom:14px"></div>
+      <div id="model-matches" style="margin-bottom:14px"></div>
   <div class="grid" id="grid"></div>
   <p style="text-align:center;margin:22px"><button id="more" style="display:none">Load more</button></p>
-  <h2 id="cats" style="margin:4px 0 10px">Categories</h2>
-  <div class="chips" style="margin-bottom:18px"><a class="chip" href="categories/amateur.html">Amateur</a><a class="chip" href="categories/anal.html">Anal</a><a class="chip" href="categories/asian.html">Asian</a><a class="chip" href="categories/bbw.html">BBW</a><a class="chip" href="categories/big-ass.html">Big Ass</a><a class="chip" href="categories/big-tits.html">Big Tits</a><a class="chip" href="categories/blonde.html">Blonde</a><a class="chip" href="categories/blowjob.html">Blowjob</a><a class="chip" href="categories/brunette.html">Brunette</a><a class="chip" href="categories/creampie.html">Creampie</a><a class="chip" href="categories/ebony.html">Ebony</a><a class="chip" href="categories/fetish.html">Fetish</a><a class="chip" href="categories/hardcore.html">Hardcore</a><a class="chip" href="categories/latina.html">Latina</a><a class="chip" href="categories/lesbian.html">Lesbian</a><a class="chip" href="categories/massage.html">Massage</a><a class="chip" href="categories/masturbation.html">Masturbation</a><a class="chip" href="categories/milf.html">MILF</a><a class="chip" href="categories/pawg.html">PAWG</a><a class="chip" href="categories/pov.html">POV</a><a class="chip" href="categories/public.html">Public</a><a class="chip" href="categories/redhead.html">Redhead</a><a class="chip" href="categories/speculum.html">Speculum</a><a class="chip" href="categories/squirt.html">Squirt</a><a class="chip" href="categories/threesome.html">Threesome</a><a class="chip" href="sources.html" style="border-color:#ff2e88;color:#fff;font-weight:800">All 761 Sources →</a><a class="chip" href="sources.html#gay">Gay Sources</a></div>
-  <h2 id="models-h" style="margin:4px 0 10px">Model index <span id="modelCount" style="color:#a7a7b3;font-size:14px"></span></h2>
-  <input id="modelFilter" placeholder="Filter models…" style="width:100%;max-width:420px;margin-bottom:12px">
-  <div id="models" style="margin-bottom:18px"></div>
 </main>
-<footer>Pornindex test build · Link-out index, hosts nothing · Sources: Eporner API tiles + search links to 7 sites + all 761 indexed sources · DMCA / 2257 pages needed before public launch</footer>
+<footer>Pornindex · Adults only (18+) · Link-out index — hosts no videos · <a href="about.html">About</a> · <a href="top-100.html">Top 100</a> · <a href="sources.html">All sources</a> · <a href="dmca.html">DMCA / 2257</a></footer>
 
 <script src="sources-data.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const banned=/\b(teen|underage|schoolgirl|leaked)\b/i;
 let page=1,currentQuery='';
-const starters=['Angela White','Riley Reid','Abella Danger','Gianna Michaels','Mia Khalifa','Adriana Chechik'];
-$('#chips').innerHTML=starters.map(n=>`<button type="button" class="chip">${n}</button>`).join('');
-document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{$('#q').value=c.textContent;run(c.textContent,1,true)});
-// Our own starter index: established model names only. Each name searches the
 // source API live, so the film/video list is built by us, not copied from Indexxx.
 const MODELS=["Aaliyah Love", "Abbey Brooks", "Abella Anderson", "Abella Danger", "Abigail Clayton", "Abigail Mac", "Adrenalynn", "Adriana Chechik", "Adriana Luna", "Adriana Sage", "Adrianna Luna", "Adrianna Nicole", "Ai Haneda", "Ai Iijima", "Ai Uehara", "Aiden Ashley", "Aiden Shaw", "Aiden Starr", "Aidra Fox", "Aika Miura", "Aimi Yoshikawa", "Aische Pervers", "AJ Applegate", "Aja", "Akiho Yoshizawa", "Ako", "Alana Evans", "Alanah Rae", "Alaura Eden", "Alektra Blue", "Aleska Diamond", "Aletta Ocean", "Alex Jordan", "Alex Sanders", "Alex Taylor", "Alexa Rae", "Alexandra Quinn", "Alexandra Silk", "Alexis Amore", "Alexis Crystal", "Alexis Fawx", "Alexis Ford", "Alexis Love", "Alexis Monroe", "Alexis Texas", "Alia Janine", "Alice Green", "Alicia Alighatti", "Alicia Rhodes", "Alicia Rio", "Alina Li", "Alina Lopez", "Alisha Klass", "Alison Tyler", "Allie Haze", "Allysin Chaynes", "Amarna Miller", "Amber Lynn", "Amber Michaels", "Amber Rayne", "Amia Miley", "Amirah Adara", "Amy Brooke", "Amy Ried", "Ana Foxx", "Ana Foxxx", "Ana Nova", "Andie Valentino", "Andressa Urach", "Andy San Dimas", "Anetta Keys", "Anette Dawn", "Angel", "Angel Dark", "Angel Kelly", "Angel Long", "Angel Wicky", "Angela Summers", "Angela White", "Angelica Bella", "Angelica Sinn", "Angelina Castro", "Angelina Valentine", "Angell Summers", "Anikka Albrite", "Anissa Kate", "Anita Blond", "Anita Dark", "Ann Marie Rios", "Anna Bell Peaks", "Anna Claire Clouds", "Anna Malle", "Anna Polina", "Annette Haven", "Annette Schwarz", "Annie Cruz", "Annie Sprinkle", "Anri Okita", "Anya Olsen", "Apolonia Lapiedra", "April Flores", "April Flowers", "April O'Neil", "Aria Giovanni", "Ariana", "Ariana Jollee", "Ariana Marie", "Ariel Rebel", "Ariella Ferrera", "Arina Arata", "Asa Akira", "Ash Hollywood", "Ashley Adams", "Ashley Blue", "Ashley Fires", "Ashley Long", "Ashli Orion", "Ashlyn Gere", "Ashlynn Brooke", "Ashton Moore", "Asia Carrera", "Aubrey Addams", "Aubrey Kate", "Audrey Bitoni", "Audrey Hollander", "August Ames", "August Taylor", "Aurora Jolie", "Aurora Snow", "Austin Kincaid", "Autumn Falls", "Ava Addams", "Ava Devine", "Ava Rose", "Ava Vincent", "Avy Scott", "Axel Braun", "Baby Pozzi", "Bailey Ryder", "Bambi Woods", "Barbara Dare", "Barbara Doll", "Barrett Blade", "Bella Moretti", "Bella Rolland", "Belladonna", "Belle Knox", "Ben English", "Bethany Benz", "Bettina Campbell", "Bianca Beauchamp", "Bibi Jones", "Bibian Norai", "Bionca", "Black Angelika", "Blake Blossom", "Blake Mitchell", "Blue Angel", "Bobbi Bliss", "Bobbi Eden", "Bobbi Starr", "Bobby Vitale", "Bonnie Blue", "Bonnie Rotten", "Brad Armstrong", "Brandi Love", "Brandon Iron", "Brandy Aniston", "Brandy Talore", "Brea Bennett", "Breanne Benson", "Bree Olson", "Brett Rossi", "Brian Pumper", "Briana Banks", "Briana Blair", "Brianna Love", "Bridgette B", "Bridgette Kerkove", "Brigitta Bulgari", "Brigitte Lahaie", "Britney Amber", "Britt Morgan", "Brittany Andrews", "Brittany O'Connell", "Brittney Skye", "Brooke Ashley", "Brooke Ballentyne", "Brooke Haven", "Brooklyn Chase", "Brooklyn Lee", "Bruce Venture", "Bruna Ferraz", "Brynn Tyler", "Buck Adams", "Bunny Bleu", "Bunny Luv", "C. J. Laing", "Cadence Lux", "Cali Carter", "Cali Sweets", "Calli Cox", "Candida Royalle", "Candy Apples", "Capri Anderson", "Capri Cavanni", "Cara Lott", "Careena Collins", "Caressa Savage", "Carla Cox", "Carmel Moore", "Carmella Bing", "Carmen Caliente", "Carmen Hart", "Carmen Luvana", "Carol Connors", "Caroline Pierce", "Carter Cruise", "Casey Calvert", "Cassidey", "Cassidy Banks", "Catalina Cruz", "Cathy Barry", "Cayenne Klein", "Caylian Curtis", "Cecilia Vega", "Celeste", "Celeste Star", "Chanel Preston", "Chanel Santini", "Charity Crawford", "Charles Dera", "Charley Chase", "Charlie Laine", "Charlotte Stokely", "Charmane Star", "Chasey Lain", "Chastity Lynn", "Chayse Evans", "Chelsea Blue", "Chelsie Rae", "Cherie DeVille", "Cherokee D'Ass", "Cherry Kiss", "Chloe", "Chloe Amour", "Chloe Cherry", "Chloe Jones", "Chloe Vevrier", "Chlo\u00eb des Lysses", "Choky Ice", "Christi Lake", "Christian XXX", "Christiana Cinn", "Christie Lee", "Christie Stevens", "Christina Aguchi", "Christoph Clark", "Christy Canyon", "Christy Mack", "Cindy Crawford", "Cindy Hope", "Cindy Starfall", "Claire Castel", "Claire Dames", "Clara G", "Clara Morgane", "Claudia Rossi", "Coco Brown", "Colleen Brennan", "Cory Chase", "Courtney Cummz", "Courtney Simpson", "Cristina Bella", "Crystal Klein", "Crystal Knight", "Crystal Rush", "Cytherea", "Dahlia Sky", "Daisy Ducati", "Daisy Marie", "Dakota Skye", "Dale DaBone", "Dana DeArmond", "Dana Vespoli", "Dani Daniels", "Dani Woodward", "Danica Dillan", "Daniella Rush", "Danni Ashe", "Danny D", "Daphne Rosen", "Darby Lloyd Rains", "Darcie Dolce", "Darla Crane", "Darren James", "Darryl Hanah", "Dasha", "David Perry", "Debi Diamond", "Dee", "Dee Williams", "Deidre Holland", "Demi Delia", "Denice K.", "Derrick Pierce", "Desiree West", "Desire\u00e9 Cousteau", "Devinn Lane", "Devon", "Devon Lee", "Devon Michaels", "Diamond Foxxx", "Diamond Jackson", "Diana DeVoe", "Diana Doll", "Dillan Lauren", "Dillion Harper", "Dillon Day", "Dina Jewel", "Divinity Love", "Dolly Buster", "Dolly Golden", "Dolly Leigh", "Dominica Leoni", "Domonique Simone", "Dora Venter", "Dorothy LeMay", "Draghixa Laurent", "Dru Berrymore", "Dunia Montenegro", "Dyanna Lauren", "Dylan Ryan", "Dylan Ryder", "Ebony Ayes", "Ed Powers", "Eden Adams", "Ela Darling", "Eliska Cross", "Ella Knox", "Elle Alexandra", "Ellen Saint", "Elsa Jean", "Ember Snow", "Emily Addison", "Emily Willis", "Emma Hix", "Eric Masterson", "Erica Boyer", "Erica Campbell", "Erica Fontes", "Erik Everhard", "Erika Bella", "Esperanza Gomez", "Eva Angelina", "Eva Elfie", "Eva Lovia", "Eva Notty", "Evan Stone", "Eve Angel", "Eve Lawrence", "Faith Leon", "Faye Reagan", "Felecia", "Flick Shagwell", "Flower Tucci", "Foxxy", "Francesca Le", "Franceska Jaimes", "Frank Gun", "Fujiko Kan\u014d", "Fuko", "Gabbie Carter", "Gabriella Paltrova", "Gauge", "Gemma Massey", "Gen Padova", "Georgia Jones", "Georgina Spelvin", "Gia Darling", "Gia Derza", "Gia Paloma", "Gianna Dior", "Gianna Lynn", "Gianna Michaels", "Gina Gerson", "Gina Janssen", "Gina Lynn", "Gina Ryder", "Gina Valentina", "Ginger Banks", "Ginger Lynn", "Gloria Leonard", "Gracie Glam", "Greg Centauro", "Gretchen", "Hadley Viscara", "Hakan Serbes", "Haley Paige", "Haley Reed", "Hanna Hilton", "Hannah Harper", "Harley Dean", "Harmony Rose", "Harmony Wonder", "Havana Ginger", "Heather Hunter", "Heather Vahn", "Heather Vandeven", "Heidi Mayne", "Helen Duval", "Herschel Savage", "Hibiki \u014ctsuki", "Hillary Scott", "Hitomi Tanaka", "Hollie Stevens", "Holly Hendrix", "Holly Michaels", "Holly One", "Holly Sampson", "Holly Wellin", "Honey Gold", "Honoka", "Horst Baron", "Hotaru Akane", "Houston", "Hyapatia Lee", "Hydie Waters", "Ian Scott", "Ice La Fox", "Imani Rose", "Inari Vachs", "India", "India Summer", "Iori Kogawa", "Isabel Ice", "Isis Taylor", "Ivy Lebelle", "Izzy Lush", "Jada Fire", "Jada Kai", "Jada Stevens", "Jade Kush", "Jade Laroche", "Jade Marcela", "Jade Starr", "Jaelyn Fox", "James Deen", "Jamie Brooks", "Jamie Lynn", "Jana Cova", "Jana Jordan", "Jandi Lin", "Jane Darling", "Jane Wilde", "Janet Jacme", "Janice Griffith", "Janine Lindemulder", "Jasmin St. Claire", "Jasmine Byrne", "Jasmine Jae", "Jassie", "Jay Ashley", "Jayden Cole", "Jayden Jaymes", "Jayme Langford", "Jayna Oso", "Jazmine Cashmere", "Jean Val Jean", "Jeanna Fine", "Jeannie Pepper", "Jelena Jensen", "Jenaveve Jolie", "Jenna Brooks", "Jenna Haze", "Jenna Jameson", "Jenna Sativa", "Jennifer Dark", "Jennifer Luv", "Jennifer Welles", "Jennifer White", "Jenny Hendrix", "Jenteal", "Jessa Rhodes", "Jesse Capelli", "Jesse Jane", "Jessica Bangkok", "Jessica Drake", "Jessica Jaymes", "Jessica Kizaki", "Jessie Andrews", "Jessie Lee", "Jessie Rogers", "Jessie Volt", "Jessy Dubai", "Jewel De'Nyle", "Jewell Marceau", "Jia Lissa", "Jill Kelly", "Jillian Janson", "Jiz Lee", "Joanna Angel", "Jodie Moore", "Joey Silvera", "John Holmes", "John Leslie", "John Stagliano", "John Strong", "Johnni Black", "Johnny Castle", "Johnny Rapid", "Johnny Sins", "Jon Dough", "Jonathan Morgan", "Jordi El Ni\u00f1o Polla", "Joseline Kelly", "Joslyn James", "Juelz Ventura", "Juli Ashton", "Julia Ann", "Julia Bond", "Julia Channel", "Julia Taylor", "Julie Meadows", "Julie Night", "Juliet Anderson", "Justine Joli", "Jynx Maze", "J\u00falia Paes", "Kagney Linn Karter", "Kaho Shibuya", "Kaitlyn Ashley", "Kali Roses", "Kami Andrews", "Kapri Styles", "Karen Lancaume", "Karen Summer", "Karin Schubert", "Karla Kush", "Karlee Grey", "Karlie Montana", "Karma RX", "Kat Dior", "Katarina Kat", "Katie Gold", "Katie Kox", "Katie Morgan", "Katie St. Ives", "Katja Kassin", "Katrina Jade", "Kay Parker", "Kayden Kross", "Kaylani Lei", "Kaylynn", "Kazumi", "Keiran Lee", "Keisha", "Keisha Grey", "Kelle Marie", "Kelly Divine", "Kelly Kline", "Kelly Madison", "Kelly Nichols", "Kelly Stafford", "Kelly Trump", "Kendall Karson", "Kendra Lust", "Kendra Sunderland", "Keni Styles", "Kenna James", "Kennedy Leigh", "Kenzie Anne", "Kenzie Reeves", "Kenzie Taylor", "Keri Sable", "Keri Windsor", "Kianna Dior", "Kiara Diane", "Kiara Mia", "Kim Chambers", "Kimber Woods", "Kimberly Kane", "Kimmy Granger", "Kinzie Kenner", "Kira Kener", "Kira Noir", "Kirara Asuka", "Kirsten Price", "Kissa Sins", "Kitten Natividad", "Kleio Valentien", "Kobe Tai", "Kortney Kane", "Krissy Lynn", "Kristal Summers", "Kristen Scott", "Kristi Myst", "Kristina Rose", "Krystal Boyd", "Krystal Steal", "Kurt Lockwood", "Kylie Ireland", "Lacey Duvalle", "Lacie Heart", "Lacy Lennon", "Lady Fyre", "Lana Rhoades", "Lana Violet", "Lanny Barby", "Lara Roxx", "Larkin Love", "LaSirena69", "Laura Angel", "Laure Sainclair", "Lauren Phillips", "Lauren Phoenix", "Layla Jade", "Layla Rivera", "Layla Sin", "Lea Lexis", "Leah Gotti", "Leah Luv", "Leena La Bianca", "Leilani Leeane", "Lela Star", "Lena Nitro", "Lena Paul", "Leslie Bovee", "Lexi Belle", "Lexi Dona", "Lexi Lamour", "Lexi Lore", "Lexi Love", "Lexi Luna", "Lexi Marie", "Lexi Rose", "Lexi Stone", "Lexi Swallow", "Lexie Marie", "Lexington Steele", "Lexxi Tyler", "Leya Falcon", "Lezley Zen", "Lia Lor", "Liliane Tiger", "Lilli Carati", "Lily Adams", "Lily Cade", "Lily Carter", "Lily LaBeau", "Lily Lane", "Lily Larimar", "Lily Phillips", "Lily Rader", "Lina Romay", "Linda Friday", "Linda Lovelace", "Linda Wong", "Lindsey Meadows", "Linsey Dawn McKenzie", "Lisa Ann", "Lisa Daniels", "Lisa De Leeuw", "Lisa Lipps", "Lisa Sparxxx", "Little Caprice", "Liya Silver", "Liz Jordan", "Liz Vicious", "Liza del Sierra", "Lizz Tayler", "Lola Foxx", "Lola Myluv", "Lola Taylor", "Lolo Ferrari", "London Keyes", "London River", "Loona Luxx", "Lorelei Lee", "Lorena Sanchez", "Lotus Lain", "Lou Charmelle", "Lovette", "Lucie Theodorov\u00e1", "Lucy Doll", "Lucy Hart", "Lucy Lee", "Lucy Thai", "Luna Corazon", "Luna Rival", "Luna Star", "Lupe Fuentes", "Lux Kassidy", "Lydia Black", "Lylith Lavey", "Lynn LeMay", "Lyra Law", "Maddy May", "Maddy O'Reilly", "Madelyn Marie", "Madison Ivy", "Madison Parker", "Madison Scott", "Madison Young", "Mae Meyers", "Mahina Zaltana", "Mai Lin", "Maitland Ward", "Malik Delgaty", "Mandingo", "Mandy Bright", "Mandy Flores", "Mandy Muse", "Manuel Ferrara", "Marc Wallice", "Marcello Bravo", "Marco Banderas", "Marcus London", "Mari Possa", "Maria Bellucci", "Maria Ozawa", "Maria Yumeno", "Marica Hase", "Marie Luv", "Marie McCray", "Marilyn Chambers", "Marilyn Jess", "Marina Hedman", "Marina Visconti", "Mark Davis", "Mark Shannon", "Markus Dupree", "Marlene Willoughby", "Marley Brinx", "Marsha May", "Mary Jean", "Mary Millington", "Mary Moody", "Mary Rock", "Mason Moore", "Max Hardcore", "May Thai", "Maya Hills", "McKenzie Lee", "Megan Leigh", "Megan Rain", "Megan Salinas", "Meggan Mallone", "Meguri", "Melanie M\u00fcller", "Melanie Rios", "Melina Mason", "Melissa Hill", "Melissa Lauren", "Mellanie Monroe", "Melody Jordan", "Melody Marks", "Melody Petite", "Memphis Monroe", "Mercedes Carrera", "Mia Bandini", "Mia Hilton", "Mia Khalifa", "Mia Lelani", "Mia Li", "Mia Linz", "Mia Malkova", "Mia Martinez", "Mia Melano", "Mia Monroe", "Mia Nanasawa", "Mia Rider", "Mia Rose", "Mia Smiles", "Mia Stone", "Mia Taylor", "Michael Stefano", "Michaela Isizzu", "Michelle Anderson", "Michelle Anthony", "Michelle Ferrari", "Michelle Lay", "Michelle Maylene", "Michelle Thorne", "Michelle Wild", "Mick Blue", "Midori", "Mika Tan", "Mikayla Mendez", "Mike Adriano", "Mike Horner", "Mila Azul", "Milana May", "Milana Ricci", "Miles Long", "Miley May", "Milly D'Abbraccio", "Mimi Miyagi", "Minako Komukai", "Minka", "Minnie Manga", "Mira David", "Miranda Miller", "Misha Cross", "Missy", "Missy Monroe", "Missy Stone", "Misty Rain", "Misty Stone", "Moana Pozzi", "Moka Mora", "Molly Cavalli", "Molly Jane", "Mona Azar", "Mona Lee", "Mona Wales", "Monica Mattos", "Monica May", "Monica Mayhem", "Monica Roccaforte", "Monica Sweetheart", "Monique", "Monique Alexander", "Monique Cov\u00e9t", "Monique Fuentes", "Mr. Marcus", "Mr. Pete", "Mya Diamond", "Mya Lane", "Mya Mason", "Mya Nichole", "M\u00e1rcia Imperator", "Nacho Vidal", "Nadia Ali", "Nadia Styles", "Naomi Russell", "Natalia Starr", "Natalie Mars", "Natalie Monroe", "Natasha Nice", "Natasha Starr", "Nautica Thorn", "Nessa Devil", "Nici Sterling", "Nick Manning", "Nicki Hunter", "Nicole Aniston", "Nicole Ray", "Nicole Sheridan", "Nicolette Shea", "Niki Belucci", "Nikita Bellucci", "Nikita Denise", "Nikita Gross", "Nikki Anderson", "Nikki Benz", "Nikki Charm", "Nikki Delano", "Nikki Dial", "Nikki Jayne", "Nikki Rhodes", "Nikki Sexx", "Nikki Tyler", "Nikky Blond", "Nina Elle", "Nina Hartley", "Nina Roberts", "Noname Jane", "Norma Stitz", "Nyomi Banxxx", "Obsession", "Olinka Hardiman", "Olivia Del Rio", "Olivia O'Lovely", "Olivia Saint", "Ona Zee", "Pandora Peaks", "Patricia Rhomberg", "Patr\u00edcia Kimberly", "Paul Thomas", "Paulina James", "Peaches", "Penny Pax", "Peta Jensen", "Peter North", "Phoenix Marie", "Piper Perri", "Poppy Morgan", "Porsche Lynn", "Presley Hart", "Prince Yahshua", "Princess Donna", "Prinzzess", "Priya Anjali Rai", "Puma Swede", "Rachel Ashley", "Rachel Rotten", "Rachel Roxxx", "Rachel Starr", "Racquel Darrian", "Rae Lil Black", "Ramon Nomar", "Randy Spears", "Randy West", "Raven Alexis", "Raven Riley", "Raven Rockette", "Raylene", "RayVeness", "Reagan Foxx", "Rebeca Linares", "Rebecca Bardoux", "Rebecca Lord", "Reena Sky", "Reina Leone", "Remy LaCroix", "Renae Cruz", "Rene Bond", "Renee Perez", "Renee Pornero", "Rhonda Jo Petty", "Richelle Ryan", "Rika Hoshimi", "Rikki Six", "Riko Tachibana", "Riley Evans", "Riley Mason", "Riley Reid", "Riley Steele", "Rin Aoki", "Rita Cadillac", "Rita Faltoyano", "Roberta Gemma", "Roberto Malone", "Rocco Reed", "Rocco Siffredi", "Rocco Steele", "Rod Fontana", "Romi Rain", "Ron Jeremy", "Rosa Caracciolo", "Roxanne Hall", "Roxy DeVille", "Roxy Jezel", "Roxy Panther", "Roxy Reynolds", "Ruby", "Ryan Conner", "Ryan Driller", "Ryan Keely", "Ryder Skye", "Sabrina Sabrok", "Sabrine Maui", "Saki Hatsumi", "Salma De Nora", "Samantha Bentley", "Samantha Fox", "Samantha Ryan", "Samantha Saint", "Samantha Strong", "Sammie Rhodes", "Sandra Romain", "Sandra Shine", "Saori Hara", "Sara Jay", "Sarah Banks", "Sarah Blake", "Sarah Shevon", "Sarah Vandella", "Sarah Young", "Sasha Grey", "Satine Phoenix", "Sativa Rose", "Savanna Samson", "Savannah", "Savannah Bond", "Savannah Gold", "Scarlett Sage", "Scarlit Scandal", "Scott Nails", "Sean Michaels", "Seka", "Selen", "Selena Rose", "Selena Silver", "Selena Steele", "Sensual Jane", "Serena", "Serenity", "Serenity Cox", "Seth Gamble", "Seymore Butts", "Shane", "Shanna McCullough", "Sharka Blue", "Sharon Kane", "Sharon Mitchell", "Sharon Wild", "Shauna Grant", "Shawna Lenee", "Shay Laren", "Shay Sights", "Shay Sweet", "Shayla LaVeaux", "Shelbee Myne", "Sheridan Love", "Shy Love", "Shyla Jennings", "Shyla Stylez", "Sibylle Rauch", "Sienna West", "Silvia Saint", "Sindee Coxx", "Sindee Jennings", "Sinn Sage", "Sinnamon Love", "Siri Dahl", "Skin Diamond", "Sky Lopez", "Skye Blue", "Sonia Baby", "Sophia Rossi", "Sophia Santi", "Sophie Anderson", "Sophie Dee", "Sophie Evans", "Sophie Moone", "Sora Aoi", "Stacey Cash", "Stacy Cruz", "Stacy Silver", "Stacy Valentine", "Stefany Kyler", "Stella Cox", "Stephanie Swift", "Steve Holmes", "Steven St. Croix", "Stormy Daniels", "Stoya", "Summer Brielle", "Sunny Lane", "Sunny Leone", "Sunrise Adams", "Sunset Thomas", "Suzu Honjo", "Sweetie Fox", "Sydnee Steele", "Syren", "Syren De Mer", "T. T. Boy", "Tabatha Cash", "Tabitha Stevens", "Tania Russof", "Tanner Mayes", "Tanya Hansen", "Tanya Tate", "Tara Lynn Foxx", "Tarra White", "Taryn Thomas", "Tasha Reign", "Tawny Roberts", "Taylor Hayes", "Taylor Rain", "Taylor St. Claire", "Taylor Vixen", "Taylor Wane", "Teagan Presley", "Teanna Kai", "Teanna Trump", "Tera Patrick", "Teresa Orlowski", "Teri Weigel", "Terri Summers", "Tia Cyrus", "Tia Tanaka", "Tiana Lynn", "Tiffany Doll", "Tiffany Hopkins", "Tiffany Mason", "Tiffany Million", "Tiffany Mynx", "Tiffany Taylor", "Tina Cheri", "Tina Tyler", "Tina Yuzuki", "Titof", "Tom Byron", "Tommy Gunn", "Tommy Pistol", "Tommy Wood", "Toni Ribas", "Tony Tedeschi", "Tori Black", "Tori Welles", "Tracey Adams", "Tricia Devereaux", "Trina Michaels", "Tsukasa Aoi", "Tyla Wynn", "Tyler Faith", "Tyra Banxxx", "Tyra Misoux", "Uschi Digard", "Valentina Nappi", "Valentine Demy", "Vanessa Blue", "Vanessa del Rio", "Vanessa Veracruz", "Vaniity", "Vanna Bardot", "Venus Lux", "Veronica Avluv", "Veronica Hart", "Veronica Rayne", "Veronica Rodriguez", "Veruca James", "Vicki Chase", "Vicky Vette", "Victoria Givens", "Victoria Paris", "Vince Vouyer", "Violet Myers", "Viper", "Vittoria Risi", "Vivian Schmitt", "Voodoo", "Wanda Curtis", "Wendi Knight", "Wendy Williams", "Whitney Stevens", "Whitney Wright", "Wiska", "Wolf Hudson", "Xander Corvus", "Yasmeena Ali", "Yasmine Lafitte", "Yhivi", "Yua Aida", "Yuma Asami", "Yurizan Beltran", "Zara Whites", "Zenza Raggi", "Zoe Britton", "Zoe Voss", "Zoey Holloway", "Zoey Monroe", "\u00c9lodie Ch\u00e9rie", "\u00c9va Henger"];
 const slugify=n=>n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-(function(){const groups={};MODELS.forEach(n=>{const c=n.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')[0].toUpperCase();const k=/[A-Z]/.test(c)?c:'#';(groups[k]=groups[k]||[]).push(n)});
-$('#models').innerHTML='<div class="chips" style="margin-bottom:10px">'+Object.keys(groups).sort().map(k=>`<a class="chip" href="#models-${k.toLowerCase()}">${k}</a>`).join('')+'</div>'
-+Object.keys(groups).sort().map(k=>`<h3 id="models-${k.toLowerCase()}" class="letter">${k}</h3><div class="chips letter-group" style="margin-bottom:6px">`+groups[k].map(n=>`<a class="chip model" href="models/${slugify(n)}.html">${n}</a>`).join('')+'</div>').join('');})();
-// model chips are real links to models/<slug>.html
-$('#modelCount').textContent='('+MODELS.length+' models)';
-$('#modelFilter').oninput=e=>{const f=e.target.value.toLowerCase();let shown=0;document.querySelectorAll('.model').forEach(c=>{const on=c.textContent.toLowerCase().includes(f);c.style.display=on?'':'none';if(on)shown++});$('#modelCount').textContent='('+shown+' of '+MODELS.length+' models)';document.querySelectorAll('#models .letter-group').forEach(g=>{const any=[...g.children].some(c=>c.style.display!=='none');g.style.display=any?'':'none';const h=g.previousElementSibling;if(h&&h.classList.contains('letter'))h.style.display=any?'':'none';})};
-$('#enter').onclick=()=>{$('#gate').style.display='none';run('Angela White',1,true)};
 $('#form').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)run(q,1,true)};
 $('#more').onclick=()=>run(currentQuery,page+1,false);
 $('#orient').onchange=()=>{if(currentQuery)run(currentQuery,1,true)};
@@ -143,32 +124,9 @@ function azGroups(items,query){
   const groups={};items.forEach(it=>{const c=it.name[0].toUpperCase();const k=/[A-Z]/.test(c)?c:'#';(groups[k]=groups[k]||[]).push(it)});
   return Object.keys(groups).sort().map(k=>`<h3 class="letter">${k}</h3><div class="chips letter-group">`+groups[k].map(it=>sourceChip(it,query)).join('')+'</div>').join('');
 }
-function renderSources(query){
-  const q=encodeURIComponent(query).replace(/%20/g,'+');
-  const orient=$('#orient').value;
-  const showGay=['gay','straight-gay','gay-trans','all'].includes(orient);
-  $('#sources').innerHTML='<span style="color:#a7a7b3;font-size:13px">Search \u201c'+esc(query)+'\u201d on:</span>'
-    +SOURCES.map(([n,t])=>`<a class="chip" href="out.html?l=${encodeURIComponent(t.replace('{q}',q))}" target="_blank" rel="nofollow noopener">${n}</a>`).join('')
-    +`<button type="button" class="chip" id="toggle-sources" style="border-color:#ff2e88;color:#fff;font-weight:800">All 746 main sources A-Z \u2193</button>`;
-  const panel=$('#all-sources');
-  panel.innerHTML='<input id="source-filter" placeholder="Filter sources A-Z\u2026" autocomplete="off" style="width:100%;max-width:420px;margin-bottom:6px">'
-    +'<div style="color:#a7a7b3;font-size:13px;margin-bottom:4px">Main sources (746), A-Z. Click a source to search \u201c'+esc(query)+'\u201d on that site. Grey = domain not verified yet.</div>'
-    +azGroups(window.PI_MAIN_SOURCES||[],query)
-    +(showGay?'<h2 style="margin-top:28px">Gay sources (15)</h2>'+azGroups(window.PI_GAY_SOURCES||[],query):'');
-  $('#toggle-sources').onclick=()=>{panel.style.display=panel.style.display==='none'?'block':'none'};
-  const sf=$('#source-filter');
-  sf.oninput=()=>{const f=sf.value.trim().toLowerCase();panel.querySelectorAll('[data-name]').forEach(c=>c.style.display=c.dataset.name.includes(f)?'':'none');
-    panel.querySelectorAll('.letter-group').forEach(g=>{const any=[...g.children].some(c=>c.style.display!=='none');g.style.display=any?'':'none';const h=g.previousElementSibling;if(h&&h.classList.contains('letter'))h.style.display=any?'':'none';});};
-  const words=query.toLowerCase().split(/\s+/).filter(Boolean);
-  const matches=MODELS.filter(n=>words.every(w=>n.toLowerCase().includes(w))).slice(0,24);
-  $('#model-matches').innerHTML=matches.length
-    ?'<div style="color:#a7a7b3;font-size:13px;margin-bottom:6px">Models matching \u201c'+esc(query)+'\u201d:</div><div class="chips">'
-      +matches.map(n=>`<a class="chip" href="models/${slugify(n)}.html">${esc(n)}</a>`).join('')+'</div>'
-    :'';
-}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function run(query,p,reset){
-  currentQuery=query;page=p;renderSources(query);
+  currentQuery=query;page=p;
   if(reset)document.getElementById('videos').scrollIntoView({behavior:'smooth',block:'start'});
   if(reset){$('#grid').innerHTML=''}
   $('#status').textContent='Searching “'+query+'”…';
@@ -203,7 +161,7 @@ async function run(query,p,reset){
         const t=(v.title||'')+' '+(v.keywords||'');
         if(banned.test(t))return false;
         if(plan.dropTrans&&transRe.test(t))return false;
-        if(minDur&&(+v.length_min||0)<minDur)return false;
+        if(minDur&&((+v.length_sec||0)/60)<minDur)return false;
         if(vr==='vr'&&!/\bvr\b/i.test(t))return false;
         if(vr==='novr'&&/\bvr\b/i.test(t))return false;
         return true;
@@ -211,26 +169,59 @@ async function run(query,p,reset){
     }));
     const seen=new Set(),videos=[];
     for(let i=0;i<Math.max(...lists.map(l=>l.length));i++)for(const l of lists){const v=l[i];if(v&&!seen.has(v.url)){seen.add(v.url);videos.push(v)}}
-    $('#status').textContent=videos.length?('Results for “'+query+'” — page '+p+' · source: Eporner · click a tile to watch there'):'No results for “'+query+'”. Try another spelling.';
+    $('#status').textContent=videos.length?('Results for “'+query+'” — page '+p+' · click a tile to watch'):'Searching more sources for “'+query+'”…';
     $('#grid').insertAdjacentHTML('beforeend',videos.map(v=>{
       const thumb=(v.default_thumb&&v.default_thumb.src)||'';
-      return `<a class="card" href="out.html?l=${encodeURIComponent(v.url)}" target="_blank" rel="nofollow noopener">
-        <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt=""><span class="src">Eporner</span><span class="dur">HD ${esc(v.length_min||'')}</span><span class="dur" style="left:8px;right:auto;color:#7CFC00">👍 ${esc(v.rate||'')}%</span></div>
+      return `<a class="card" data-embed="${esc(v.embed||'')}" href="out.html?l=${encodeURIComponent(v.url)}" target="_blank" rel="nofollow noopener">
+        <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt=""><span class="dur">HD ${esc(v.length_min||'')}</span><span class="dur" style="left:8px;right:auto;color:#7CFC00">👍 ${esc(v.rate||'')}%</span></div>
         <div class="meta"><div class="title">${esc(v.title)}</div><div class="sub">${Number(v.views||0).toLocaleString()} views · ★ ${esc(v.rate||'')}</div></div>
       </a>`}).join(''));
     if(REDTUBE_PROXY&&srcFilter!=='Eporner'&&$('#orient').value==='straight'){try{
       const rd=await (await fetch(REDTUBE_PROXY+'?search='+encodeURIComponent(query)+'&page='+p)).json();
-      const rv=(rd.videos||[]).map(x=>x.video).filter(v=>v&&!banned.test(v.title||''));
+      const minDur2=+($('#f-dur').value||0);const rv=(rd.videos||[]).map(x=>x.video).filter(v=>{if(!v||banned.test(v.title||''))return false;if(minDur2){const p=String(v.duration||'0:0').split(':').map(Number);const mins=p.length===3?p[0]*60+p[1]+p[2]/60:p[0]+(p[1]||0)/60;if(mins<minDur2)return false}return true});
       $('#grid').insertAdjacentHTML('beforeend',rv.map(v=>`<a class="card" href="out.html?l=${encodeURIComponent(v.url)}" target="_blank" rel="nofollow noopener">
-        <div class="thumb"><img loading="lazy" src="${esc(v.default_thumb)}" alt=""><span class="src" style="background:#e50914">RedTube</span><span class="dur">${esc(v.duration||'')}</span></div>
+        <div class="thumb"><img loading="lazy" src="${esc(v.default_thumb)}" alt=""><span class="dur">${esc(v.duration||'')}</span></div>
         <div class="meta"><div class="title">${esc(v.title)}</div><div class="sub">${Number(v.views||0).toLocaleString()} views · ★ ${esc(v.rating||'')}</div></div>
       </a>`).join(''));
     }catch(e){}}
-    $('#more').style.display=videos.length?'inline-block':'none';
+    const total=document.querySelectorAll('#grid a.card').length;$('#status').textContent=total?('Results for “'+query+'” — page '+p+' · '+total+' videos · click a tile to watch'):'No results for “'+query+'”. Try another spelling.';$('#more').style.display=total?'inline-block':'none';
   }catch(err){
     $('#status').textContent='Search failed: '+err.message+'. Check your connection and try again.';
   }
 }
+</script>
+
+<div id="player" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;align-items:center;justify-content:center;padding:16px">
+ <div style="width:min(960px,100%)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
+   <div id="player-title" style="font-weight:700;font-size:15px"></div>
+   <button id="player-close" type="button" style="background:#ff2e88;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer">Close ✕</button>
+  </div>
+  <div style="aspect-ratio:16/9;background:#000"><iframe id="player-frame" style="width:100%;height:100%;border:0" allowfullscreen allow="autoplay; fullscreen"></iframe></div>
+ </div>
+</div>
+<script>
+(function(){
+ var box=document.getElementById('player'),frame=document.getElementById('player-frame'),ttl=document.getElementById('player-title');
+ function close(){box.style.display='none';frame.src='';}
+ document.getElementById('player-close').onclick=close;
+ box.addEventListener('click',function(e){if(e.target===box)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a'); if(!a)return;
+  var embed=a.getAttribute('data-embed');
+  if(!embed){
+   var m=(a.getAttribute('href')||'').match(/out\.html\?l=([^&]+)/);
+   if(m){try{var u=decodeURIComponent(m[1]);
+     var id=u.match(/eporner\.com\/(?:hd-porn|video[^/]*)\/([A-Za-z0-9]+)\//);
+     if(id)embed='https://www.eporner.com/embed/'+id[1]+'/';}catch(err){}}
+  }
+  if(!embed)return;
+  e.preventDefault();
+  ttl.textContent=(a.querySelector('.title')||a).textContent.trim().slice(0,120);
+  frame.src=embed; box.style.display='flex';
+ });
+})();
 </script>
 </body>
 </html>
