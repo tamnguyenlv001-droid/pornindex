@@ -43,7 +43,7 @@
 <h1>Jandi Lin Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>5</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>37</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#884</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>5</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>37</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>41</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Jandi Lin Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Jandi Lin";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Jandi Lin Movie &amp; Video Index</h2><p>14 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=B36BPIMHTb4&t=83297%20lez%20b%20asian%20sz03">83297 Lez B Asian Sz03</a> <span style="color:#9a9aa8">(23:46 min)</span></li><li><a href="../watch.html?v=Yi0xm2zh434&t=ange%20venus%20jandi%20lin%20kitty%20kitty%20jung%20lana%20croft">Ange Venus, Jandi Lin, Kitty (Kitty Jung), Lana Croft</a> <span style="color:#9a9aa8">(38:18 min)</span></li><li><a href="../watch.html?v=nl35IodcMQS&t=elegant%20blonde%20gal%20jandi%20lin%20is%20fucked%20with%20a%20dildo">Elegant blonde gal Jandi Lin is fucked with a dildo</a> <span style="color:#9a9aa8">(6:15 min)</span></li><li><a href="../watch.html?v=hOih2iCiu29&t=emma%20heart%20jandi%20lin%201%2096x%201280x720%20dtd%203%20emma%20heart%20jandi%20lin">Emma Heart Jandi Lin 1 96x 1280x720 Dtd-3 Emma Heart , Jandi Lin</a> <span style="color:#9a9aa8">(30:04 min)</span></li><li><a href="../watch.html?v=qGCrmddqiim&t=gorgeous%20babe%20likes%20it%20when%20she%20spreads%20her%20legs%20jandi%20lin">Gorgeous Babe Likes It When She Spreads Her Legs -Jandi Lin</a> <span style="color:#9a9aa8">(23:46 min)</span></li><li><a href="../watch.html?v=ce82XJMNWMD&t=jandi%20lin">JANDI LIN</a> <span style="color:#9a9aa8">(21:58 min)</span></li><li><a href="../watch.html?v=9rIH3nIk3SP&t=jandi%20lin%20and%20emma%20heart%20get%20it%20on">Jandi Lin And Emma Heart Get It On</a> <span style="color:#9a9aa8">(13:22 min)</span></li><li><a href="../watch.html?v=wsrxD1T1dfF&t=Jandi%20Lin%20Nasty%20Blowjob">Jandi Lin Nasty Blowjob</a> <span style="color:#9a9aa8">(6:20 min)</span></li><li><a href="../watch.html?v=UxKuZRW2kEX&t=lick%20jandi%20lin%20hawaiian%20babe%20loves%20girls">LICK - Jandi Lin Hawaiian Babe Loves Girls</a> <span style="color:#9a9aa8">(8:00 min)</span></li><li><a href="../watch.html?v=AtCVMnJxlw2&t=perfect%20tattoed%20asian%20jadi%20lin%20rides%20cock">Perfect Tattoed Asian Jadi Lin Rides Cock</a> <span style="color:#9a9aa8">(27:37 min)</span></li><li><a href="../watch.html?v=JziKDwlOo83&t=pussy%20stimulation%20session">Pussy Stimulation Session</a> <span style="color:#9a9aa8">(28:30 min)</span></li><li><a href="../watch.html?v=4sGMhztQW1c&t=python%20loving%20horny%20darling%20jandi%20lin%20is%20showing%20her%20body">Python loving horny darling Jandi Lin is showing her body</a> <span style="color:#9a9aa8">(6:15 min)</span></li><li><a href="../watch.html?v=6mBLRggAAcB&t=remarkable%20asian%20jandi%20lin%20with%20fingers%20and%20no%20shame%20at%20all">Remarkable asian Jandi Lin with fingers and no shame at all</a> <span style="color:#9a9aa8">(6:15 min)</span></li><li><a href="../watch.html?v=UW3SYLx1D7c&t=smoking%20hoy%20asian%20honey%20jandi%20lin%20makes%20guy%20cum%20so%20hard%20with%20a%20blowjob">Smoking hoy asian honey Jandi Lin makes guy cum so hard with a blowjob</a> <span style="color:#9a9aa8">(6:01 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="jamie-brooks.html">Jamie Brooks</a></li><li><a href="jamie-lynn.html">Jamie Lynn</a></li><li><a href="jana-cova.html">Jana Cova</a></li><li><a href="jana-jordan.html">Jana Jordan</a></li><li><a href="jane-darling.html">Jane Darling</a></li><li><a href="jane-wilde.html">Jane Wilde</a></li><li><a href="janet-jacme.html">Janet Jacme</a></li><li><a href="janice-griffith.html">Janice Griffith</a></li></ul>

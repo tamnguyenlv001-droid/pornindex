@@ -43,7 +43,7 @@
 <h1>Jamie Lynn Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>6</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>284</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#687</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>6</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>284</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>45</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>173 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Jamie Lynn Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Jamie Lynn";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Jamie Lynn Movie &amp; Video Index</h2><p>23 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=oG3TaDeoOwi&t=51008%20acr%20all%20natural%2008%203%201%20jamie%20lynn%20hartt%20ted%20hunter">51008 ACR All Natural 08 3 1 Jamie Lynn Hartt, Ted Hunter</a> <span style="color:#9a9aa8">(24:32 min)</span></li><li><a href="../watch.html?v=VXXiuK5LRlx&t=57299%20hdvm850%201%20jamie%20lynn%20conly">57299 HDVM850 1 Jamie Lynn Conly</a> <span style="color:#9a9aa8">(11:25 min)</span></li><li><a href="../watch.html?v=1Zj7Gb49Kos&t=71916%20nineteen%20video%20magazine%2040%2033%20johnny%20thrust%20jamie%20lynn">71916 Nineteen Video Magazine 40 33 Johnny Thrust, Jamie Lynn</a> <span style="color:#9a9aa8">(9:21 min)</span></li><li><a href="../watch.html?v=D0wDcLD2bVe&t=aunt%20judysxxx%20aj%20classics%20hot%20brunette%20milf%20jamie%20lynn%20gets%20a%20facial">Aunt JudysXXX   AJ Classics   Hot Brunette MILF Jamie Lynn Gets A Facial</a> <span style="color:#9a9aa8">(24:17 min)</span></li><li><a href="../watch.html?v=aij1Iu5RroK&t=blonde%20lady%20gets%20pounded%20hard">Blonde Lady Gets Pounded Hard</a> <span style="color:#9a9aa8">(19:45 min)</span></li><li><a href="../watch.html?v=6FvkjVj4tj2&t=blonde%20striper%20story">Blonde Striper Story</a> <span style="color:#9a9aa8">(22:20 min)</span></li><li><a href="../watch.html?v=7aIDweqWkxJ&t=casting%20agency%20jamie%20lynn">Casting Agency - Jamie Lynn</a> <span style="color:#9a9aa8">(25:14 min)</span></li><li><a href="../watch.html?v=5H0malPT8Gn&t=cgl%20college%20dropouts%20vol3%2002%201%20alberto%20ray%20brett%20rockman%20jamie%20brooks">CGL College Dropouts Vol3 02 1 Alberto Ray, Brett Rockman, Jamie Brooks</a> <span style="color:#9a9aa8">(21:45 min)</span></li><li><a href="../watch.html?v=kJe85n8P9EL&t=chloe%20foster%20and%20jamie%20lynn">Chloe Foster And Jamie Lynn</a> <span style="color:#9a9aa8">(11:17 min)</span></li><li><a href="../watch.html?v=jqJQVmtMMSW&t=FTV%20Jamie%20on%20table">FTV Jamie on table</a> <span style="color:#9a9aa8">(3:14 min)</span></li><li><a href="../watch.html?v=OdNaJQoYpGX&t=isabella%20camille%20jamie%20mutual%20pleasures%2010%20october%202005">Isabella Camille, Jamie   Mutual Pleasures   10 October 2005</a> <span style="color:#9a9aa8">(26:08 min)</span></li><li><a href="../watch.html?v=LD4HFiO9rmV&t=jamie%20lynn%20gets%20fucked%20by%20her%20new%20boyfriend">Jamie Lynn Gets Fucked By Her New Boyfriend</a> <span style="color:#9a9aa8">(16:49 min)</span></li><li><a href="../watch.html?v=WyqMFoqE6xz&t=jamie%20lynn%20gets%20her%20asshole%20streched">Jamie Lynn Gets Her Asshole Streched</a> <span style="color:#9a9aa8">(5:32 min)</span></li><li><a href="../watch.html?v=Fjy3MiWs9pN&t=jamie%20lynn%20rinaldi%20h4d%20to%20bang%20her%20snatch%20coz%20her%20booty%20is%20blocked%20with%20buttplug%20new%20ppv">Jamie Lynn Rinaldi H4d To Bang Her Snatch Coz Her Booty Is Blocked With Buttplug New Ppv</a> <span style="color:#9a9aa8">(9:27 min)</span></li><li><a href="../watch.html?v=DlXVO410oTS&t=jmm%20nurse%20nasty%20jamie%20lynn%20hartt%20claudia%20adkins">JMM Nurse Nasty Jamie Lynn Hartt, Claudia Adkins</a> <span style="color:#9a9aa8">(17:56 min)</span></li><li><a href="../watch.html?v=sz48P5nNHji&t=manipulating%20the%20market%20usa%201988%20german%20dub%20amber%20lynn%20jamie%20summers">Manipulating The Market (USA 1988, German Dub, Amber Lynn, Jamie Summers)</a> <span style="color:#9a9aa8">(80:47 min)</span></li><li><a href="../watch.html?v=6tHQOxW8RH5&t=molly%20s%20life%20vol%201%20cd%201">Molly&#x27;s Life Vol 1 CD 1</a> <span style="color:#9a9aa8">(86:46 min)</span></li><li><a href="../watch.html?v=H61w4B4A6rO&t=petite%20blonde%20on%20sex%20picnic">Petite Blonde On Sex Picnic</a> <span style="color:#9a9aa8">(22:15 min)</span></li><li><a href="../watch.html?v=9pmPf5XpwBt&t=Pink%20Angel%20s%20Erotic%20Fantasies">Pink Angel&#x27;s Erotic Fantasies</a> <span style="color:#9a9aa8">(5:15 min)</span></li><li><a href="../watch.html?v=fH6dvSer23A&t=rare%20classic%20vintage">RARE CLASSIC VINTAGE</a> <span style="color:#9a9aa8">(79:42 min)</span></li><li><a href="../watch.html?v=mFkBxv33YPC&t=semen%20demons">Semen Demons</a> <span style="color:#9a9aa8">(99:05 min)</span></li><li><a href="../watch.html?v=3WukwRXY2XU&t=she%20said%20yes%20with%20her%20body">She Said Yes with Her Body</a> <span style="color:#9a9aa8">(11:06 min)</span></li><li><a href="../watch.html?v=dWax0IzzLTd&t=your%20debt%20has%20been%20paid">Your Debt Has Been Paid</a> <span style="color:#9a9aa8">(4:04 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="jade-starr.html">Jade Starr</a></li><li><a href="jaelyn-fox.html">Jaelyn Fox</a></li><li><a href="james-deen.html">James Deen</a></li><li><a href="jamie-brooks.html">Jamie Brooks</a></li><li><a href="jana-cova.html">Jana Cova</a></li><li><a href="jana-jordan.html">Jana Jordan</a></li><li><a href="jandi-lin.html">Jandi Lin</a></li><li><a href="jane-darling.html">Jane Darling</a></li></ul>
