@@ -298,7 +298,7 @@ async function run(query,p,reset){
       </a>`}).join('');
     if(REDTUBE_PROXY&&srcFilter!=='Eporner'&&$('#orient').value==='straight'){try{
       const rd=await (await fetch(REDTUBE_PROXY+'?search='+encodeURIComponent(query)+'&page='+p)).json();
-      const minDur2=+($('#f-dur').value||0);const rv=(rd.videos||[]).map(x=>x.video).filter(v=>{if(!v||banned.test(v.title||''))return false;if(minDur2){const p=String(v.duration||'0:0').split(':').map(Number);const mins=p.length===3?p[0]*60+p[1]+p[2]/60:p[0]+(p[1]||0)/60;if(mins<minDur2)return false}return true});
+      const minDur2=+($('#f-dur').value||0);const rv=(rd.videos||[]).map(x=>x.video).map(v=>{if(v&&(!v.default_thumb||v.default_thumb.includes('videos//'))){const th=(v.thumbs||[]).find(x=>x.src&&!x.src.includes('videos//'));v.default_thumb=th?th.src:''}return v}).filter(v=>{if(!v||!v.default_thumb||banned.test(v.title||''))return false;if(minDur2){const p=String(v.duration||'0:0').split(':').map(Number);const mins=p.length===3?p[0]*60+p[1]+p[2]/60:p[0]+(p[1]||0)/60;if(mins<minDur2)return false}return true});
       $('#grid').insertAdjacentHTML('beforeend',rv.map(v=>`<a class="card" href="watch.html?rt=${encodeURIComponent(v.video_id)}&t=${encodeURIComponent(v.title)}&q=${encodeURIComponent(query)}">
         <div class="thumb"><img loading="lazy" src="${esc(v.default_thumb)}" alt=""><span class="dur">${esc(v.duration||'')}</span></div>
         <div class="meta"><div class="title">${esc(v.title)}</div><div class="sub">${Number(v.views||0).toLocaleString()} views · ★ ${esc(v.rating||'')}</div></div>

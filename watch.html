@@ -149,7 +149,7 @@ async function loadRelated(pg){
       for(const qq of [words.slice(0,3).join(' '),words.slice(0,2).join(' '),words[0]||'all','all']){
         if(!qq)continue;
         const rd=await (await fetch('/api/redtube?search='+encodeURIComponent(qq)+'&page='+pg)).json();
-        rv=(rd.videos||[]).map(x=>x.video).filter(v=>v&&String(v.video_id)!==rt&&!/\b(teen|underage|schoolgirl|leaked)\b/i.test(v.title||''));
+        rv=(rd.videos||[]).map(x=>x.video).map(v=>{if(v&&(!v.default_thumb||String(v.default_thumb).includes('videos//'))){const th=(v.thumbs||[]).find(x=>x.src&&!x.src.includes('videos//'));v.default_thumb=th?th.src:''}return v}).filter(v=>v&&v.default_thumb&&String(v.video_id)!==rt&&!/\b(teen|underage|schoolgirl|leaked)\b/i.test(v.title||''));
         if(rv.length>=6)break;
       }
       if(rv.length){
