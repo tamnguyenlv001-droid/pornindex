@@ -43,7 +43,7 @@
 <h1>Lexi Lamour Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>9</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>1,970</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#921</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>9</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>1,970</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>50</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>173 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Lexi Lamour Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Lexi Lamour";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Lexi Lamour Movie &amp; Video Index</h2><p>23 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=8XecNIZlJEj&t=ally%20kay%20et%20lexi%20lamour">Ally Kay Et Lexi Lamour</a> <span style="color:#9a9aa8">(24:40 min)</span></li><li><a href="../watch.html?v=HlpG9eFZfMl&t=annika%20and%20lexi%20lamour">Annika And Lexi Lamour</a> <span style="color:#9a9aa8">(7:34 min)</span></li><li><a href="../watch.html?v=ItsJIjvu74W&t=cougars%20desire%20lexi%20lamour">Cougars Desire - Lexi Lamour</a> <span style="color:#9a9aa8">(28:20 min)</span></li><li><a href="../watch.html?v=FUD9vcK1114&t=emily%20evermoore%20fucking%20cool%20young%20friend">Emily Evermoore Fucking Cool Young Friend</a> <span style="color:#9a9aa8">(31:21 min)</span></li><li><a href="../watch.html?v=5kAqgmZT8Ma&t=fantastic%20girls%20love%20rough%20lesbian%20sex">Fantastic Girls Love Rough Lesbian Sex</a> <span style="color:#9a9aa8">(21:56 min)</span></li><li><a href="../watch.html?v=CTUrxZBytMg&t=faye%20valentine%20couples%20seduce%20teens%20vol%208%20sc%203">Faye Valentine - Couples Seduce Teens Vol 8 Sc 3</a> <span style="color:#9a9aa8">(27:06 min)</span></li><li><a href="../watch.html?v=pPIjI2TUBAa&t=friend%20lexi%20lamour%20fucking%20in%20the%20chair%20with%20her%20tits">Friend Lexi Lamour Fucking In The Chair With Her Tits</a> <span style="color:#9a9aa8">(3:00 min)</span></li><li><a href="../watch.html?v=OPQG95N24LG&t=Hardcore%20orgies%20are%20all%20these%20girls%20love">Hardcore orgies are all these girls love</a> <span style="color:#9a9aa8">(25:37 min)</span></li><li><a href="../watch.html?v=GYhjLzHr2au&t=Horny%20sluts%20want%20to%20get%20fucked%20hard">Horny sluts want to get fucked hard</a> <span style="color:#9a9aa8">(26:13 min)</span></li><li><a href="../watch.html?v=t7TtrxZ1PTr&t=julie%20night%20strap%20it%20to%20me%208%20lexi%20lamour">Julie Night   Strap It To Me 8 , Lexi Lamour</a> <span style="color:#9a9aa8">(29:39 min)</span></li><li><a href="../watch.html?v=QXEsQh3MMTk&t=kimmie%20morr%20and%20lexi%20are%20stepmoms%20who%20love%20getting%20their%20ass%20fucked">Kimmie Morr And Lexi Are Stepmoms Who Love Getting Their Ass Fucked</a> <span style="color:#9a9aa8">(26:59 min)</span></li><li><a href="../watch.html?v=ClKHC8v5igX&t=leah%20wilde%20fuck%20hot%20tender%20dad%20s%20friend">Leah Wilde Fuck Hot Tender Dad&#x27;s Friend</a> <span style="color:#9a9aa8">(31:29 min)</span></li><li><a href="../watch.html?v=ljv9rO579KT&t=lesbian%20parents%20threesome">LESBIAN PARENTS THREESOME</a> <span style="color:#9a9aa8">(45:00 min)</span></li><li><a href="../watch.html?v=n2YczQQRHOl&t=lexi%20lamour">Lexi Lamour</a> <span style="color:#9a9aa8">(28:20 min)</span></li><li><a href="../watch.html?v=XuSvjqVhX1I&t=lexi%20lamour%20hot%20wife">Lexi Lamour - Hot Wife</a> <span style="color:#9a9aa8">(16:56 min)</span></li><li><a href="../watch.html?v=8urUAvFTzNF&t=milf%20lexi%20lamour%20seduces%20capri%20anderson">MILF Lexi Lamour Seduces Capri Anderson</a> <span style="color:#9a9aa8">(6:01 min)</span></li><li><a href="../watch.html?v=uvu1ofREtM1&t=mindy%20lee%20take%20cock%20hard%20young%20son%20s%20friend">Mindy Lee Take Cock Hard Young Son&#x27;s Friend</a> <span style="color:#9a9aa8">(31:32 min)</span></li><li><a href="../watch.html?v=LiskSRdsIXq&t=second%20chance%20austin%20kincaid%20keri%20sable%20lexi%20lamour%20lezley%20zen%20michelle%20lay%20tory%20lane">Second Chance - Austin Kincaid, Keri Sable, Lexi Lamour, Lezley Zen, Michelle Lay, Tory Lane</a> <span style="color:#9a9aa8">(97:41 min)</span></li><li><a href="../watch.html?v=67mskroVr9m&t=Stunning%20chicks%20get%20fucked%20by%20a%20friend">Stunning chicks get fucked by a friend</a> <span style="color:#9a9aa8">(29:43 min)</span></li><li><a href="../watch.html?v=EHzf9NYvgvn&t=tight%20and%20busty%20milf%20fuck%20and%20cum%20in%20mouth%20upscaled">Tight And Busty Milf Fuck And Cum In Mouth(upscaled)</a> <span style="color:#9a9aa8">(18:10 min)</span></li><li><a href="../watch.html?v=gORxzlfFkZ5&t=tight%20busty%20milf%20fuck%20and%20cum%20in%20mouth%20upscaled">Tight Busty Milf Fuck And Cum In Mouth(upscaled)</a> <span style="color:#9a9aa8">(28:19 min)</span></li><li><a href="../watch.html?v=UTqlXEvlq6N&t=wicked%20driven%20stormy%20daniels">Wicked Driven Stormy Daniels</a> <span style="color:#9a9aa8">(108:49 min)</span></li><li><a href="../watch.html?v=H4CeOmyrcuO&t=wife%20switch%2017%20lexi%20lamour%20august%20night">Wife Switch 17 Lexi Lamour ,august Night</a> <span style="color:#9a9aa8">(26:12 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="lena-paul.html">Lena Paul</a></li><li><a href="leslie-bovee.html">Leslie Bovee</a></li><li><a href="lexi-belle.html">Lexi Belle</a></li><li><a href="lexi-dona.html">Lexi Dona</a></li><li><a href="lexi-lore.html">Lexi Lore</a></li><li><a href="lexi-love.html">Lexi Love</a></li><li><a href="lexi-luna.html">Lexi Luna</a></li><li><a href="lexi-marie.html">Lexi Marie</a></li></ul>
