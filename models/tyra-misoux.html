@@ -43,7 +43,7 @@
 <h1>Tyra Misoux Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#675</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>7</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>43</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Tyra Misoux Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Tyra Misoux";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Tyra Misoux Movie &amp; Video Index</h2><p>24 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=mu7wXWsqQAx&t=achtzehneinhalb%2018%202003">Achtzehneinhalb 18 (2003)</a> <span style="color:#9a9aa8">(67:04 min)</span></li><li><a href="../watch.html?v=cxq2frUtqk2&t=admirable%20jeannie%20germany%20tyra%20misoux%20lucia%20angel">Admirable Jeannie (Germany, Tyra Misoux, Lucia Angel)</a> <span style="color:#9a9aa8">(92:15 min)</span></li><li><a href="../watch.html?v=KNeLaWT5Mus&t=an%20intense%20and%20delicious%20orgy%20tyra%20m">An Intense And Delicious Orgy [Tyra M.]</a> <span style="color:#9a9aa8">(28:38 min)</span></li><li><a href="../watch.html?v=yM3Z8IkGiQN&t=angele%20provocation%202004%20german%20dubbed">Angèle - Provocation (2004) (german Dubbed)</a> <span style="color:#9a9aa8">(108:02 min)</span></li><li><a href="../watch.html?v=HMXPuTWEIWY&t=beautifull%20slender%20german%20woman%20clothed%20sex%20panty%20fucked">Beautifull Slender German Woman Clothed-Sex Panty Fucked</a> <span style="color:#9a9aa8">(15:34 min)</span></li><li><a href="../watch.html?v=jdRDjrvUM36&t=beautifull%20slender%20german%20woman%20quickie%20clothed%20sex%20panty%20fucked">Beautifull Slender German Woman Quickie Clothed Sex Panty Fucked</a> <span style="color:#9a9aa8">(21:55 min)</span></li><li><a href="../watch.html?v=Hpru7XxQU2y&t=boulevard%20airport%20worker%20wank">Boulevard, Airport Worker  Wank</a> <span style="color:#9a9aa8">(18:32 min)</span></li><li><a href="../watch.html?v=Yyy9t6qYbZ2&t=der%20fluch%20des%20scheichs%202002%20anja%20juliette%20laval">Der Fluch Des Scheichs (2002) - Anja Juliette Laval</a> <span style="color:#9a9aa8">(88:47 min)</span></li><li><a href="../watch.html?v=aKP5fGWjHzx&t=der%20megascharfe%20waschsalon%20full%20movie">Der Megascharfe Waschsalon- Full Movie</a> <span style="color:#9a9aa8">(96:58 min)</span></li><li><a href="../watch.html?v=uzVCLNW9RLa&t=fashion%20fuckers%20spain%20germany%202002%20magda%20polak%20sachsen%20elli">Fashion Fuckers (Spain-Germany 2002,, Magda Polak, Sachsen Elli)</a> <span style="color:#9a9aa8">(133:09 min)</span></li><li><a href="../watch.html?v=yZi2faW7AXm&t=live%20in%20neuss%20Tyra%20Misoux">live in neuss Tyra Misoux</a> <span style="color:#9a9aa8">(3:39 min)</span></li><li><a href="../watch.html?v=vUvRxfCOgDG&t=Magma%20Klassiker%20Dreier%20mi%20fuck%20at">Magma Klassiker Dreier mi - fuck at</a> <span style="color:#9a9aa8">(12:36 min)</span></li><li><a href="../watch.html?v=l3017w9K3Bx&t=petite%20german%20tyra%20misoux%20sweats%20while%20getting%20assfucked">petite german tyra misoux sweats while getting assfucked</a> <span style="color:#9a9aa8">(9:58 min)</span></li><li><a href="../watch.html?v=TKbZ3xXVGoq&t=sexy%20bodily%20harm%20germany%20tyra%20misoux">Sexy Bodily Harm (Germany, Tyra Misoux)</a> <span style="color:#9a9aa8">(107:06 min)</span></li><li><a href="../watch.html?v=bneZfkUYj4P&t=teeny%20sex%20partys%20full%20movie">Teeny Sex Partys Full Movie</a> <span style="color:#9a9aa8">(83:13 min)</span></li><li><a href="../watch.html?v=duNdm9PMC5l&t=the%20curse%20of%20the%20sheikh%202002">The Curse Of The Sheikh  (2002)</a> <span style="color:#9a9aa8">(88:49 min)</span></li><li><a href="../watch.html?v=Pe4wr8IJ0lz&t=tyra%20misoux%20au%20die%20ganz%20harte%20tour%20ital%20avi">Tyra Misoux   Au Die Ganz Harte Tour   Ital.avi</a> <span style="color:#9a9aa8">(98:54 min)</span></li><li><a href="../watch.html?v=wy9JIwLLgqW&t=Tyra%20Misoux%20Anal%20Internal">Tyra Misoux - Anal - Internal</a> <span style="color:#9a9aa8">(9:59 min)</span></li><li><a href="../watch.html?v=G0nLNxD1FfQ&t=tyra%20misoux%20bezaubernde%20tyra%202006">Tyra Misoux - Bezaubernde Tyra (2006)</a> <span style="color:#9a9aa8">(23:13 min)</span></li><li><a href="../watch.html?v=A6vx3jQQJOY&t=tyra%20misoux%20body%20switch%202007">Tyra Misoux - Body Switch (2007)</a> <span style="color:#9a9aa8">(29:58 min)</span></li><li><a href="../watch.html?v=AhqCPYkQ5Z4&t=tyra%20misoux%20hotel%20good%20enhanced">Tyra Misoux - Hotel  Good (Enhanced)</a> <span style="color:#9a9aa8">(11:39 min)</span></li><li><a href="../watch.html?v=7zMEtzuspbM&t=Tyra%20Misoux%20auf%20dem%20Klo%20in%20den%20Arsch">Tyra Misoux auf dem Klo in den Arsch</a> <span style="color:#9a9aa8">(5:43 min)</span></li><li><a href="../watch.html?v=jfbN3cSaXI6&t=Tyra%20Misoux%20Holt%20Sich%20Den%20Bockschein">Tyra Misoux Holt Sich Den Bockschein</a> <span style="color:#9a9aa8">(12:30 min)</span></li><li><a href="../watch.html?v=nA4xYvV1ST1&t=tyra%20misoux%20wilde%20lust">Tyra Misoux Wilde Lust</a> <span style="color:#9a9aa8">(14:21 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="tsukasa-aoi.html">Tsukasa Aoi</a></li><li><a href="tyla-wynn.html">Tyla Wynn</a></li><li><a href="tyler-faith.html">Tyler Faith</a></li><li><a href="tyra-banxxx.html">Tyra Banxxx</a></li><li><a href="uschi-digard.html">Uschi Digard</a></li><li><a href="valentina-nappi.html">Valentina Nappi</a></li><li><a href="valentine-demy.html">Valentine Demy</a></li><li><a href="vanessa-blue.html">Vanessa Blue</a></li></ul>
