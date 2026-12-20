@@ -43,7 +43,7 @@
 <h1>Dunia Montenegro Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>1</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>13</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#745</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>1</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>13</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>49</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Dunia Montenegro Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Dunia Montenegro";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Dunia Montenegro Movie &amp; Video Index</h2><p>19 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=mJxRNgayRxI&t=68277%20movie%2000%20prs%20predatrix%20deutsch%2001%20baby%20reed%20sarah%20david%20galant%20dunia%20montenegro%20lara%20tinelli%20leo%20galvez%20rivers%20rock%20yoha%20galvez%20predatrix">68277 Movie 00 (PRS-Predatrix Deutsch 01) Baby Reed Sarah, David Galant, Dunia Montenegro, Lara Tinelli, Leo Galvez, Rivers Rock, Yoha Galvez, Predatrix</a> <span style="color:#9a9aa8">(19:06 min)</span></li><li><a href="../watch.html?v=yAegm4ieodj&t=68279%20movie%2002%20prs%20predatrix%20deutsch%2003%20baby%20reed%20sarah%20david%20galant%20dunia%20montenegro%20lara%20tinelli%20leo%20galvez%20rivers%20rock%20yoha%20galvez%20predatrix">68279 Movie 02 (PRS-Predatrix Deutsch 03) Baby Reed Sarah, David Galant, Dunia Montenegro, Lara Tinelli, Leo Galvez, Rivers Rock, Yoha Galvez, Predatrix</a> <span style="color:#9a9aa8">(14:44 min)</span></li><li><a href="../watch.html?v=FbZvznYHu4y&t=68282%20movie%2005%20prs%20predatrix%20deutsch%2006%20baby%20reed%20sarah%20david%20galant%20dunia%20montenegro%20lara%20tinelli%20leo%20galvez%20rivers%20rock%20yoha%20galvez%20predatrix">68282 Movie 05 (PRS-Predatrix Deutsch 06) Baby Reed Sarah, David Galant, Dunia Montenegro, Lara Tinelli, Leo Galvez, Rivers Rock, Yoha Galvez, Predatrix</a> <span style="color:#9a9aa8">(19:00 min)</span></li><li><a href="../watch.html?v=ZSmNqfXCvKJ&t=anal%20threesome%20outdoors">Anal Threesome Outdoors</a> <span style="color:#9a9aa8">(34:19 min)</span></li><li><a href="../watch.html?v=4Hjxk34V7Qc&t=crazy%20lesbian%20show">Crazy Lesbian Show</a> <span style="color:#9a9aa8">(13:33 min)</span></li><li><a href="../watch.html?v=UrPIPqlwbbk&t=dunia%20montenegro%20anal%20prostitute%201080hd">Dunia Montenegro Anal Prostitute 1080HD</a> <span style="color:#9a9aa8">(27:18 min)</span></li><li><a href="../watch.html?v=x3ggvJNbkEs&t=dunia%20montenegro%20best%20scene%20hd">Dunia Montenegro Best Scene HD</a> <span style="color:#9a9aa8">(26:06 min)</span></li><li><a href="../watch.html?v=NTUQSYPbjKY&t=dunia%20montenegro%20surrenders%20fully%20to%20her%20bbc%20fucker">Dunia Montenegro Surrenders Fully To Her BBC Fucker</a> <span style="color:#9a9aa8">(15:30 min)</span></li><li><a href="../watch.html?v=wMQvV54eQTX&t=ebony%20dunia%20montenegro%20ganbanged%20by%20white%20boys">Ebony Dunia Montenegro Ganbanged By White Boys</a> <span style="color:#9a9aa8">(31:20 min)</span></li><li><a href="../watch.html?v=5n1yg4hk7jW&t=group%20action%20outdoors">Group Action Outdoors</a> <span style="color:#9a9aa8">(21:00 min)</span></li><li><a href="../watch.html?v=SVc5dNNh7qL&t=hot%20latina%20sluts%20dunia%20montenegro%20and%20michelle%20blanch">Hot Latina Sluts Dunia Montenegro And Michelle Blanch</a> <span style="color:#9a9aa8">(8:33 min)</span></li><li><a href="../watch.html?v=Bq0oAep5YjK&t=hottie%20is%20reading%20letters">Hottie Is Reading Letters</a> <span style="color:#9a9aa8">(41:20 min)</span></li><li><a href="../watch.html?v=SX4BoJEIxxI&t=las%20militares%20cachondas%20pelicula%20completa%20en%20castellano">Las Militares Cachondas - Pelicula Completa en Castellano</a> <span style="color:#9a9aa8">(106:40 min)</span></li><li><a href="../watch.html?v=aRqv1HrD2dv&t=Lesbian%20Fisting%20On%20Public%20Stage">Lesbian Fisting On Public Stage</a> <span style="color:#9a9aa8">(13:10 min)</span></li><li><a href="../watch.html?v=NB0hoVDBj4l&t=lesbian%20love%20dunia%20montenegro%20and%20meriah%20nelson">Lesbian Love - Dunia Montenegro And Meriah Nelson</a> <span style="color:#9a9aa8">(91:35 min)</span></li><li><a href="../watch.html?v=vRF4iOihYlm&t=meaty%20cocked%20spanish%20stud%20drills%20euro%20sluts%20ginger%20hell%20angy%20pink%20nacho%20vidal%20dunia%20montenegro%20daniela%20g%20jerry%20one">Meaty Cocked Spanish Stud Drills Euro Sluts Ginger Hell, Angy Pink, Nacho Vidal, Dunia Montenegro, Daniela G, Jerry One</a> <span style="color:#9a9aa8">(31:11 min)</span></li><li><a href="../watch.html?v=C3A0TRytGgK&t=outdoor%20fun%20with%20sexy%20latina">Outdoor Fun With Sexy Latina</a> <span style="color:#9a9aa8">(29:49 min)</span></li><li><a href="../watch.html?v=EsWDtJMnguf&t=pussy%20dildoing%20and%20dicking">Pussy Dildoing And Dicking</a> <span style="color:#9a9aa8">(27:23 min)</span></li><li><a href="../watch.html?v=ZrsL38SCtmf&t=sexy%20latina%20banged%20in%20ass">Sexy Latina Banged In Ass</a> <span style="color:#9a9aa8">(23:52 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="dora-venter.html">Dora Venter</a></li><li><a href="dorothy-lemay.html">Dorothy LeMay</a></li><li><a href="draghixa-laurent.html">Draghixa Laurent</a></li><li><a href="dru-berrymore.html">Dru Berrymore</a></li><li><a href="dyanna-lauren.html">Dyanna Lauren</a></li><li><a href="dylan-ryan.html">Dylan Ryan</a></li><li><a href="dylan-ryder.html">Dylan Ryder</a></li><li><a href="ebony-ayes.html">Ebony Ayes</a></li></ul>
