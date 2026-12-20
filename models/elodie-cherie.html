@@ -70,7 +70,7 @@ async function load(){
 }
 document.getElementById('more').onclick=load;load();
 </script>
-<h2>More models</h2><ul><li><a href="zoe-britton.html">Zoe Britton</a></li><li><a href="zoe-voss.html">Zoe Voss</a></li><li><a href="zoey-holloway.html">Zoey Holloway</a></li><li><a href="zoey-monroe.html">Zoey Monroe</a></li><li><a href="eva-henger.html">Éva Henger</a></li></ul>
+<h2>More models</h2><ul id="more-models" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;list-style:none;padding:0"><li><a href="zoe-britton.html">Zoe Britton</a></li><li><a href="zoe-voss.html">Zoe Voss</a></li><li><a href="zoey-holloway.html">Zoey Holloway</a></li><li><a href="zoey-monroe.html">Zoey Monroe</a></li><li><a href="eva-henger.html">Éva Henger</a></li></ul>
 <footer><p>Adults only (18+). Pornindex is an index and search site; all videos belong to their source sites.</p></footer>
 
 <script>
@@ -139,6 +139,11 @@ fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){retu
  var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
  var head=document.getElementById('profile-head');
  if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ var moreModels=document.querySelectorAll('#more-models a');
+ moreModels.forEach(function(a){var n=a.textContent.trim();a.style.cssText='text-decoration:none;color:inherit;font-weight:700';
+  var p2=new URLSearchParams({query:n,per_page:1,page:1,thumbsize:'big',order:'top-rated',gay:1,lq:1,format:'json'});
+  fetch('/api/search?'+p2).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p2).then(function(r){return r.json()})})
+  .then(function(d){var v=(d.videos||[])[0];if(v&&v.default_thumb){var im=document.createElement('img');im.loading='lazy';im.src=v.default_thumb.src;im.alt=n;im.style.cssText='width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px';a.insertBefore(im,a.firstChild);}}).catch(function(){});});
  document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
