@@ -43,7 +43,7 @@
 <h1>Nina Roberts Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>6</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#739</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>6</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>47</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Nina Roberts Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Nina Roberts";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Nina Roberts Movie &amp; Video Index</h2><p>13 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=NP9xiuEOXXw&t=1h%20avec%20nina%20roberts%20star%20du%20porno">1h avec Nina Roberts star du porno</a> <span style="color:#9a9aa8">(67:16 min)</span></li><li><a href="../watch.html?v=D5VAMYBEeww&t=Adeline%20Lange%20Nina%20Roberts%20Young%20guy%20having%20fun%20with%20two%20girlfriends">Adeline Lange &amp; Nina Roberts | Young guy having fun with two girlfriends</a> <span style="color:#9a9aa8">(4:42 min)</span></li><li><a href="../watch.html?v=eD6v0FjsuwR&t=angele%20les%20secretaires%202003">Angèle - Les Secrétaires (2003)</a> <span style="color:#9a9aa8">(97:59 min)</span></li><li><a href="../watch.html?v=dTr1X7MfC5B&t=angele%20mes%20meilleures%20copines%202003">Angèle - Mes Meilleures Copines (2003)</a> <span style="color:#9a9aa8">(83:50 min)</span></li><li><a href="../watch.html?v=N84vGdapaSt&t=angele%20sexe%20et%20internet%202003">Angèle - Sexe Et Internet (2003)</a> <span style="color:#9a9aa8">(94:48 min)</span></li><li><a href="../watch.html?v=9untohuOKyG&t=belles%20vie%202004">Belles  Vie (2004)</a> <span style="color:#9a9aa8">(98:43 min)</span></li><li><a href="../watch.html?v=BdvFRTlFBcM&t=best%20of%20in%20Paris%201">best of in Paris 1</a> <span style="color:#9a9aa8">(63:33 min)</span></li><li><a href="../watch.html?v=8gHZkjaaggi&t=enhanced%20nina%20roberts%20offertes%20a%20tout%20720p">Enhanced: Nina Roberts   Offertes A Tout   720p</a> <span style="color:#9a9aa8">(10:27 min)</span></li><li><a href="../watch.html?v=dzBytooAFWb&t=enhanced%20nina%20roberts%20mecanos%20hd">Enhanced: Nina Roberts - Mecanos HD</a> <span style="color:#9a9aa8">(9:40 min)</span></li><li><a href="../watch.html?v=OOa1fmmlscG&t=gif%20NINA%20ROBERTS">gif NINA ROBERTS</a> <span style="color:#9a9aa8">(1:00 min)</span></li><li><a href="../watch.html?v=YlsO89wEZam&t=jeunes%20infirmieres%20depravees%20france%202005%20adeline%20lange%20alyson%20ray%20axelle%20mugler%20lisa%20sparkle%20melissa%20lauren%20nina%20roberts%20tiffany%20hopkins">Jeunes infirmières depravées (france;2005;Adeline Lange;Alyson Ray Axelle Mugler Lisa Sparkle Melissa Lauren Nina Roberts Tiffany Hopkins)</a> <span style="color:#9a9aa8">(120:36 min)</span></li><li><a href="../watch.html?v=9UBqztlWf4W&t=les%20co%20locataires%20the%20roomate">Les co-locataires (the roomate)</a> <span style="color:#9a9aa8">(69:52 min)</span></li><li><a href="../watch.html?v=Jsezs1FGuNd&t=nina%20roberts%20nurse">Nina Roberts - Nurse</a> <span style="color:#9a9aa8">(20:27 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="nikki-tyler.html">Nikki Tyler</a></li><li><a href="nikky-blond.html">Nikky Blond</a></li><li><a href="nina-elle.html">Nina Elle</a></li><li><a href="nina-hartley.html">Nina Hartley</a></li><li><a href="noname-jane.html">Noname Jane</a></li><li><a href="norma-stitz.html">Norma Stitz</a></li><li><a href="nyomi-banxxx.html">Nyomi Banxxx</a></li><li><a href="obsession.html">Obsession</a></li></ul>
