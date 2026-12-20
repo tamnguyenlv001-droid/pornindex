@@ -70,6 +70,7 @@ const params=new URLSearchParams(location.search);
 const id=(params.get('v')||'').replace(/[^A-Za-z0-9]/g,'');
 let title=params.get('t')||'Watch';
 let q=params.get('q')||title;
+let relPage=1;
 document.title=title+' — Pornindex';
 $('#t').firstChild.textContent=title+' ';
 $('#rel-title').textContent=title;
@@ -112,7 +113,6 @@ else if(xv)$('#frame').src='https://www.xvideos.com/embedframe/'+xv;
     loadRelated(1);
   }catch(e){loadRelated(1)}
 })();
-let relPage=1;
 async function loadRelated(pg){
   relPage=pg;
   if(rt){
