@@ -947,7 +947,7 @@ const gate=document.getElementById('gate');
 if(sessionStorage.getItem('pi18'))gate.remove();
 document.getElementById('enter').onclick=()=>{sessionStorage.setItem('pi18','1');gate.remove();};
 const chips=[...document.querySelectorAll('.chip[data-name]')];
-document.getElementById('filter').addEventListener('input',e=>{
+document.getElementById('filter')?.addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
   chips.forEach(c=>c.style.display=c.dataset.name.includes(q)?'':'none');
   document.querySelectorAll('.letter-group').forEach(g=>{const any=[...g.children].some(c=>c.style.display!=='none');g.style.display=any?'':'none';const h=g.previousElementSibling;if(h&&h.classList.contains('letter'))h.style.display=any?'':'none';});
