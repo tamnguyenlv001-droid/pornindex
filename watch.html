@@ -23,7 +23,7 @@ h1{font-size:24px;margin:16px 0 8px}
 .rg-side-head{display:flex;border-bottom:1px solid #333}
 .rg-side-head button{flex:1;background:none;border:0;color:#9a9aa8;font-weight:700;font-size:15px;padding:11px;cursor:pointer;border-bottom:2px solid transparent}
 .rg-side-head button.on{color:#fff;border-bottom-color:#fff}
-.rg-feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:thin}
+.rg-search{display:flex;gap:6px;padding:8px;border-bottom:1px solid #262633}.rg-search input{flex:1;min-width:0;background:#15151f;color:#fff;border:1px solid #333344;border-radius:8px;padding:9px 10px;font-size:14px}.rg-search button{background:linear-gradient(90deg,#ff2e88,#ff8a00);color:#fff;border:0;border-radius:8px;font-weight:800;padding:9px 12px;cursor:pointer}.rg-feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:thin}
 .rg-card{position:relative;height:100%;scroll-snap-align:start;background:#000}
 .rg-card iframe{width:100%;height:100%;border:0;display:block}
 .rg-meta{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:13px;pointer-events:none}
@@ -56,7 +56,7 @@ h1{font-size:24px;margin:16px 0 8px}
 
 <h1 id="t">Loading… <span id="tmeta" style="font-size:14px;color:#9a9aa8;font-weight:400"></span></h1>
 <div class="tags" id="tags"></div>
-<div class="watch-row"><div class="player"><iframe id="frame" scrolling="no" allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking"></iframe></div><aside class="rg-side"><div class="rg-side-head"><button type="button" id="rg-foryou">For You</button><button type="button" id="rg-trending" class="on">Trending</button></div><div class="rg-feed" id="rg-feed">Loading RedGIFs…</div></aside></div>
+<div class="watch-row"><div class="player"><iframe id="frame" scrolling="no" allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking"></iframe></div><aside class="rg-side"><div class="rg-side-head"><button type="button" id="rg-foryou">For You</button><button type="button" id="rg-trending" class="on">Trending</button></div><form class="rg-search" id="rg-search"><input id="rg-q" placeholder="Search RedGIFs…" autocomplete="off"><button type="submit">Search</button></form><div class="rg-feed" id="rg-feed">Loading RedGIFs…</div></aside></div>
 <p style="color:#9a9aa8;font-size:14px" id="vmeta">Streaming via the source site's official embed. Adults only (18+).</p>
 <div class="box">
 <p style="margin:0 0 12px">Videos related to <b id="rel-title"></b></p>
@@ -226,12 +226,12 @@ showComments();
   const feed=document.getElementById('rg-feed');
   const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmt=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':''+n};
-  async function load(kind){
-    document.getElementById('rg-foryou').classList.toggle('on',kind==='foryou');
-    document.getElementById('rg-trending').classList.toggle('on',kind==='trending');
+  async function load(kind,q){
+    document.getElementById('rg-foryou').classList.toggle('on',kind==='foryou'&&!q);
+    document.getElementById('rg-trending').classList.toggle('on',kind==='trending'&&!q);
     feed.innerHTML='Loading RedGIFs…';
     try{
-      const d=await (await fetch('/api/redgifs?kind='+kind)).json();
+      const d=await (await fetch('/api/redgifs?kind='+kind+(q?'&q='+encodeURIComponent(q):''))).json();
       const gifs=(d.gifs||[]).filter(g=>!/teen|underage|schoolgirl/i.test((g.id||'')+' '+((g.tags||[]).join(' '))));
       feed.innerHTML=gifs.map((g,i)=>'<div class="rg-card"><iframe '+(i?'loading="lazy" ':'')+'scrolling="no" allowfullscreen src="https://www.redgifs.com/ifr/'+esc(g.id)+'"></iframe>'
         +'<div class="rg-meta"><b>'+esc(g.userName||'RedGIFs')+'</b> · ◉ '+fmt(g.views)+' · ♡ '+fmt(g.likes)
@@ -241,7 +241,8 @@ showComments();
     }catch(e){feed.innerHTML='RedGIFs could not load.';}
   }
   document.getElementById('rg-foryou').onclick=()=>load('foryou');
-  document.getElementById('rg-trending').onclick=()=>load('trending');
+  document.getElementById('rg-trending').onclick=()=>{document.getElementById('rg-q').value='';load('trending');};
+  document.getElementById('rg-search').onsubmit=e=>{e.preventDefault();const q=document.getElementById('rg-q').value.trim();load('trending',q);};
   load('trending');
 })();
 </script>
