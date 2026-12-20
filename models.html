@@ -99,7 +99,7 @@ document.getElementById('apply').onclick=apply;
 document.getElementById('clear').onclick=()=>{letter='';
  document.querySelectorAll('#filters select').forEach(s=>s.selectedIndex=0);
  document.querySelectorAll('#filters input').forEach(s=>s.value='');apply();};
-const gp=new URLSearchParams(location.search).get('gender');
+const gp=new URLSearchParams(location.search).get('gender');const lp=new URLSearchParams(location.search).get('letter');if(lp){letter=lp.toUpperCase();az.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.l===letter));}
 if(gp)document.getElementById('f-gender').value=gp;
 apply();
 </script>
