@@ -43,7 +43,7 @@
 <h1>Bobbi Bliss Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>4</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#932</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>4</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>0</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>53</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>168 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Bobbi Bliss Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Bobbi Bliss";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Bobbi Bliss Movie &amp; Video Index</h2><p>16 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=POcDnGMaevG&t=bobbi%20bliss">Bobbi Bliss</a> <span style="color:#9a9aa8">(17:35 min)</span></li><li><a href="../watch.html?v=a7S9xXD3E1v&t=bobbi%20bliss%20deepthroat%20queen%20blows%20bbcs">Bobbi Bliss - deepthroat queen blows BBCs</a> <span style="color:#9a9aa8">(20:56 min)</span></li><li><a href="../watch.html?v=CsPDkhtyGZd&t=bobbi%20bliss%20massage">Bobbi Bliss Massage</a> <span style="color:#9a9aa8">(19:09 min)</span></li><li><a href="../watch.html?v=84wsZOJT6Uk&t=bobbi%20bliss%20on%20the%20prowl">Bobbi Bliss On The Prowl</a> <span style="color:#9a9aa8">(20:56 min)</span></li><li><a href="../watch.html?v=KkKX3AUDAqt&t=car%20wash%20angels%202%20full%20movie%20jill%20kelly%20bobbi%20bliss%20chloe%20nicole%20tabitha%20stevens%20anita%20cannibal%20sydnee%20steele%201999">Car Wash Angels 2 (Full Movie. Jill Kelly, Bobbi Bliss, Chloe Nicole, Tabitha Stevens, Anita Cannibal, Sydnee Steele) 1999</a> <span style="color:#9a9aa8">(183:12 min)</span></li><li><a href="../watch.html?v=t4nIjecnGVE&t=deep%20throat%20compilation">Deep throat compilation</a> <span style="color:#9a9aa8">(22:20 min)</span></li><li><a href="../watch.html?v=5DjtkJRhI4Y&t=epic%20cumshot%20bobbi%20bliss">Epic Cumshot Bobbi Bliss</a> <span style="color:#9a9aa8">(5:03 min)</span></li><li><a href="../watch.html?v=07fSP31QqXa&t=panty%20uprising%20full%20movie%20blair%20segal%20charmane%20star%20envy%20bobbi%20bliss%20kurious%201999">Panty Uprising (Full Movie. Blair Segal, Charmane Star, Envy, Bobbi Bliss, Kurious) 1999</a> <span style="color:#9a9aa8">(121:38 min)</span></li><li><a href="../watch.html?v=zcuPBZ6Gygb&t=petite%20whore%20screaming%20while%20double%20penetration">Petite Whore Screaming While Double Penetration</a> <span style="color:#9a9aa8">(5:20 min)</span></li><li><a href="../watch.html?v=TzdjqFpoV4L&t=scorned%20full%20movie%20lexus%20shawnee%20alexandra%20silk%20katie%20gold%201998">Scorned (Full Movie. Lexus, Shawnee, Alexandra Silk, Katie Gold) 1998</a> <span style="color:#9a9aa8">(84:37 min)</span></li><li><a href="../watch.html?v=59ovfhVbXEe&t=sex%20solution">Sex Solution</a> <span style="color:#9a9aa8">(13:11 min)</span></li><li><a href="../watch.html?v=nHLLNmhzpyl&t=shut%20up%20and%20blow%20me%209%20scene%2011">SHUT UP AND BLOW ME 9 - scene 11</a> <span style="color:#9a9aa8">(6:55 min)</span></li><li><a href="../watch.html?v=oJkApGwSmT1&t=Thrasher%20Girl">Thrasher Girl</a> <span style="color:#9a9aa8">(18:03 min)</span></li><li><a href="../watch.html?v=MT1GgSCMBZ6&t=vintage%20bobbi%20bliss%20massage">Vintage Bobbi Bliss Massage</a> <span style="color:#9a9aa8">(20:58 min)</span></li><li><a href="../watch.html?v=9xK0CXTCGzN&t=x%20treme%20sadie%20full%20movie%20sadie%20sexton%20liza%20harper%20timber%20bobbi%20bliss%201998">X-Treme Sadie (Full Movie. Sadie Sexton, Liza Harper, Timber, Bobbi Bliss) 1998</a> <span style="color:#9a9aa8">(81:32 min)</span></li><li><a href="../watch.html?v=6I5mXs9RMp4&t=xxx%20trek%20full%20movie%20farrah%20tina%20tyler%20bobbi%20bliss%20candy%20apples%20obsession%201999">XXX Trek (Full Movie. Farrah, Tina Tyler, Bobbi Bliss, Candy Apples, Obsession) 1999</a> <span style="color:#9a9aa8">(82:36 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="black-angelika.html">Black Angelika</a></li><li><a href="blake-blossom.html">Blake Blossom</a></li><li><a href="blake-mitchell.html">Blake Mitchell</a></li><li><a href="blue-angel.html">Blue Angel</a></li><li><a href="bobbi-eden.html">Bobbi Eden</a></li><li><a href="bobbi-starr.html">Bobbi Starr</a></li><li><a href="bobby-vitale.html">Bobby Vitale</a></li><li><a href="bonnie-blue.html">Bonnie Blue</a></li></ul>
