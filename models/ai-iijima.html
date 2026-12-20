@@ -43,7 +43,7 @@
 <h1>Ai Iijima Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>6</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>10</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#271</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>6</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>10</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>54</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>163 cm</b></div></div>
 </section>
 
@@ -55,29 +55,31 @@
 <section id="model-videos-live"><h2>Ai Iijima Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Ai Iijima";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Ai Iijima Movie &amp; Video Index</h2><p>11 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=WfMcM1NA1yS&t=ai%20alluring%20woman%20enjoys%20intense%20intimacy%20in%20vivid%20compilation%20generated%20sex%20videos%20online">Ai alluring woman enjoys intense intimacy in vivid compilation generated sex videos online</a> <span style="color:#9a9aa8">(6:45 min)</span></li><li><a href="../watch.html?v=XrDSWPOEbpi&t=ai%20iijima%20the%20japanese%20legend%20pornstar">Ai Iijima The Japanese Legend Pornstar</a> <span style="color:#9a9aa8">(11:27 min)</span></li><li><a href="../watch.html?v=zeouA7mDDUY&t=candy%20apples%20midget%20ai%20upscaled%20enhanced%20remastered%2060fps">Candy Apples Midget AI Upscaled Enhanced Remastered 60FPS</a> <span style="color:#9a9aa8">(15:49 min)</span></li><li><a href="../watch.html?v=3g3bRW8vaNz&t=candy%20apples%20vs%20king%20dong%202%20of%202%20ai%20upscaled%20enhanced%20remastered%20720p%2060fps%20aie">Candy Apples VS King Dong 2 Of 2 AI Upscaled Enhanced Remastered 720p 60FPS AIE</a> <span style="color:#9a9aa8">(54:29 min)</span></li><li><a href="../watch.html?v=aHWgxLnuvgL&t=candy%20manson%20fucking%20school%20girls%20ai%20enhanced%20video">Candy Manson - Fucking School Girls AI Enhanced Video</a> <span style="color:#9a9aa8">(22:51 min)</span></li><li><a href="../watch.html?v=LRG6EVsyQvX&t=cute%20cumshot%20lauren%20phillips%20barely%20legal%20nana%20ninomiya%20breast%20jezabel%20vessir%20tokyo%20porn%20jenna%20haze%20power%20dolly%20alex%20harper%20sweet%20taiwan%20busty%20granny%20chubby%20mature%20anal%20casting%20couch">cute cumshot Lauren phillips Barely legal Nana ninomiya breast Jezabel vessir tokyo porn Jenna haze Power Dolly Alex harper Sweet taiwan Busty granny Chubby mature anal casting couch</a> <span style="color:#9a9aa8">(8:00 min)</span></li><li><a href="../watch.html?v=qpnQbbLUSA0&t=janb%20b154%20sampling%20candy%20ai%20upscaled%20720p%20complete">JanB   B154   Sampling Candy (AI Upscaled 720p) Complete</a> <span style="color:#9a9aa8">(64:35 min)</span></li><li><a href="../watch.html?v=NwyqJBgvKsq&t=tokyo%20with%20rose%20tatto%20on%20her%20boobs">Tokyo with rose tatto on her boobs</a> <span style="color:#9a9aa8">(15:04 min)</span></li><li><a href="../watch.html?v=lRv2KIrNlFy&t=top%20ai%20generated%20collection%20hot%20girls%20want%20hard%20fucking%20sexy%20pmv%20ai%20compilation%20porn">Top AI Generated Collection - Hot girls want hard fucking. Sexy PMV Ai Compilation Porn</a> <span style="color:#9a9aa8">(3:41 min)</span></li><li><a href="../watch.html?v=i6oadyrDQLP&t=wet%20ai%20top%20compilation%20huge%20ai%20generated%20tits%20and%20ass">Wet AI Top Compilation - Huge Ai Generated Tits and Ass</a> <span style="color:#9a9aa8">(3:16 min)</span></li><li><a href="../watch.html?v=TP5jBNm7WzC&t=wow%20ai%20generated%20porn%20compilation%20sex%20with%20anal%20and%20facial%20cumshots%20online%20where%20ai%20girls%20wants%20hard%20fuck%20and%20cum%20on%20face%20animation%20pov%20videos">Wow Ai Generated porn compilation sex with anal and facial cumshots online where Ai Girls wants hard fuck and cum on face. Animation pov videos</a> <span style="color:#9a9aa8">(4:07 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="adriana-sage.html">Adriana Sage</a></li><li><a href="adrianna-luna.html">Adrianna Luna</a></li><li><a href="adrianna-nicole.html">Adrianna Nicole</a></li><li><a href="ai-haneda.html">Ai Haneda</a></li><li><a href="ai-uehara.html">Ai Uehara</a></li><li><a href="aiden-ashley.html">Aiden Ashley</a></li><li><a href="aiden-shaw.html">Aiden Shaw</a></li><li><a href="aiden-starr.html">Aiden Starr</a></li></ul>
