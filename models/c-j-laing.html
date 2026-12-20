@@ -43,7 +43,7 @@
 <h1>C. J. Laing Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>4</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>1</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#937</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Videos</div><b>4</b></div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Photos</div><b>1</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Gender:</span><b>Female</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>70</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>C J Laing Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="C J Laing";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>C. J. Laing Movie &amp; Video Index</h2><p>18 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=fD1IQpPmMP0&t=1974%20executive%20secretary">1974 Executive Secretary</a> <span style="color:#9a9aa8">(54:43 min)</span></li><li><a href="../watch.html?v=7vzqP4fk9HE&t=bang%20bang%20usa%201976%20cj%20laing">Bang! Bang! (USA 1976, CJ Laing)</a> <span style="color:#9a9aa8">(80:31 min)</span></li><li><a href="../watch.html?v=d3ZJfxpwZyG&t=barbara">Barbara</a> <span style="color:#9a9aa8">(82:19 min)</span></li><li><a href="../watch.html?v=6DupnWDrGnO&t=barbara%20broadcast">barbara broadcast</a> <span style="color:#9a9aa8">(82:26 min)</span></li><li><a href="../watch.html?v=ClSqBcIKP4E&t=let%20it%20be%20anyone%20but%20my%20husband">Let It Be Anyone But My Husband</a> <span style="color:#9a9aa8">(71:52 min)</span></li><li><a href="../watch.html?v=U4nmw5uNUbD&t=looking%20for%20daddy%20usa%201978%20beth%20anna%20sharon%20mitchell">Looking For Daddy (USA 1978, Beth Anna, Sharon Mitchell)</a> <span style="color:#9a9aa8">(72:25 min)</span></li><li><a href="../watch.html?v=5B1YQ9KUrFb&t=magnificent%20tool%20usa%201976%20annie%20sprinkle%20cj%20laing">Magnificent Tool (USA 1976, Annie Sprinkle, CJ Laing)</a> <span style="color:#9a9aa8">(78:26 min)</span></li><li><a href="../watch.html?v=jJ3jGRcMaM9&t=midnight%20desires%201976">Midnight Desires (1976)</a> <span style="color:#9a9aa8">(73:23 min)</span></li><li><a href="../watch.html?v=2tgt9vFZttU&t=midnight%20desires%201976%201080p">Midnight.Desires.1976.1080P</a> <span style="color:#9a9aa8">(73:23 min)</span></li><li><a href="../watch.html?v=fNZwKot0Q7g&t=Opus%2012">Opus 12</a> <span style="color:#9a9aa8">(82:03 min)</span></li><li><a href="../watch.html?v=9kHtY0rSxaN&t=sex%20wish%20c%20j%20laing">Sex Wish? C.J. Laing</a> <span style="color:#9a9aa8">(79:53 min)</span></li><li><a href="../watch.html?v=9TpL5QJfbbD&t=steet%20meat%20full%20movie%20jill%20kelly%20gina%20ryder%20blair%20segal%20mila%20alexandra%20nice%20inari%20vachs%20teri%20starr%20allysin%20chaynes%20gwen%20summers%201999">Steet Meat (Full Movie. Jill Kelly, Gina Ryder, Blair Segal, Mila, Alexandra Nice, Inari Vachs, Teri Starr, Allysin Chaynes, Gwen Summers) 1999</a> <span style="color:#9a9aa8">(81:04 min)</span></li><li><a href="../watch.html?v=22shLNcNsRi&t=sweet">Sweet</a> <span style="color:#9a9aa8">(79:34 min)</span></li><li><a href="../watch.html?v=pbAgmHm47aI&t=sweet%20punkin%201976">Sweet Punkin (1976)</a> <span style="color:#9a9aa8">(79:34 min)</span></li><li><a href="../watch.html?v=Shv8sBh2K5S&t=the%20seductress%20usa%201976%20bree%20anthony%20annie%20sprinkle">The Seductress (USA 1976, Bree Anthony, Annie Sprinkle)</a> <span style="color:#9a9aa8">(70:16 min)</span></li><li><a href="../watch.html?v=YcbaAkqWhye&t=the%20sweetest%20maid%20usa%201976%20cj%20laing%20marlene%20willoughby">The Sweetest Maid (USA 1976, CJ Laing, Marlene Willoughby)</a> <span style="color:#9a9aa8">(78:28 min)</span></li><li><a href="../watch.html?v=23qluOX5XbL&t=upscaled%20retro%20blowjobs%20part%201">Upscaled : Retro Blowjobs - Part 1</a> <span style="color:#9a9aa8">(62:41 min)</span></li><li><a href="../watch.html?v=tfh4u78N1By&t=vintage%20dirty%20ass%20fuckers">Vintage - Dirty Ass Fuckers</a> <span style="color:#9a9aa8">(52:05 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="brynn-tyler.html">Brynn Tyler</a></li><li><a href="buck-adams.html">Buck Adams</a></li><li><a href="bunny-bleu.html">Bunny Bleu</a></li><li><a href="bunny-luv.html">Bunny Luv</a></li><li><a href="cadence-lux.html">Cadence Lux</a></li><li><a href="cali-carter.html">Cali Carter</a></li><li><a href="cali-sweets.html">Cali Sweets</a></li><li><a href="calli-cox.html">Calli Cox</a></li></ul>

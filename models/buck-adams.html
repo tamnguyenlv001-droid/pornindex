@@ -43,7 +43,7 @@
 <h1>Buck Adams Videos</h1>
 <section id="profile-head" style="display:flex;gap:18px;flex-wrap:wrap;border:1px solid #262633;padding:14px;margin:14px 0">
 
-<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#</b></div></div>
+<div><div style="background:#262633;padding:6px 14px;margin:4px 0;text-align:center"><div style="font-size:12px;color:#9a9aa8">Rank</div><b>#242</b></div></div>
 <div style="min-width:240px"><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Age:</span><b>71</b></div><div style="display:flex;justify-content:space-between;gap:40px;border-bottom:1px solid #262633;padding:6px 0"><span style="color:#9a9aa8">Height:</span><b>180 cm</b></div></div>
 </section>
 
@@ -76,29 +76,31 @@ document.getElementById('more').onclick=load;load();
 <section id="model-videos-live"><h2>Buck Adams Videos</h2>
 <div id="video-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div></section>
 <script>
-(function(){{
+(function(){
 var name="Buck Adams";
-var p=new URLSearchParams({{query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,format:'json'}});
-fetch('/api/search?'+p).then(function(r){{return r.json()}}).catch(function(){{return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){{return r.json()}})}})
-.then(function(d){{
+var p=new URLSearchParams({query:name,per_page:24,page:1,thumbsize:'big',thumbs:'all',order:'top-rated',gay:1,lq:1,fields:'pornstars,quality',format:'json'});
+fetch('/api/search?'+p).then(function(r){return r.json()}).catch(function(){return fetch('https://www.eporner.com/api/v2/video/search/?'+p).then(function(r){return r.json()})})
+.then(function(d){
  var bad=/\b(teen|underage|schoolgirl|leaked)\b/i;
- var vids=(d.videos||[]).filter(function(v){{return !bad.test((v.title||'')+' '+(v.keywords||''))}});
- var esc=function(s){{return String(s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}};
- document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){{
+ var vids=(d.videos||[]).filter(function(v){return !bad.test((v.title||'')+' '+(v.keywords||''))});
+ var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var head=document.getElementById('profile-head');
+ if(head&&vids.length&&!document.getElementById('profile-photo')){var pick=vids.filter(function(v){return (v.pornstars||[]).some(function(x){return (x.name||x)===name})})[0]||vids[0];var im=document.createElement('img');im.id='profile-photo';im.src=(pick.default_thumb&&pick.default_thumb.src)||'';im.alt=name;im.style.cssText='width:220px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px';head.insertBefore(im,head.firstChild);}
+ document.getElementById('photo-wall').innerHTML=vids.slice(0,20).map(function(v){
    var th=(v.thumbs&&v.thumbs.length?v.thumbs:[v.default_thumb]).filter(Boolean);
    var t=th[Math.floor(Math.random()*th.length)];
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="break-inside:avoid;display:block;margin:0 0 10px;position:relative">'
      +'<img loading="lazy" src="'+esc(t.src)+'" alt="" style="width:100%;display:block">'
      +'<span style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.9);color:#000;font-size:12px;font-weight:800;padding:1px 6px;border-radius:3px">▤ '+th.length+'</span></a>';
- }}).join('');
- document.getElementById('video-wall').innerHTML=vids.map(function(v){{
+ }).join('');
+ document.getElementById('video-wall').innerHTML=vids.map(function(v){
    return '<a href="../watch.html?v='+v.id+'&t='+encodeURIComponent(v.title||'')+'" style="text-decoration:none;color:inherit">'
      +'<img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block">'
      +'<div style="font-weight:700;margin-top:6px">'+esc(v.title)+'</div>'
-     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+Number(v.views||0).toLocaleString()+' views</div></a>';
- }}).join('');
-}}).catch(function(){{}});
-}})();
+     +'<div style="color:#9a9aa8;font-size:13px">'+esc(v.length_min||'')+' min · '+esc((v.quality&&v.quality.max?(v.quality.max==='2160p'?'4K':v.quality.max):'HD'))+' · '+Number(v.views||0).toLocaleString()+' views</div></a>';
+ }).join('');
+}).catch(function(){});
+})();
 </script>
 <h2>Buck Adams Movie &amp; Video Index</h2><p>19 productions indexed A–Z. Click a title to watch it on Pornindex.</p><ol><li><a href="../watch.html?v=Ft1dCxrIQYW&t=admirable%20blonde%20buck%20adams%20enjoys%20good%20fuck">Admirable blonde Buck Adams enjoys good fuck</a> <span style="color:#9a9aa8">(8:30 min)</span></li><li><a href="../watch.html?v=JWoUxe89idD&t=busty%20rebecca%20wild%20gets%20fucked%20by%20buck%20adams">Busty Rebecca Wild Gets Fucked By Buck Adams</a> <span style="color:#9a9aa8">(15:36 min)</span></li><li><a href="../watch.html?v=7JO8YAelZsw&t=crazy%20bitches%20on%20duty">Crazy Bitches On Duty</a> <span style="color:#9a9aa8">(17:24 min)</span></li><li><a href="../watch.html?v=S4IDWiTuGp1&t=dink%20riding%20amazes%20attractive%20blonde%20buck%20adams">Dink riding amazes attractive blonde Buck Adams</a> <span style="color:#9a9aa8">(5:08 min)</span></li><li><a href="../watch.html?v=7Z6Y9jBjGNx&t=ebony%20nurses%20buck%20adams%20play%20girl">Ebony Nurses: Buck Adams, Play Girl</a> <span style="color:#9a9aa8">(18:02 min)</span></li><li><a href="../watch.html?v=R3kWT962P3L&t=girlfriend%20buck%20adams%20s%20taco%20needs%20adult%20fucking">Girlfriend Buck Adams&#x27;s taco needs adult fucking</a> <span style="color:#9a9aa8">(8:30 min)</span></li><li><a href="../watch.html?v=6uDJAY1K4tj&t=holly%20body%20and%20buck%20adams">Holly Body - And Buck Adams</a> <span style="color:#9a9aa8">(14:21 min)</span></li><li><a href="../watch.html?v=8AbqZulGWzi&t=intense%20group%20fucking">Intense group fucking</a> <span style="color:#9a9aa8">(66:21 min)</span></li><li><a href="../watch.html?v=ZOUyCzDJboL&t=janette%20littledove%20and%20buck%20adams%20scene%20from%20hometown%20honeys%201986">Janette Littledove and Buck Adams Scene from Hometown Honeys (1986)</a> <span style="color:#9a9aa8">(4:55 min)</span></li><li><a href="../watch.html?v=pOnp5in8zqX&t=leena%20labianca%20and%20buck%20adams%20climax%202000%204k%20ai%20upscaled">Leena Labianca And Buck Adams - Climax 2000 (4K AI UPSCALED)</a> <span style="color:#9a9aa8">(11:49 min)</span></li><li><a href="../watch.html?v=vfR8V8npNJF&t=lustful%20blonde%20buck%20adams%20acts%20nastily%20during%20fucking">Lustful blonde Buck Adams acts nastily during fucking</a> <span style="color:#9a9aa8">(8:30 min)</span></li><li><a href="../watch.html?v=YZCDN4K7pTm&t=mischievous%20buck%20adams%20poon%20tang%20pounding">Mischievous Buck Adams poon tang pounding</a> <span style="color:#9a9aa8">(8:30 min)</span></li><li><a href="../watch.html?v=WvzhJbH7W8G&t=naughty%20blonde%20lady%20buck%20adams%20in%20erotic%20scene">Naughty blonde lady Buck Adams in erotic scene</a> <span style="color:#9a9aa8">(8:30 min)</span></li><li><a href="../watch.html?v=C4u2pKZHBdE&t=p%20j%20sparxx%20and%20buck%20adams%20tt%20boy%20anal%20revolution">P.J. Sparxx And Buck Adams, TT Boy - Anal Revolution</a> <span style="color:#9a9aa8">(12:35 min)</span></li><li><a href="../watch.html?v=3wPLs0UVYC7&t=ravishing%20blonde%20barely%20legal%20buck%20adams%20gets%20rudely%20fucked">Ravishing blonde barely legal Buck Adams gets rudely fucked</a> <span style="color:#9a9aa8">(5:08 min)</span></li><li><a href="../watch.html?v=KIYz7ECaB92&t=rough%20sex%20party">Rough Sex Party</a> <span style="color:#9a9aa8">(66:21 min)</span></li><li><a href="../watch.html?v=glj4or42QC4&t=staggering%20blonde%20buck%20adams%20gets%20fucked">Staggering blonde Buck Adams gets fucked</a> <span style="color:#9a9aa8">(5:08 min)</span></li><li><a href="../watch.html?v=YozFIlBfdja&t=staggering%20buck%20adams%20bangs%20well">Staggering Buck Adams bangs well</a> <span style="color:#9a9aa8">(5:08 min)</span></li><li><a href="../watch.html?v=X8a38xztFsm&t=vigorous%20blonde%20buck%20adams%20gets%20fucked%20good">Vigorous blonde Buck Adams gets fucked good</a> <span style="color:#9a9aa8">(5:07 min)</span></li></ol>
 <h2>More models</h2><ul><li><a href="brooklyn-lee.html">Brooklyn Lee</a></li><li><a href="bruce-venture.html">Bruce Venture</a></li><li><a href="bruna-ferraz.html">Bruna Ferraz</a></li><li><a href="brynn-tyler.html">Brynn Tyler</a></li><li><a href="bunny-bleu.html">Bunny Bleu</a></li><li><a href="bunny-luv.html">Bunny Luv</a></li><li><a href="c-j-laing.html">C. J. Laing</a></li><li><a href="cadence-lux.html">Cadence Lux</a></li></ul>
