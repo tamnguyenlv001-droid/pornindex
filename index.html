@@ -255,11 +255,11 @@ async function run(query,p,reset){
   // Orientation filter like analgalore: Eporner gay=0 straight, gay=2 gay+trans, gay=1 all
   const transRe=/\b(trans|shemale|transsexual|ladyboy|tgirl)\b/i;
   const plans={
-    'straight':[{gay:0}],
+    'straight':[{gay:0,dropGay:true}],
     'gay':[{gay:2,dropTrans:true}],
     'trans':[{gay:2,q:query+' trans'}],
-    'straight-gay':[{gay:0},{gay:2,dropTrans:true}],
-    'straight-trans':[{gay:0},{gay:2,q:query+' trans'}],
+    'straight-gay':[{gay:0,dropGay:true},{gay:2,dropTrans:true}],
+    'straight-trans':[{gay:0,dropGay:true},{gay:2,q:query+' trans'}],
     'gay-trans':[{gay:2}],
     'all':[{gay:1}]
   }[$('#orient').value]||[{gay:0}];
@@ -284,6 +284,9 @@ async function run(query,p,reset){
         const t=(v.title||'')+' '+(v.keywords||'');
         if(banned.test(t))return false;
         if(plan.dropTrans&&transRe.test(t))return false;
+        if(plan.dropGay){const cats=(v.categories||[]).map(c=>c.name.toLowerCase());const stars=v.pornstars||[];
+          if(cats.includes('gay')||/\bgay\b/i.test(t))return false;
+          if(stars.length>=2&&stars.every(x=>x.gender==='male'))return false;}
         if(minDur&&((+v.length_sec||0)/60)<minDur)return false;if(durMax&&((+v.length_sec||0)/60)>durMax)return false;
         if(vr==='vr'&&!/\bvr\b/i.test(t))return false;
         if(vr==='novr'&&/\bvr\b/i.test(t))return false;const home=/\b(amateur|homemade)\b/i.test(t);if(prodFilter==='home'&&!home)return false;if(prodFilter==='pro'&&home)return false;const qm=(v.quality&&v.quality.max)||'';const qn=qm==='2160p'?2160:parseInt(qm)||0;if(qualFilter==='720'&&qn<720)return false;if(qualFilter==='1080'&&qn<1080)return false;if(qualFilter==='4k'&&qn<2160)return false;
