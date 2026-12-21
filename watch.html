@@ -191,7 +191,7 @@ async function loadRelated(pg){
       for(const qq of [words.slice(0,3).join(' '),words.slice(0,2).join(' '),'all']){
         if(!qq)continue;
         const p2=new URLSearchParams({query:qq,per_page:18,page:1,thumbsize:'big',order:'top-rated',gay:0,lq:0,fields:'quality',format:'json'});
-        try{const d2=await (await fetch('/api/search?'+p2)).json();
+        try{let d2;try{d2=await (await fetch('/api/search?'+p2)).json()}catch(e){d2=await (await fetch('https://www.eporner.com/api/v2/video/search/?'+p2)).json()}
           const v2=(d2.videos||[]).filter(v=>v.id!==id&&!bad.test((v.title||'')+' '+(v.keywords||'')));
           if(v2.length>vids.length){vids=v2;q=qq;}
           if(vids.length>=6)break;
