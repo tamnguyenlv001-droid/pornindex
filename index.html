@@ -229,7 +229,7 @@ async function loadRow(id,order){
    +'<div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">'+Number(v.views||0).toLocaleString()+' views · ★ '+esc(v.rate||'')+'</div></div></a>').join('');
  }catch(e){}
 }
-(window.requestIdleCallback||setTimeout)(()=>{loadRow('best-row','top-rated');loadRow('hot-row','most-popular');loadRow('recent-row','latest')},800);
+setTimeout(()=>{loadRow('best-row','top-rated');loadRow('hot-row','most-popular');loadRow('recent-row','latest')},300);
 async function run(query,p,reset){try{history.replaceState(null,'','index.html?q='+encodeURIComponent(query)+(p>1?'&page='+p:''))}catch(e){}
   currentQuery=query;page=p;
   if(reset)document.getElementById('videos').scrollIntoView({behavior:'smooth',block:'start'});
