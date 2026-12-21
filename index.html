@@ -325,7 +325,8 @@ async function run(query,p,reset){
     }
     videos=videos.slice(0,60);
     $('#status').textContent=videos.length?('Results for “'+query+'” — page '+p+' · click a tile to watch'):'Searching more sources for “'+query+'”…';
-    $('#grid').innerHTML=videos.map(v=>{
+    const _hq=[{t:'Am I Slippery Enough? — Scarlet Chase · Evil Angel',k:'am i slippery enough scarlet chase evil angel hqporner',href:'https://hqporner.com/hdporn/129073-am_I_slippery_enough.html',thumb:'https://fastporndelivery.hqporner.com/imgs/76/82/e883f43d9681361_main.jpg',dur:'21:10',sub:'Evil Angel · HQporner · opens on HQporner ↗'},{t:'Her BFF Told Her It Will Be Fun — Nikki · BackroomCastingCouch',k:'her bff told her it will be fun nikki backroomcastingcouch backroom casting couch hqporner',href:'https://hqporner.com/?q=her+bff+told+her+it+will+be+fun',thumb:'https://fastporndelivery.hqporner.com/imgs/54/72/ba8597a4b2d036d_main.jpg',dur:'1:04:05',sub:'BackroomCastingCouch · HQporner · opens HQporner search, click the video ↗'}].filter(x=>query.toLowerCase().split(/\s+/).filter(w=>w.length>2).every(w=>x.k.includes(w))).map(x=>'<a class="card" href="'+x.href+'" target="_blank" rel="nofollow noopener noreferrer"><div class="thumb"><img loading="lazy" referrerpolicy="no-referrer" src="'+x.thumb+'" alt=""><span class="dur">'+x.dur+'</span></div><div class="meta"><div class="title">'+esc(x.t)+'</div><div class="sub">'+esc(x.sub)+'</div></div></a>').join('');
+    $('#grid').innerHTML=_hq+videos.map(v=>{
       const thumb=(v.default_thumb&&v.default_thumb.src)||'';
       return `<a class="card" href="watch.html?v=${encodeURIComponent(v.id)}&t=${encodeURIComponent(v.title||'')}&q=${encodeURIComponent(query)}">
         <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt="">${qbadge(v)}<span class="dur">${qlabel(v)} ${esc(v.length_min||'')}</span><span class="dur" style="left:8px;right:auto;color:#7CFC00">👍 ${esc(v.rate||'')}%</span></div>
