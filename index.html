@@ -220,7 +220,7 @@ function renderPager(){
 
 async function loadRow(id,order){
  try{
-  const p=new URLSearchParams({query:'all',per_page:40,page:1,thumbsize:'medium',order:order,gay:0,lq:0,fields:'quality',format:'json'});
+  const p=new URLSearchParams({query:'all',per_page:1000,page:1,thumbsize:'medium',order:order,gay:0,lq:0,fields:'quality',format:'json'});
   let d; try{d=await (await fetch('/api/search?'+p)).json()}catch(e){d=await (await fetch('https://www.eporner.com/api/v2/video/search/?'+p)).json()}
   const vids=(d.videos||[]).filter(v=>!banned.test((v.title||'')+' '+(v.keywords||''))&&parseInt((v.quality&&v.quality.max)||'0')>=720).slice(0,24);
   document.getElementById(id).innerHTML=vids.map(v=>
