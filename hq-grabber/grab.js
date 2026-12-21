@@ -22,7 +22,7 @@ function save(out){
  fs.writeFileSync('links.csv','site,title,url,thumb,pornstar,distributor,alive\n'+out.map(x=>[x.site,x.title,x.url,x.thumb,x.pornstar,x.distributor,x.alive].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n'));
 }
 (async()=>{await checkUpdate();if(!chrome){console.log('Chrome not found');process.exit(1)}
-const browser=await puppeteer.launch({executablePath:chrome,headless:false,args:['--no-first-run']});
+const browser=await puppeteer.launch({executablePath:chrome,headless:false,userDataDir:require('path').join(__dirname,'chrome-profile'),ignoreDefaultArgs:['--enable-automation'],args:['--no-first-run','--disable-blink-features=AutomationControlled']});
 const page=await browser.newPage();await page.setViewport({width:1400,height:900});
 let out=[];try{out=JSON.parse(fs.readFileSync('links.json','utf8'))}catch(e){}
 const seen=new Set(out.map(x=>x.url));
