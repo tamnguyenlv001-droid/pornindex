@@ -236,7 +236,8 @@ async function run(query,p,reset){try{history.replaceState(null,'','index.html?q
   if(reset){$('#grid').innerHTML=''}
   $('#status').textContent='Searching “'+query+'”…';
   const _src=$('#f-source').value;
-  if(['TNAFlix','XVideos','xHamster','Pornhub','SpankBang','TXXX','Nuvid','DrTuber','PornDig','YouJizz','XXXBunker'].includes(_src)){
+  if(_src==='TNAFlix'){try{const vs=await (await fetch('tna-hd.json')).json();$('#grid').innerHTML=vs.map(v=>'<a class="card" href="watch.html?tn='+v.id+'&t='+encodeURIComponent(v.title)+'"><div class="thumb"><img loading="lazy" src="'+v.thumb+'" alt=""><span class="dur">TNAFlix HD</span></div><div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">TNAFlix</div></div></a>').join('');$('#status').textContent='TNAFlix HD — '+vs.length+' videos (test batch, 1k/day next)';$('#pager').style.display='none'}catch(e){$('#status').textContent='TNAFlix could not load.'}return}
+  if(['XVideos','xHamster','Pornhub','SpankBang','TXXX','Nuvid','DrTuber','PornDig','YouJizz','XXXBunker'].includes(_src)){
     $('#grid').innerHTML='';$('#pager').style.display='none';
     $('#status').textContent=_src+' — embed player only. No feed, so no tiles unless we hand-pick video IDs.';
     return;
