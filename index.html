@@ -265,7 +265,7 @@ async function run(query,p,reset){
   }[$('#orient').value]||[{gay:0}];
   try{
     const srcFilter=$('#f-source').value;
-    const per=(durMin||durMax||qualFilter||prodFilter)?300:Math.ceil(60/plans.length);
+    const per=(durMin||durMax||qualFilter||prodFilter)?1000:Math.ceil(60/plans.length);
     const lists=srcFilter==='RedTube'?[[]]:await Promise.all(plans.map(async plan=>{
       const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'big',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:0,fields:'categories,pornstars,quality',format:'json'});
       let data;
@@ -305,6 +305,7 @@ async function run(query,p,reset){
       });
       if(allMatch.length>=4)videos=allMatch;
     }
+    videos=videos.slice(0,60);
     $('#status').textContent=videos.length?('Results for “'+query+'” — page '+p+' · click a tile to watch'):'Searching more sources for “'+query+'”…';
     $('#grid').innerHTML=videos.map(v=>{
       const thumb=(v.default_thumb&&v.default_thumb.src)||'';
