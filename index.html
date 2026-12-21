@@ -294,7 +294,7 @@ async function run(query,p,reset){
     // Category search relevance: if the query is a category name, keep only
     // videos actually in that category (keyword spam otherwise wins).
     const catMatch=videos.filter(v=>(v.categories||[]).some(c=>c.name.toLowerCase()===query.trim().toLowerCase()));
-    if(catMatch.length>=8)videos=catMatch;
+    if(catMatch.length>=8)videos=[...catMatch,...videos.filter(v=>!catMatch.includes(v))];
     // Multi-word relevance: every search word must be in the title, keywords,
     // or categories (e.g. "asian anal" must match both, not keyword spam).
     const qWords=query.trim().toLowerCase().split(/\s+/).filter(w=>w.length>2);
@@ -303,7 +303,7 @@ async function run(query,p,reset){
         const hay=((v.title||'')+' '+(v.keywords||'')+' '+(v.categories||[]).map(c=>c.name).join(' ')).toLowerCase();
         return qWords.every(w=>hay.includes(w));
       });
-      if(allMatch.length>=4)videos=allMatch;
+      if(allMatch.length>=4)videos=[...allMatch,...videos.filter(v=>!allMatch.includes(v))];
     }
     videos=videos.slice(0,60);
     $('#status').textContent=videos.length?('Results for “'+query+'” — page '+p+' · click a tile to watch'):'Searching more sources for “'+query+'”…';
