@@ -60,7 +60,7 @@
 <div id="gate"><div class="box">
   <div class="big">Porn<span style="color:#ff2e88">index</span></div>
   <p>Adults only. You must be 18+ to enter.</p>
-  <button id="enter" onclick="localStorage.setItem('pi18','1');document.getElementById('gate').style.display='none'">I am 18+ — Enter</button>
+  <button id="enter" onclick="localStorage.setItem('pi18','1');document.cookie='pi18=1;path=/;max-age=31536000';document.getElementById('gate').style.display='none'">I am 18+ — Enter</button>
 </div></div>
 <main>
 <style>
@@ -966,5 +966,5 @@ document.getElementById('filter')?.addEventListener('input',e=>{
   document.querySelectorAll('.letter-group').forEach(g=>{const any=[...g.children].some(c=>c.style.display!=='none');g.style.display=any?'':'none';const h=g.previousElementSibling;if(h&&h.classList.contains('letter'))h.style.display=any?'':'none';});
 });
 </script>
-<script>document.querySelectorAll(".dude-rest").forEach(function(r){var f=r.previousElementSibling;while(r.firstChild)f.appendChild(r.firstChild);r.remove();});</script></body>
+<script>document.querySelectorAll(".dude-rest").forEach(function(r){var f=r.previousElementSibling;while(r.firstChild)f.appendChild(r.firstChild);r.remove();});</script><script>if(localStorage.getItem('pi18')==='1'||document.cookie.includes('pi18=1')){var g=document.getElementById('gate');if(g)g.style.display='none'}</script></body>
 </html>
