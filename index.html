@@ -220,9 +220,9 @@ function renderPager(){
 
 async function loadRow(id,order){
  try{
-  const p=new URLSearchParams({query:'all',per_page:14,page:1,thumbsize:'medium',order:order,gay:0,lq:0,fields:'quality',format:'json'});
+  const p=new URLSearchParams({query:'all',per_page:40,page:1,thumbsize:'medium',order:order,gay:0,lq:0,fields:'quality',format:'json'});
   let d; try{d=await (await fetch('/api/search?'+p)).json()}catch(e){d=await (await fetch('https://www.eporner.com/api/v2/video/search/?'+p)).json()}
-  const vids=(d.videos||[]).filter(v=>!banned.test((v.title||'')+' '+(v.keywords||'')));
+  const vids=(d.videos||[]).filter(v=>!banned.test((v.title||'')+' '+(v.keywords||''))&&parseInt((v.quality&&v.quality.max)||'0')>=720).slice(0,24);
   document.getElementById(id).innerHTML=vids.map(v=>
    '<a class="card" href="watch.html?v='+encodeURIComponent(v.id)+'&t='+encodeURIComponent(v.title||'')+'">'
    +'<div class="thumb"><img loading="lazy" src="'+esc(v.default_thumb&&v.default_thumb.src)+'" alt="">'+qbadge(v)+'<span class="dur">'+qlabel(v)+' '+esc(v.length_min||'')+'</span></div>'
