@@ -265,7 +265,7 @@ async function run(query,p,reset){
   }[$('#orient').value]||[{gay:0}];
   try{
     const srcFilter=$('#f-source').value;
-    const per=(durMin||durMax||qualFilter||prodFilter)?100:Math.ceil(60/plans.length);
+    const per=(durMin||durMax||qualFilter||prodFilter)?300:Math.ceil(60/plans.length);
     const lists=srcFilter==='RedTube'?[[]]:await Promise.all(plans.map(async plan=>{
       const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'big',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:0,fields:'categories,pornstars,quality',format:'json'});
       let data;
@@ -295,6 +295,16 @@ async function run(query,p,reset){
     // videos actually in that category (keyword spam otherwise wins).
     const catMatch=videos.filter(v=>(v.categories||[]).some(c=>c.name.toLowerCase()===query.trim().toLowerCase()));
     if(catMatch.length>=8)videos=catMatch;
+    // Multi-word relevance: every search word must be in the title, keywords,
+    // or categories (e.g. "asian anal" must match both, not keyword spam).
+    const qWords=query.trim().toLowerCase().split(/\s+/).filter(w=>w.length>2);
+    if(qWords.length>1){
+      const allMatch=videos.filter(v=>{
+        const hay=((v.title||'')+' '+(v.keywords||'')+' '+(v.categories||[]).map(c=>c.name).join(' ')).toLowerCase();
+        return qWords.every(w=>hay.includes(w));
+      });
+      if(allMatch.length>=4)videos=allMatch;
+    }
     $('#status').textContent=videos.length?('Results for “'+query+'” — page '+p+' · click a tile to watch'):'Searching more sources for “'+query+'”…';
     $('#grid').innerHTML=videos.map(v=>{
       const thumb=(v.default_thumb&&v.default_thumb.src)||'';
