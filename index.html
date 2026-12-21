@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><link rel="preconnect" href="https://www.eporner.com"><link rel="preconnect" href="https://static-ca-cdn.eporner.com">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -220,7 +220,7 @@ function renderPager(){
 
 async function loadRow(id,order){
  try{
-  const p=new URLSearchParams({query:'all',per_page:14,page:1,thumbsize:'big',order:order,gay:0,lq:0,fields:'quality',format:'json'});
+  const p=new URLSearchParams({query:'all',per_page:14,page:1,thumbsize:'medium',order:order,gay:0,lq:0,fields:'quality',format:'json'});
   let d; try{d=await (await fetch('/api/search?'+p)).json()}catch(e){d=await (await fetch('https://www.eporner.com/api/v2/video/search/?'+p)).json()}
   const vids=(d.videos||[]).filter(v=>!banned.test((v.title||'')+' '+(v.keywords||'')));
   document.getElementById(id).innerHTML=vids.map(v=>
@@ -229,7 +229,7 @@ async function loadRow(id,order){
    +'<div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">'+Number(v.views||0).toLocaleString()+' views · ★ '+esc(v.rate||'')+'</div></div></a>').join('');
  }catch(e){}
 }
-loadRow('best-row','top-rated');loadRow('hot-row','most-popular');loadRow('recent-row','latest');
+(window.requestIdleCallback||setTimeout)(()=>{loadRow('best-row','top-rated');loadRow('hot-row','most-popular');loadRow('recent-row','latest')},800);
 async function run(query,p,reset){try{history.replaceState(null,'','index.html?q='+encodeURIComponent(query)+(p>1?'&page='+p:''))}catch(e){}
   currentQuery=query;page=p;
   if(reset)document.getElementById('videos').scrollIntoView({behavior:'smooth',block:'start'});
@@ -268,7 +268,7 @@ async function run(query,p,reset){try{history.replaceState(null,'','index.html?q
     const srcFilter=$('#f-source').value;
     const per=(durMin||durMax||qualFilter||prodFilter)?1000:Math.ceil(60/plans.length);
     const lists=srcFilter==='RedTube'?[[]]:await Promise.all(plans.map(async plan=>{
-      const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'big',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:0,fields:'categories,pornstars,quality',format:'json'});
+      const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'medium',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:0,fields:'categories,pornstars,quality',format:'json'});
       let data;
       try{
         const r=await fetch('/api/search?'+params);
