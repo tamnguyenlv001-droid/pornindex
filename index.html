@@ -266,7 +266,7 @@ async function run(query,p,reset){try{history.replaceState(null,'','index.html?q
   }[$('#orient').value]||[{gay:0}];
   try{
     const srcFilter=$('#f-source').value;
-    const perPage=50;const per=100;
+    const perPage=100;const per=(durMin||durMax||qualFilter||prodFilter)?1000:Math.ceil(perPage/plans.length);
     const lists=srcFilter==='RedTube'?[[]]:await Promise.all(plans.map(async plan=>{
       const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'medium',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:0,fields:'categories,pornstars,quality',format:'json'});
       let data;
