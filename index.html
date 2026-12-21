@@ -231,7 +231,7 @@ async function loadRow(id,order){
 }
 loadRow('best-row','top-rated');loadRow('hot-row','most-popular');loadRow('recent-row','latest');
 async function run(query,p,reset){
-  currentQuery=query;page=p;var _hq=if(_hq)_hq.style.display=(query==='Angela White')?'':'none';
+  currentQuery=query;page=p;
   if(reset)document.getElementById('videos').scrollIntoView({behavior:'smooth',block:'start'});
   if(reset){$('#grid').innerHTML=''}
   $('#status').textContent='Searching “'+query+'”…';
