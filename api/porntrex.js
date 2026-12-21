@@ -29,7 +29,8 @@ export default async function handler(req, res) {
         seen.add(id);
         const tags = [...new Set(title.toLowerCase().replace(/[^a-z0-9 ]/g, ' ')
           .split(/\s+/).filter(w => w.length > 3))].slice(0, 6);
-        videos.push({ id, title, thumb: thumb.startsWith('//') ? 'https:' + thumb : thumb, tags });
+        const dist=(title.split(' - ')[0]||'').trim(); const distributor=(title.includes(' - ')&&dist.length<=32&&!/\s{2,}/.test(dist))?dist:'';
+        videos.push({ id, title, distributor, thumb: thumb.startsWith('//') ? 'https:' + thumb : thumb, tags });
         if (videos.length >= 100) break;
       }
       if (videos.length >= 100) break;
