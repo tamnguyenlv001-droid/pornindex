@@ -86,7 +86,7 @@
       <option value="latest">Latest</option>
       <option value="longest">Longest</option>
     </select>
-    <button type="submit">Search</button>
+    <select id="per-page" title="Videos per page"><option value="24">24 / page</option><option value="48">48 / page</option><option value="60" selected>60 / page</option><option value="120">120 / page</option></select><button type="submit">Search</button>
   </form>
   </header>
 
@@ -184,7 +184,7 @@ const _dmn=$('#dur-min'),_dmx=$('#dur-max');const _dl=()=>{if(+_dmn.value>+_dmx.
 $('#form').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)run(q,1,true)};
 
 $('#orient').onchange=()=>{if(currentQuery)run(currentQuery,1,true)};
-$('#order').onchange=()=>{const v=$('#order').value;if(['top-rated','most-popular','latest','longest'].includes(v))$('#f-sort').value=v;$('#f-date').value='';run(currentQuery||'Angela White',1,true)};['f-date','f-dur','f-quality','f-vr','f-source','f-sort'].forEach(id=>{$('#'+id).onchange=()=>{if(currentQuery||['PornTrex','TNAFlix','XVideos','xHamster','Pornhub','SpankBang','TXXX','Nuvid','DrTuber','PornDig','YouJizz','XXXBunker'].includes($('#f-source').value))run(currentQuery||'all',1,true)}});
+$('#per-page').onchange=()=>run(currentQuery||'Angela White',1,true);$('#order').onchange=()=>{const v=$('#order').value;if(['top-rated','most-popular','latest','longest'].includes(v))$('#f-sort').value=v;$('#f-date').value='';run(currentQuery||'Angela White',1,true)};['f-date','f-dur','f-quality','f-vr','f-source','f-sort'].forEach(id=>{$('#'+id).onchange=()=>{if(currentQuery||['PornTrex','TNAFlix','XVideos','xHamster','Pornhub','SpankBang','TXXX','Nuvid','DrTuber','PornDig','YouJizz','XXXBunker'].includes($('#f-source').value))run(currentQuery||'all',1,true)}});
 const watched=new Set(JSON.parse(localStorage.getItem('pi-watched')||'[]'));
 document.addEventListener('click',e=>{const a=e.target.closest('a.card');if(a){watched.add(a.href);localStorage.setItem('pi-watched',JSON.stringify([...watched].slice(-2000)));if($('#hide-watched').checked)a.style.display='none'}});
 $('#hide-watched').onchange=e=>{document.querySelectorAll('a.card').forEach(a=>{a.style.display=(e.target.checked&&watched.has(a.href))?'none':''})};
@@ -266,7 +266,7 @@ async function run(query,p,reset){try{history.replaceState(null,'','index.html?q
   }[$('#orient').value]||[{gay:0}];
   try{
     const srcFilter=$('#f-source').value;
-    const per=(durMin||durMax||qualFilter||prodFilter)?1000:Math.ceil(60/plans.length);
+    const perPage=+($('#per-page')?.value||60);const per=(durMin||durMax||qualFilter||prodFilter)?1000:Math.ceil(perPage/plans.length);
     const lists=srcFilter==='RedTube'?[[]]:await Promise.all(plans.map(async plan=>{
       const params=new URLSearchParams({query:plan.q||query,per_page:per,page:p,thumbsize:'medium',order:($('#f-date').value||$('#f-sort').value||$('#order').value),gay:plan.gay,lq:0,fields:'categories,pornstars,quality',format:'json'});
       let data;
@@ -323,7 +323,7 @@ async function run(query,p,reset){try{history.replaceState(null,'','index.html?q
       });
       if(allMatch.length>=4)videos=[...allMatch,...videos.filter(v=>!allMatch.includes(v))];
     }
-    videos=videos.slice(0,60);
+    videos=videos.slice(0,+($('#per-page')?.value||60));
     $('#status').textContent=videos.length?('Results for “'+query+'” — page '+p+' · click a tile to watch'):'Searching more sources for “'+query+'”…';
     const _hq=[{t:'Am I Slippery Enough? — Scarlet Chase · Evil Angel',k:'am i slippery enough scarlet chase evil angel hqporner',href:'https://hqporner.com/hdporn/129073-am_I_slippery_enough.html',thumb:'https://fastporndelivery.hqporner.com/imgs/76/82/e883f43d9681361_main.jpg',dur:'21:10',sub:'Evil Angel · HQporner · opens on HQporner ↗'},{t:'Her BFF Told Her It Will Be Fun — Nikki · BackroomCastingCouch',k:'her bff told her it will be fun nikki backroomcastingcouch backroom casting couch hqporner',href:'https://hqporner.com/?q=her+bff+told+her+it+will+be+fun',thumb:'https://fastporndelivery.hqporner.com/imgs/54/72/ba8597a4b2d036d_main.jpg',dur:'1:04:05',sub:'BackroomCastingCouch · HQporner · opens HQporner search, click the video ↗'}].filter(x=>query.toLowerCase().split(/\s+/).filter(w=>w.length>2).every(w=>x.k.includes(w))).map(x=>'<a class="card" href="'+x.href+'" target="_blank" rel="nofollow noopener noreferrer"><div class="thumb"><img loading="lazy" referrerpolicy="no-referrer" src="'+x.thumb+'" alt=""><span class="dur">'+x.dur+'</span></div><div class="meta"><div class="title">'+esc(x.t)+'</div><div class="sub">'+esc(x.sub)+'</div></div></a>').join('');
     $('#grid').innerHTML=_hq+videos.map(v=>{
