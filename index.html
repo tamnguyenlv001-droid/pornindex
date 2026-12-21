@@ -279,6 +279,19 @@ async function run(query,p,reset){
         data=await r.json();
       }
       if(data.total_count)totalPages=Math.max(1,Math.ceil(data.total_count/per));
+      // Eporner website search is looser than its API: exact API matches can be
+      // few (asian anal gape = 41) while their site shows 5 pages. Fill with a
+      // broader search (last two words) like their site does.
+      const _qw=(plan.q||query).trim().split(/\s+/);
+      if(_qw.length>=3&&(data.total_count||0)<per){
+        try{
+          const bp=new URLSearchParams(params);bp.set('query',_qw.slice(-2).join(' '));
+          const bd=await (await fetch('/api/search?'+bp)).json();
+          if(bd.total_count)totalPages=Math.max(totalPages,Math.ceil(bd.total_count/per));
+          const have=new Set((data.videos||[]).map(v=>v.id));
+          data.videos=[...(data.videos||[]),...(bd.videos||[]).filter(v=>!have.has(v.id))];
+        }catch(e){}
+      }
       const minDur=Math.max(+($('#f-dur').value||0),durMin),vr=$('#f-vr').value;
       return (data.videos||[]).filter(v=>{
         const t=(v.title||'')+' '+(v.keywords||'');
