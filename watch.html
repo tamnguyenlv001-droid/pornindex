@@ -56,7 +56,7 @@ h1{font-size:24px;margin:16px 0 8px}
 
 <h1 id="t">Loading… <span id="tmeta" style="font-size:14px;color:#9a9aa8;font-weight:400"></span></h1>
 <div class="tags" id="tags"></div>
-<div class="watch-row"><div class="player"><iframe id="frame" scrolling="no" allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking"></iframe></div><aside class="rg-side"><div class="rg-side-head"><button type="button" id="rg-foryou">For You</button><button type="button" id="rg-trending" class="on">Trending</button></div><form class="rg-search" id="rg-search"><input id="rg-q" placeholder="Search RedGIFs…" autocomplete="off"><button type="submit">Search</button></form><div class="rg-feed" id="rg-feed">Loading RedGIFs…</div></aside></div>
+<div class="watch-row"><div class="player"><iframe id="frame" scrolling="no" allowfullscreen allow="autoplay; fullscreen; xr-spatial-tracking"></iframe></div></div>
 <p style="color:#9a9aa8;font-size:14px" id="vmeta">Streaming via the source site's official embed. Adults only (18+).</p>
 <div class="box">
 <p style="margin:0 0 12px">Videos related to <b id="rel-title"></b></p>
@@ -151,8 +151,6 @@ const bad=/\b(teen|underage|schoolgirl)\b/i;
       h+='<a class="tag" href="index.html?q='+encodeURIComponent(k)+'">'+esc(k)+'</a>';
     });
     $('#tags').innerHTML=h;
-    const star=(v.pornstars||[]).find(s=>s.gender==='female')||(v.pornstars||[])[0];
-    if(star&&star.name){window.__rgStar=star.name;if(window.__rgAutoSearch)window.__rgAutoSearch(star.name);}
     const cats=(v.categories||[]).filter(c=>!bad.test(c.name));
     const pls=[...(v.pornstars||[]).map(s=>s.name),...cats.map(c=>c.name)].slice(0,4);
     if(pls.length)renderPlaylists(pls);
@@ -223,32 +221,4 @@ $('#post-comment').onclick=()=>{
 showComments();
 </script>
 
-<script>
-(function(){
-  const feed=document.getElementById('rg-feed');
-  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const fmt=n=>{n=+n||0;return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':''+n};
-  async function load(kind,q){
-    document.getElementById('rg-foryou').classList.toggle('on',kind==='foryou'&&!q);
-    document.getElementById('rg-trending').classList.toggle('on',kind==='trending'&&!q);
-    feed.innerHTML='Loading RedGIFs…';
-    try{
-      const d=await (await fetch('/api/redgifs?kind='+kind+(q?'&q='+encodeURIComponent(q):''))).json();
-      const gifs=(d.gifs||[]).filter(g=>!/teen|underage|schoolgirl/i.test((g.id||'')+' '+((g.tags||[]).join(' '))));
-      feed.innerHTML=gifs.map((g,i)=>'<div class="rg-card"><iframe '+(i?'loading="lazy" ':'')+'scrolling="no" allowfullscreen src="https://www.redgifs.com/ifr/'+esc(g.id)+'"></iframe>'
-        +'<div class="rg-meta"><b>'+esc(g.userName||'RedGIFs')+'</b> · ◉ '+fmt(g.views)+' · ♡ '+fmt(g.likes)
-        +'<br>'+(g.tags||[]).slice(0,3).map(x=>'#'+esc(x.replace(/\s+/g,''))).join(' ')+'</div></div>').join('')
-        ||'No GIFs found.';
-      feed.scrollTop=0;
-    }catch(e){feed.innerHTML='RedGIFs could not load.';}
-  }
-  let rgTouched=false;
-  document.getElementById('rg-q').addEventListener('input',()=>{rgTouched=true;});
-  window.__rgAutoSearch=name=>{if(!name||rgTouched)return;document.getElementById('rg-q').value=name;load('trending',name);};
-  document.getElementById('rg-foryou').onclick=()=>load('foryou');
-  document.getElementById('rg-trending').onclick=()=>{document.getElementById('rg-q').value='';load('trending');};
-  document.getElementById('rg-search').onsubmit=e=>{e.preventDefault();const q=document.getElementById('rg-q').value.trim();load('trending',q);};
-  if(window.__rgStar)window.__rgAutoSearch(window.__rgStar);else load('trending');
-})();
-</script>
 </body></html>
