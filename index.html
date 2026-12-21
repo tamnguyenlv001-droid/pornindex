@@ -325,8 +325,7 @@ async function run(query,p,reset){
     }
     videos=videos.slice(0,60);
     $('#status').textContent=videos.length?('Results for “'+query+'” — page '+p+' · click a tile to watch'):'Searching more sources for “'+query+'”…';
-    const hqTile='<a class="card" href="https://hqporner.com/?q='+encodeURIComponent(query)+'" target="_blank" rel="nofollow noopener noreferrer"><div class="thumb" style="display:flex;align-items:center;justify-content:center;background:#15151d;font-weight:900;font-size:22px;color:#fff">HQporner</div><div class="meta"><div class="title">'+esc(query)+' — HQporner results</div><div class="sub">HQporner · opens HQporner search, click the video ↗</div></div></a>';
-    $('#grid').innerHTML=hqTile+videos.map(v=>{
+    $('#grid').innerHTML=videos.map(v=>{
       const thumb=(v.default_thumb&&v.default_thumb.src)||'';
       return `<a class="card" href="watch.html?v=${encodeURIComponent(v.id)}&t=${encodeURIComponent(v.title||'')}&q=${encodeURIComponent(query)}">
         <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt="">${qbadge(v)}<span class="dur">${qlabel(v)} ${esc(v.length_min||'')}</span><span class="dur" style="left:8px;right:auto;color:#7CFC00">👍 ${esc(v.rate||'')}%</span></div>
