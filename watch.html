@@ -96,7 +96,7 @@ const ph=(params.get('ph')||'').replace(/[^a-zA-Z0-9]/g,'');
 if(id)$('#frame').src='https://www.eporner.com/embed/'+id+'/';
 else if(rt){const pl=document.querySelector('.player');pl.classList.add('rt');
  const fit=()=>{const h=Math.round(pl.clientWidth*9/16)+170;pl.style.height=h+'px';document.querySelector('.watch-row').style.height=h+'px';};
- fit();addEventListener('resize',fit);
+ fit();addEventListener('resize',fit);const fr=$('#frame');fr.style.height='calc(100% + 90px)';fr.style.marginTop='-90px';
  $('#frame').src='https://embed.redtube.com/?id='+rt;}
 else if(xv)$('#frame').src='https://www.xvideos.com/embedframe/'+xv;
 else if(pt)$('#frame').src='https://www.porntrex.com/embed/'+pt;
