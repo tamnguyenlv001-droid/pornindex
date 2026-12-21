@@ -105,7 +105,7 @@
 #sidebar input[type=range]{width:100%;accent-color:#ffb300}
 @media(max-width:760px){#sidebar{display:none}}
 </style>
-<nav class="menu">
+<div id="side-selects" style="display:grid;gap:8px;margin-bottom:12px"></div><nav class="menu">
 <a href="#" id="m-history">↻&nbsp; History</a>
 <a href="#" data-order="latest">▣&nbsp; Newest videos</a>
 <a href="#" data-order="top-weekly">👍&nbsp; Best Videos</a>
@@ -171,7 +171,7 @@
 
 <script src="sources-data.js"></script>
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s);['orient','order','per-page','thumb-size'].forEach(id=>{let e=document.getElementById(id);if(e){e.style.width='100%';document.getElementById('side-selects').appendChild(e)}});document.querySelector('.search-break')?.remove();
 const banned=/teen|underage|schoolgirl|leaked/i;
 let page=1,currentQuery='',totalPages=1;let prodFilter='',qualFilter='';let durMax=0,durMin=0;
 // source API live, so the film/video list is built by us, not copied from Indexxx.
